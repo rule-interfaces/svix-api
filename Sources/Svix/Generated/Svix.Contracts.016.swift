@@ -1,0 +1,92 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token {
+    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Rotate: Rotate.Interface, Sendable {
+        public protocol Interface {
+            func create(
+                streamId: String,
+                sinkId: String,
+                _ headers: Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request.CreateHeaders,
+                _ request: Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request.Create
+            ) async throws(Svix.Failure) -> Svix.ApiTokenOut
+        }
+    }
+}
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token.Rotate: HTTP.Interface {}
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/auth/stream"
+        \.streamId
+        "sink"
+        \.sinkId
+        "poller/token/rotate"
+        HTTP.Header.record(Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request.CreateHeaders.self)
+        HTTP.Body.json(Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request.Create.self)
+    }
+}
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token.Rotate {
+    public enum Request {}
+}
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request {
+    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+        public var idempotencyKey: String?
+
+        public init(idempotencyKey: String? = nil) {
+            self.idempotencyKey = idempotencyKey
+        }
+
+        public static var names: [String] { ["idempotency-key"] }
+        public static var lists: [String] { [] }
+        public static var prefixes: [String] { [] }
+
+        public init(values: Values, prefixed: [String: [String: String]]) {
+            self.init(idempotencyKey: values.idempotencyKey)
+        }
+
+        public var values: Values { .init(idempotencyKey: idempotencyKey) }
+
+        public var prefixed: [String: [String: String]] { [:] }
+
+        @Form(keys: .snake, arrays: .repeated)
+        public struct Values: Hashable, Sendable, Form.Coded {
+            @Named("idempotency-key")
+            public var idempotencyKey: String?
+
+            public init(idempotencyKey: String? = nil) {
+                self.idempotencyKey = idempotencyKey
+            }
+        }
+    }
+}
+
+extension Svix.API.Auth.Stream.Sink.Poller.Token.Rotate.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var expiry: Int64?
+        @Named("oldTokenExpiry")
+        public var oldTokenExpiry: Int64?
+
+        public init(expiry: Int64? = nil, oldTokenExpiry: Int64? = nil) {
+            self.expiry = expiry
+            self.oldTokenExpiry = oldTokenExpiry
+        }
+    }
+}

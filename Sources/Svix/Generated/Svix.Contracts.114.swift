@@ -1,0 +1,85 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+
+extension Svix.API.Stats.Usage {
+    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct App: App.Interface, Sendable {
+        public protocol Interface {
+            func create(_ headers: Svix.API.Stats.Usage.App.Request.CreateHeaders, _ request: Svix.API.Stats.Usage.App.Request.Create) async throws(Svix.Failure) -> Svix.AppUsageStatsOut
+        }
+    }
+}
+
+extension Svix.API.Stats.Usage.App: HTTP.Interface {}
+
+extension Svix.API.Stats.Usage.App.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/stats/usage/app"
+        HTTP.Header.record(Svix.API.Stats.Usage.App.Request.CreateHeaders.self)
+        HTTP.Body.json(Svix.API.Stats.Usage.App.Request.Create.self)
+    }
+}
+
+extension Svix.API.Stats.Usage.App {
+    public enum Request {}
+}
+
+extension Svix.API.Stats.Usage.App.Request {
+    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+        public var idempotencyKey: String?
+
+        public init(idempotencyKey: String? = nil) {
+            self.idempotencyKey = idempotencyKey
+        }
+
+        public static var names: [String] { ["idempotency-key"] }
+        public static var lists: [String] { [] }
+        public static var prefixes: [String] { [] }
+
+        public init(values: Values, prefixed: [String: [String: String]]) {
+            self.init(idempotencyKey: values.idempotencyKey)
+        }
+
+        public var values: Values { .init(idempotencyKey: idempotencyKey) }
+
+        public var prefixed: [String: [String: String]] { [:] }
+
+        @Form(keys: .snake, arrays: .repeated)
+        public struct Values: Hashable, Sendable, Form.Coded {
+            @Named("idempotency-key")
+            public var idempotencyKey: String?
+
+            public init(idempotencyKey: String? = nil) {
+                self.idempotencyKey = idempotencyKey
+            }
+        }
+    }
+}
+
+extension Svix.API.Stats.Usage.App.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var since: String
+        public var until: String
+        @Named("appIds")
+        public var appIds: [String]?
+
+        public init(since: String, until: String, appIds: [String]? = nil) {
+            self.since = since
+            self.until = until
+            self.appIds = appIds
+        }
+    }
+}

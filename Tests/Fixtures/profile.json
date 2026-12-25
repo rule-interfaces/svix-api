@@ -1,0 +1,569 @@
+{
+  "namespace": "Svix",
+  "oneModule": true,
+  "corrections": {
+    "paths": {
+      "/api/v1/auth/app-portal-access/{app_id}": {
+        "x-place": "/auth/app-portal-access/{app_id}"
+      },
+      "/api/v1/auth/whoami": {
+        "x-place": "/auth/whoami"
+      },
+      "/api/v1/auth/logout": {
+        "x-place": "/auth/logout"
+      },
+      "/api/v1/auth/app/{app_id}/expire-all": {
+        "x-place": "/auth/app/{app_id}/expire-all"
+      },
+      "/api/v1/auth/org-group-admin-token": {
+        "x-place": "/auth/org-group-admin-token"
+      },
+      "/api/v1/auth/org-group-admin-token/{key_id}": {
+        "x-place": "/auth/org-group-admin-token/{key_id}"
+      },
+      "/api/v1/auth/org-group-admin-token/{key_id}/expire": {
+        "x-place": "/auth/org-group-admin-token/{key_id}/expire"
+      },
+      "/api/v1/auth/app/{app_id}/poller/{endpoint_id}/token/rotate": {
+        "x-place": "/auth/app/{app_id}/poller/{endpoint_id}/token/rotate"
+      },
+      "/api/v1/auth/app/{app_id}/poller/{endpoint_id}/token": {
+        "x-place": "/auth/app/{app_id}/poller/{endpoint_id}/token"
+      },
+      "/api/v1/auth/app/{app_id}/mcp-token": {
+        "x-place": "/auth/app/{app_id}/mcp-token"
+      },
+      "/api/v1/auth/app/{app_id}/mcp-token/{token_id}": {
+        "x-place": "/auth/app/{app_id}/mcp-token/{token_id}"
+      },
+      "/api/v1/auth/dashboard/mcp-token": {
+        "x-place": "/auth/dashboard/mcp-token"
+      },
+      "/api/v1/auth/dashboard/mcp-token/{token_id}": {
+        "x-place": "/auth/dashboard/mcp-token/{token_id}"
+      },
+      "/api/v1/auth/dashboard/mcp-oauth/client/{client_id}": {
+        "x-place": "/auth/dashboard/mcp-oauth/client/{client_id}"
+      },
+      "/api/v1/auth/dashboard/mcp-oauth/consent": {
+        "x-place": "/auth/dashboard/mcp-oauth/consent"
+      },
+      "/api/v1/auth/dashboard/mcp-oauth/grant": {
+        "x-place": "/auth/dashboard/mcp-oauth/grant"
+      },
+      "/api/v1/auth/dashboard/mcp-oauth/grant/{grant_id}": {
+        "x-place": "/auth/dashboard/mcp-oauth/grant/{grant_id}"
+      },
+      "/api/v1/auth/app/{app_id}/create-message-token": {
+        "x-place": "/auth/app/{app_id}/create-message-token"
+      },
+      "/api/v1/management/authentication/{env_id}/api-token/{key_id}/expire": {
+        "x-place": "/management/authentication/{env_id}/api-token/{key_id}/expire"
+      },
+      "/api/v1/management/authentication/{env_id}/api-token/{key_id}": {
+        "x-place": "/management/authentication/{env_id}/api-token/{key_id}"
+      },
+      "/api/v1/management/authentication/{env_id}/api-token": {
+        "x-place": "/management/authentication/{env_id}/api-token"
+      },
+      "/api/v1/auth/stream-portal-access/{stream_id}": {
+        "x-place": "/auth/stream-portal-access/{stream_id}"
+      },
+      "/api/v1/auth/stream-logout": {
+        "x-place": "/auth/stream-logout"
+      },
+      "/api/v1/auth/stream/{stream_id}/expire-all": {
+        "x-place": "/auth/stream/{stream_id}/expire-all"
+      },
+      "/api/v1/auth/stream/{stream_id}/sink/{sink_id}/poller/token/rotate": {
+        "x-place": "/auth/stream/{stream_id}/sink/{sink_id}/poller/token/rotate"
+      },
+      "/api/v1/auth/stream/{stream_id}/sink/{sink_id}/poller/token": {
+        "x-place": "/auth/stream/{stream_id}/sink/{sink_id}/poller/token"
+      },
+      "/api/v1/app": {
+        "x-place": "/app"
+      },
+      "/api/v1/app/{app_id}": {
+        "x-place": "/app/{app_id}"
+      },
+      "/api/v1/app/{app_id}/alert-email": {
+        "x-place": "/app/{app_id}/alert-email"
+      },
+      "/api/v1/app/{app_id}/settings-internal": {
+        "x-place": "/app/{app_id}/settings-internal"
+      },
+      "/api/v1/app/stats/count-active": {
+        "x-place": "/app/stats/count-active"
+      },
+      "/api/v1/app/{app_id}/stats/attempts": {
+        "x-place": "/app/{app_id}/stats/attempts"
+      },
+      "/api/v1/app/{app_id}/endpoint": {
+        "x-place": "/app/{app_id}/endpoint"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/connector": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/connector"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/settings-internal": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/settings-internal"
+      },
+      "/api/v1/app/{app_id}/mcp-events/subscribe": {
+        "x-place": "/app/{app_id}/mcp-events/subscribe"
+      },
+      "/api/v1/app/{app_id}/mcp-events/unsubscribe": {
+        "x-place": "/app/{app_id}/mcp-events/unsubscribe"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/cancel-msgs": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/cancel-msgs"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/secret": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/secret"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/secret/rotate": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/secret/rotate"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/headers": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/headers"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/transformation": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/transformation"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/transformation/simulate": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/transformation/simulate"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/replay-missing": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/replay-missing"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/bulk-replay": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/bulk-replay"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/oauth": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/oauth"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/ca": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/ca"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/mtls": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/mtls"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/stats": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/stats"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/attempt-stats": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/attempt-stats"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/rate-limit-status": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/rate-limit-status"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/recover": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/recover"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/send-example": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/send-example"
+      },
+      "/api/v1/app/{app_id}/auto-config": {
+        "x-place": "/app/{app_id}/auto-config"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/auto-config": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/auto-config"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/auto-config/rotate": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/auto-config/rotate"
+      },
+      "/api/v1/event-type": {
+        "x-place": "/event-type"
+      },
+      "/api/v1/event-type/list/all": {
+        "x-place": "/event-type/list/all"
+      },
+      "/api/v1/event-type/import/openapi": {
+        "x-place": "/event-type/import/openapi"
+      },
+      "/api/v1/event-type/{event_type_name}": {
+        "x-place": "/event-type/{event_type_name}"
+      },
+      "/api/v1/event-type/{event_type_name}/retry-schedule": {
+        "x-place": "/event-type/{event_type_name}/retry-schedule"
+      },
+      "/api/v1/event-type/export/openapi": {
+        "x-place": "/event-type/export/openapi"
+      },
+      "/api/v1/management/custom-domain": {
+        "x-place": "/management/custom-domain"
+      },
+      "/api/v1/management/custom-domain/{custom_domain_id}": {
+        "x-place": "/management/custom-domain/{custom_domain_id}"
+      },
+      "/api/v1/management/custom-domain/{custom_domain_id}/disable": {
+        "x-place": "/management/custom-domain/{custom_domain_id}/disable"
+      },
+      "/api/v1/management/custom-domain/{custom_domain_id}/enable": {
+        "x-place": "/management/custom-domain/{custom_domain_id}/enable"
+      },
+      "/api/v1/management/environment": {
+        "x-place": "/management/environment"
+      },
+      "/api/v1/management/environment/{env_id}": {
+        "x-place": "/management/environment/{env_id}"
+      },
+      "/api/v1/environment/settings": {
+        "x-place": "/environment/settings"
+      },
+      "/api/v1/environment/export": {
+        "x-place": "/environment/export"
+      },
+      "/api/v1/environment/import": {
+        "x-place": "/environment/import"
+      },
+      "/api/v1/management/environment-settings": {
+        "x-place": "/management/environment-settings"
+      },
+      "/api/v1/management/environment-settings/customer-otel": {
+        "x-place": "/management/environment-settings/customer-otel"
+      },
+      "/api/v1/management/environment-settings/customer-otel/test": {
+        "x-place": "/management/environment-settings/customer-otel/test"
+      },
+      "/api/v1/management/organization/member": {
+        "x-place": "/management/organization/member"
+      },
+      "/api/v1/app/{app_id}/msg": {
+        "x-place": "/app/{app_id}/msg"
+      },
+      "/api/v1/app/{app_id}/msg/batch": {
+        "x-place": "/app/{app_id}/msg/batch"
+      },
+      "/api/v1/app/{app_id}/msg/precheck/active": {
+        "x-place": "/app/{app_id}/msg/precheck/active"
+      },
+      "/api/v1/app/{app_id}/events": {
+        "x-place": "/app/{app_id}/events"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}": {
+        "x-place": "/app/{app_id}/msg/{msg_id}"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/content": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/content"
+      },
+      "/api/v1/app/{app_id}/msg/bulk-expunge": {
+        "x-place": "/app/{app_id}/msg/bulk-expunge"
+      },
+      "/api/v1/app/{app_id}/msg/search": {
+        "x-place": "/app/{app_id}/msg/search"
+      },
+      "/api/v1/app/{app_id}/msg/expunge-all-contents": {
+        "x-place": "/app/{app_id}/msg/expunge-all-contents"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/raw": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/raw"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/msg/test-attempt": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/msg/test-attempt"
+      },
+      "/api/v1/app/{app_id}/attempt/endpoint/{endpoint_id}": {
+        "x-place": "/app/{app_id}/attempt/endpoint/{endpoint_id}"
+      },
+      "/api/v1/app/{app_id}/attempt/endpoint/{endpoint_id}/count": {
+        "x-place": "/app/{app_id}/attempt/endpoint/{endpoint_id}/count"
+      },
+      "/api/v1/app/{app_id}/attempt/msg/{msg_id}": {
+        "x-place": "/app/{app_id}/attempt/msg/{msg_id}"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/msg": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/msg"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/endpoint": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/endpoint"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}/headers": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}/headers"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}/content": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/attempt/{attempt_id}/content"
+      },
+      "/api/v1/app/{app_id}/msg/{msg_id}/endpoint/{endpoint_id}/resend": {
+        "x-place": "/app/{app_id}/msg/{msg_id}/endpoint/{endpoint_id}/resend"
+      },
+      "/api/v1/stats/usage/event-types": {
+        "x-place": "/stats/usage/event-types"
+      },
+      "/api/v1/stats/usage/app": {
+        "x-place": "/stats/usage/app"
+      },
+      "/api/v1/stats/endpoint/count": {
+        "x-place": "/stats/endpoint/count"
+      },
+      "/api/v1/stats/app/{app_id}/ep/{endpoint_id}/attempt": {
+        "x-place": "/stats/app/{app_id}/ep/{endpoint_id}/attempt"
+      },
+      "/api/v1/stats/app/{app_id}/attempt": {
+        "x-place": "/stats/app/{app_id}/attempt"
+      },
+      "/api/v1/app/{app_id}/integration": {
+        "x-place": "/app/{app_id}/integration"
+      },
+      "/api/v1/app/{app_id}/integration/{integ_id}": {
+        "x-place": "/app/{app_id}/integration/{integ_id}"
+      },
+      "/api/v1/app/{app_id}/integration/{integ_id}/key/rotate": {
+        "x-place": "/app/{app_id}/integration/{integ_id}/key/rotate"
+      },
+      "/api/v1/background-task": {
+        "x-place": "/background-task"
+      },
+      "/api/v1/background-task/{task_id}": {
+        "x-place": "/background-task/{task_id}"
+      },
+      "/api/v1/app/{app_id}/autoconfig": {
+        "x-place": "/app/{app_id}/autoconfig"
+      },
+      "/api/v1/app/{app_id}/autoconfig/{autoconfig_id}": {
+        "x-place": "/app/{app_id}/autoconfig/{autoconfig_id}"
+      },
+      "/api/v1/app/{app_id}/autoconfig/{autoconfig_id}/rotate": {
+        "x-place": "/app/{app_id}/autoconfig/{autoconfig_id}/rotate"
+      },
+      "/api/v1/app/{app_id}/autoconfig/{autoconfig_id}/endpoint": {
+        "x-place": "/app/{app_id}/autoconfig/{autoconfig_id}/endpoint"
+      },
+      "/api/v1/app/{app_id}/autoconfig/{autoconfig_id}/destination": {
+        "x-place": "/app/{app_id}/autoconfig/{autoconfig_id}/destination"
+      },
+      "/api/v1/app/{app_id}/destination": {
+        "x-place": "/app/{app_id}/destination"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}": {
+        "x-place": "/app/{app_id}/destination/{destination_id}"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/send-example": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/send-example"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/transformation": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/transformation"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/secret": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/secret"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/secret/rotate": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/secret/rotate"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/headers": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/headers"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/force-retry": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/force-retry"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/last-acked-event": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/last-acked-event"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/next-event": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/next-event"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/skip": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/skip"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/attempt": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/attempt"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/attempt/{attempt_id}": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/attempt/{attempt_id}"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/polling-endpoint/token": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/polling-endpoint/token"
+      },
+      "/api/v1/app/{app_id}/destination/{destination_id}/polling-endpoint/token/rotate": {
+        "x-place": "/app/{app_id}/destination/{destination_id}/polling-endpoint/token/rotate"
+      },
+      "/api/v1/stream/event-type": {
+        "x-place": "/stream/event-type"
+      },
+      "/api/v1/stream/event-type/{name}": {
+        "x-place": "/stream/event-type/{name}"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/events": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/events"
+      },
+      "/api/v1/stream/{stream_id}/events": {
+        "x-place": "/stream/{stream_id}/events"
+      },
+      "/api/v1/stream/{stream_id}/events/latest": {
+        "x-place": "/stream/{stream_id}/events/latest"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/last-acked-event": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/last-acked-event"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/next-event": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/next-event"
+      },
+      "/api/v1/stream/{stream_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}": {
+        "x-place": "/stream/{stream_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}"
+      },
+      "/api/v1/stream/{stream_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}/commit": {
+        "x-place": "/stream/{stream_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}/commit"
+      },
+      "/api/v1/stream/transformations/simulate": {
+        "x-place": "/stream/transformations/simulate"
+      },
+      "/api/v1/stream/transformations/v2/simulate": {
+        "x-place": "/stream/transformations/v2/simulate"
+      },
+      "/api/v1/stream/{stream_id}/sink": {
+        "x-place": "/stream/{stream_id}/sink"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/transformation": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/transformation"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/secret": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/secret"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/secret/rotate": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/secret/rotate"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/headers": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/headers"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/send-example": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/send-example"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/force-retry": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/force-retry"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/skip": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/skip"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/attempt": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/attempt"
+      },
+      "/api/v1/stream/{stream_id}/sink/{sink_id}/attempt/{attempt_id}": {
+        "x-place": "/stream/{stream_id}/sink/{sink_id}/attempt/{attempt_id}"
+      },
+      "/api/v1/stream": {
+        "x-place": "/stream"
+      },
+      "/api/v1/stream/{stream_id}": {
+        "x-place": "/stream/{stream_id}"
+      },
+      "/api/v1/stream/{stream_id}/alert-email": {
+        "x-place": "/stream/{stream_id}/alert-email"
+      },
+      "/api/v1/app/{app_id}/poller/{sink_id}": {
+        "x-place": "/app/{app_id}/poller/{sink_id}"
+      },
+      "/api/v1/app/{app_id}/poller/{sink_id}/consumer/{consumer_id}/seek": {
+        "x-place": "/app/{app_id}/poller/{sink_id}/consumer/{consumer_id}/seek"
+      },
+      "/api/v1/app/{app_id}/poller/{sink_id}/consumer/{consumer_id}": {
+        "x-place": "/app/{app_id}/poller/{sink_id}/consumer/{consumer_id}"
+      },
+      "/api/v1/app/{app_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}": {
+        "x-place": "/app/{app_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}"
+      },
+      "/api/v1/app/{app_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}/commit": {
+        "x-place": "/app/{app_id}/polling-endpoint/{sink_id}/consumer/{consumer_id}/commit"
+      },
+      "/api/v1/operational-webhook/endpoint": {
+        "x-place": "/operational-webhook/endpoint"
+      },
+      "/api/v1/operational-webhook/endpoint/{endpoint_id}": {
+        "x-place": "/operational-webhook/endpoint/{endpoint_id}"
+      },
+      "/api/v1/operational-webhook/endpoint/{endpoint_id}/secret": {
+        "x-place": "/operational-webhook/endpoint/{endpoint_id}/secret"
+      },
+      "/api/v1/operational-webhook/endpoint/{endpoint_id}/secret/rotate": {
+        "x-place": "/operational-webhook/endpoint/{endpoint_id}/secret/rotate"
+      },
+      "/api/v1/operational-webhook/endpoint/{endpoint_id}/headers": {
+        "x-place": "/operational-webhook/endpoint/{endpoint_id}/headers"
+      },
+      "/api/v1/connector": {
+        "x-place": "/connector"
+      },
+      "/api/v1/connector/{connector_id}": {
+        "x-place": "/connector/{connector_id}"
+      },
+      "/api/v1/connector/{connector_id}/options": {
+        "x-place": "/connector/{connector_id}/options"
+      },
+      "/api/v1/connector/simulate": {
+        "x-place": "/connector/simulate"
+      },
+      "/api/v1/connector/oauth/slack": {
+        "x-place": "/connector/oauth/slack"
+      },
+      "/api/v1/connector/oauth/discord": {
+        "x-place": "/connector/oauth/discord"
+      },
+      "/api/v1/connector/oauth/hubspot": {
+        "x-place": "/connector/oauth/hubspot"
+      },
+      "/api/v1/app/{app_id}/endpoint/{endpoint_id}/connector/oauth/hubspot": {
+        "x-place": "/app/{app_id}/endpoint/{endpoint_id}/connector/oauth/hubspot"
+      },
+      "/api/v1/msg/broadcast": {
+        "x-place": "/msg/broadcast"
+      },
+      "/api/v1/events": {
+        "x-place": "/events"
+      },
+      "/api/v1/app/{app_id}/inbound/rotate-url": {
+        "x-place": "/app/{app_id}/inbound/rotate-url"
+      },
+      "/api/v1/health": {
+        "x-place": "/health"
+      },
+      "/api/v1/auth/one-time-token": {
+        "x-place": "/auth/one-time-token"
+      },
+      "/api/v1/auth/one-time-token/exchange": {
+        "x-place": "/auth/one-time-token/exchange"
+      },
+      "/api/v1/auth/one-time-token/finalize": {
+        "x-place": "/auth/one-time-token/finalize"
+      },
+      "/ingest/api/v1/source": {
+        "x-place": "/ingest/source"
+      },
+      "/ingest/api/v1/source/{source_id}": {
+        "x-place": "/ingest/source/{source_id}"
+      },
+      "/ingest/api/v1/source/{source_id}/token/rotate": {
+        "x-place": "/ingest/source/{source_id}/token/rotate"
+      },
+      "/ingest/api/v1/source/{source_id}/dashboard": {
+        "x-place": "/ingest/source/{source_id}/dashboard"
+      },
+      "/ingest/api/v1/source/{source_id}/log": {
+        "x-place": "/ingest/source/{source_id}/log"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint": {
+        "x-place": "/ingest/source/{source_id}/endpoint"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}": {
+        "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}/secret": {
+        "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}/secret"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}/secret/rotate": {
+        "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}/secret/rotate"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}/headers": {
+        "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}/headers"
+      },
+      "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}/transformation": {
+        "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}/transformation"
+      }
+    }
+  }
+}
