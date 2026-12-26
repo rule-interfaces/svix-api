@@ -1,7 +1,6 @@
 public import Svix
 
 extension Svix.API {
-    @frozen
     public enum Laws {}
 }
 
