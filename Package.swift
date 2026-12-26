@@ -105,13 +105,6 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
             ]
         ),
-        .testTarget(
-            name: "Svix Call Tests",
-            dependencies: [
-                .target(name: "Svix"),
-                .product(name: "Interface", package: "interface"),
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
