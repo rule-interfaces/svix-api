@@ -128,26 +128,37 @@ extension Svix {
                     case .objectValueValueValueValueValueValueValueValue(let value): try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValue.coder.json(value)
                     case .objectValueValueValueValueValueValueValueValueValue(let value): try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValue.coder.json(value)
                     case .objectValueValueValueValueValueValueValueValueValueValue(let value): try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.ConnectorOptions.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .other(let value): value
                     }
                 }

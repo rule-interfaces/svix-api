@@ -106,22 +106,31 @@ extension Svix {
                     case .objectValueValueValueValueValueValue(let value): try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValue.coder.json(value)
                     case .objectValueValueValueValueValueValueValue(let value): try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValue.coder.json(value)
                     case .objectValueValueValueValueValueValueValueValue(let value): try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .objectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue(let value):
                         try Svix.StreamTransformationSimulateV2Out.ObjectValueValueValueValueValueValueValueValueValueValueValueValueValueValueValueValue.coder.json(value)
+
                     case .other(let value): value
                     }
                 }
