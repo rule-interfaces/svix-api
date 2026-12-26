@@ -1,57 +1,52 @@
-public import Form
-public import Form_Macros
-public import HTTP
-import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Coder
+public import IETF_RFC_3986
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Ingest.Source {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Log: Log.Interface, Sendable {
-        public protocol Interface {
-            func get(sourceId: String, _ query: Svix.API.Ingest.Source.Log.Request.GetQuery) async throws(Svix.Failure) -> Svix.ListResponseIngestLogOut
-        }
+extension Svix.Path.AppStep.EndpointStep {
+    public struct Oauth: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Ingest.Source.Log: HTTP.Interface {}
-
-extension Svix.API.Ingest.Source.Log.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "ingest/api/v1/source"
-        \.sourceId
-        "log"
-        HTTP.Query.form(Svix.API.Ingest.Source.Log.Request.GetQuery.self)
-    }
+extension Svix.Path.AppStep.EndpointStep {
+    public var oauth: Svix.Path.AppStep.EndpointStep.Oauth { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.API.Ingest.Source.Log {
-    public enum Request {}
-}
+extension Svix.Path.AppStep.EndpointStep.Oauth {
+    public func get() async throws(Svix.Failure) -> Svix.EndpointOauthOut { try await self.contract.app.endpoint.oauth.get(appId: self.appId, endpointId: self.endpointId) }
 
-extension Svix.API.Ingest.Source.Log.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Int64?
-        public var iterator: String?
-        public var order: Svix.API.Ingest.Source.Log.Request.GetQuery.Order?
-
-        public init(limit: Int64? = nil, iterator: String? = nil, order: Svix.API.Ingest.Source.Log.Request.GetQuery.Order? = nil) {
-            self.limit = limit
-            self.iterator = iterator
-            self.order = order
-        }
+    public func replace(
+        grantType: SvixContracts1.App.Endpoint.Oauth.Request.Replace.GrantType,
+        authMethod: SvixContracts1.App.Endpoint.Oauth.Request.Replace.AuthMethod,
+        clientId: String,
+        tokenUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        jwtParams: Svix.ClientSecretJwtParamsIn? = nil,
+        clientSecret: String? = nil,
+        scopes: [String]? = nil,
+        extraParams: [String: String]? = nil,
+        refreshToken: String? = nil,
+        extraHeaders: [String: String]? = nil
+    ) async throws(Svix.Failure) {
+        try await self.contract.app.endpoint.oauth.replace(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Oauth.Request.Replace(
+                grantType: grantType,
+                authMethod: authMethod,
+                clientId: clientId,
+                tokenUrl: tokenUrl,
+                jwtParams: jwtParams,
+                clientSecret: clientSecret,
+                scopes: scopes,
+                extraParams: extraParams,
+                refreshToken: refreshToken,
+                extraHeaders: extraHeaders
+            )
+        )
     }
-}
 
-extension Svix.API.Ingest.Source.Log.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded {
-        case ascending
-        case descending
-    }
+    public func delete() async throws(Svix.Failure) { try await self.contract.app.endpoint.oauth.delete(appId: self.appId, endpointId: self.endpointId) }
 }

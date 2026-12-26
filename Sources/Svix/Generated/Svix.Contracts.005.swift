@@ -1,41 +1,16 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Auth.App.Poller {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Token: Token.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.Auth.App.Poller.Token.Rotate { get }
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.ApiTokenOut
-        }
+extension Svix.Path.Auth {
+    public struct Whoami: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.Auth.App.Poller.Token: HTTP.Interface {}
-
-extension Svix.API.Auth.App.Poller.Token.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/auth/app"
-        \.appId
-        "poller"
-        \.endpointId
-        "token"
-    }
+extension Svix.Path.Auth {
+    public var whoami: Svix.Path.Auth.Whoami { .init(contract: contract) }
 }
 
-extension Svix.API.Auth.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Poller: Poller.Interface, Sendable {
-        public protocol Interface {
-            var token: Svix.API.Auth.App.Poller.Token { get }
-        }
-    }
+extension Svix.Path.Auth.Whoami {
+    public func get() async throws(Svix.Failure) -> Svix.WhoamiOut { try await self.contract.auth.whoami.get() }
 }
-
-extension Svix.API.Auth.App.Poller: HTTP.Interface {}

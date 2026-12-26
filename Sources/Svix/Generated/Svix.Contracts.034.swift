@@ -1,57 +1,23 @@
-import Coder_Macros
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SettingsInternal: SettingsInternal.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String) async throws(Svix.Failure) -> Svix.ApplicationSettingsOut
-            func update(appId: String, _ request: Svix.API.App.SettingsInternal.Request.Update) async throws(Svix.Failure) -> Svix.ApplicationSettingsOut
-        }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let streamId: String
+        package let sinkId: String
     }
 }
 
-extension Svix.API.App.SettingsInternal: HTTP.Interface {}
-
-extension Svix.API.App.SettingsInternal.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "settings-internal"
-    }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token {
+    public var rotate: Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token.Rotate { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
 }
 
-extension Svix.API.App.SettingsInternal.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v1/app"
-        \.appId
-        "settings-internal"
-        HTTP.Body.json(Svix.API.App.SettingsInternal.Request.Update.self)
-    }
-}
-
-extension Svix.API.App.SettingsInternal {
-    public enum Request {}
-}
-
-extension Svix.API.App.SettingsInternal.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        @Named("nonRetryableStatusCodes")
-        public var nonRetryableStatusCodes: [Int64]?
-
-        public init(nonRetryableStatusCodes: [Int64]? = nil) {
-            self.nonRetryableStatusCodes = nonRetryableStatusCodes
-        }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token.Rotate {
+    public func create(
+        _ headers: SvixContracts1.Auth.Stream.Sink.Poller.Token.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts1.Auth.Stream.Sink.Poller.Token.Rotate.Request.Create
+    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.auth.stream.sink.poller.token.rotate.create(streamId: self.streamId, sinkId: self.sinkId, headers, request)
     }
 }

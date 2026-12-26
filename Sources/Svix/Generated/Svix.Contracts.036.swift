@@ -1,50 +1,21 @@
-public import Form
-public import Form_Macros
-public import HTTP
-import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Stats {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attempts: Attempts.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, _ query: Svix.API.App.Stats.Attempts.Request.GetQuery) async throws(Svix.Failure) -> Svix.AppAttemptStatsOut
-        }
+extension Svix.Path.Auth.OneTimeToken {
+    public struct Exchange: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Stats.Attempts: HTTP.Interface {}
-
-extension Svix.API.App.Stats.Attempts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "stats/attempts"
-        HTTP.Query.form(Svix.API.App.Stats.Attempts.Request.GetQuery.self)
-    }
+extension Svix.Path.Auth.OneTimeToken {
+    public var exchange: Svix.Path.Auth.OneTimeToken.Exchange { .init(contract: contract) }
 }
 
-extension Svix.API.App.Stats.Attempts {
-    public enum Request {}
-}
-
-extension Svix.API.App.Stats.Attempts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var since: String
-        public var until: String
-        public var eventTypes: [String]?
-
-        public init(since: String, until: String, eventTypes: [String]? = nil) {
-            self.since = since
-            self.until = until
-            self.eventTypes = eventTypes
-        }
+extension Svix.Path.Auth.OneTimeToken.Exchange {
+    public func create(
+        _ headers: SvixContracts1.Auth.OneTimeToken.Exchange.Request.CreateHeaders,
+        _ request: SvixContracts1.Auth.OneTimeToken.Exchange.Request.Create
+    ) async throws(Svix.Failure) -> Svix.OneTimeTokenOut {
+        try await self.contract.auth.oneTimeToken.exchange.create(headers, request)
     }
 }

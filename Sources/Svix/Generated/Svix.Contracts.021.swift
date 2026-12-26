@@ -1,81 +1,22 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Auth.OneTimeToken {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Finalize: Finalize.Interface, Sendable {
-        public protocol Interface {
-            func create(_ headers: Svix.API.Auth.OneTimeToken.Finalize.Request.CreateHeaders, _ request: Svix.API.Auth.OneTimeToken.Finalize.Request.Create) async throws(Svix.Failure)
-        }
+extension Svix.Path.Auth.Dashboard.McpOauth {
+    public struct Grant: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.Auth.OneTimeToken.Finalize: HTTP.Interface {}
-
-extension Svix.API.Auth.OneTimeToken.Finalize.Create: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/auth/one-time-token/finalize"
-        HTTP.Header.record(Svix.API.Auth.OneTimeToken.Finalize.Request.CreateHeaders.self)
-        HTTP.Body.json(Svix.API.Auth.OneTimeToken.Finalize.Request.Create.self)
-    }
+extension Svix.Path.Auth.Dashboard.McpOauth {
+    public var grant: Svix.Path.Auth.Dashboard.McpOauth.Grant { .init(contract: contract) }
 }
 
-extension Svix.API.Auth.OneTimeToken.Finalize {
-    public enum Request {}
-}
-
-extension Svix.API.Auth.OneTimeToken.Finalize.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
-    }
-}
-
-extension Svix.API.Auth.OneTimeToken.Finalize.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("oneTimeToken")
-        public var oneTimeToken: String
-
-        public init(oneTimeToken: String) {
-            self.oneTimeToken = oneTimeToken
-        }
+extension Svix.Path.Auth.Dashboard.McpOauth.Grant {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts1.Auth.Dashboard.McpOauth.Grant.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseMcpOAuthGrantOut {
+        try await self.contract.auth.dashboard.mcpOauth.grant.get(SvixContracts1.Auth.Dashboard.McpOauth.Grant.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
 }

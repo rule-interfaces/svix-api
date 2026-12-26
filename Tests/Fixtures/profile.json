@@ -1,6 +1,5 @@
 {
   "namespace": "Svix",
-  "oneModule": true,
   "corrections": {
     "paths": {
       "/api/v1/auth/app-portal-access/{app_id}": {

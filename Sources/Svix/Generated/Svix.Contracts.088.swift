@@ -1,29 +1,29 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.App.Destination {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NextEvent: NextEvent.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, destinationId: String) async throws(Svix.Failure) -> Svix.EventOut
-        }
+extension Svix.Path.OperationalWebhook {
+    public struct Endpoint: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Destination.NextEvent: HTTP.Interface {}
+extension Svix.Path.OperationalWebhook {
+    public var endpoint: Svix.Path.OperationalWebhook.Endpoint { .init(contract: contract) }
+}
 
-extension Svix.API.App.Destination.NextEvent.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "destination"
-        \.destinationId
-        "next-event"
+extension Svix.Path.OperationalWebhook.Endpoint {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts2.OperationalWebhook.Endpoint.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseOperationalWebhookEndpointOut {
+        try await self.contract.operationalWebhook.endpoint.get(SvixContracts2.OperationalWebhook.Endpoint.Request.GetQuery(limit: limit, iterator: iterator, order: order))
+    }
+
+    public func create(
+        _ headers: SvixContracts2.OperationalWebhook.Endpoint.Request.CreateHeaders,
+        _ request: SvixContracts2.OperationalWebhook.Endpoint.Request.Create
+    ) async throws(Svix.Failure) -> Svix.OperationalWebhookEndpointOut {
+        try await self.contract.operationalWebhook.endpoint.create(headers, request)
     }
 }

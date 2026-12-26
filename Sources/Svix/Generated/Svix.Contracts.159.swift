@@ -1,87 +1,26 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Ingest.Source.Token {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rotate: Rotate.Interface, Sendable {
-        public protocol Interface {
-            func create(
-                sourceId: String,
-                _ headers: Svix.API.Ingest.Source.Token.Rotate.Request.CreateHeaders,
-                _ request: Svix.API.Ingest.Source.Token.Rotate.Request.Create
-            ) async throws(Svix.Failure) -> Svix.RotateTokenOut
-        }
+extension Svix.Path.AppStep.EndpointStep {
+    public struct Transformation: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Ingest.Source.Token.Rotate: HTTP.Interface {}
-
-extension Svix.API.Ingest.Source.Token.Rotate.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "ingest/api/v1/source"
-        \.sourceId
-        "token/rotate"
-        HTTP.Header.record(Svix.API.Ingest.Source.Token.Rotate.Request.CreateHeaders.self)
-        HTTP.Body.json(Svix.API.Ingest.Source.Token.Rotate.Request.Create.self)
-    }
+extension Svix.Path.AppStep.EndpointStep {
+    public var transformation: Svix.Path.AppStep.EndpointStep.Transformation { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.API.Ingest.Source.Token.Rotate {
-    public enum Request {}
-}
+extension Svix.Path.AppStep.EndpointStep.Transformation {
+    public func get() async throws(Svix.Failure) -> Svix.EndpointTransformationOut { try await self.contract.app.endpoint.transformation.get(appId: self.appId, endpointId: self.endpointId) }
 
-extension Svix.API.Ingest.Source.Token.Rotate.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
-    }
-}
-
-extension Svix.API.Ingest.Source.Token.Rotate.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("gracePeriodSeconds")
-        public var gracePeriodSeconds: Int64?
-
-        public init(gracePeriodSeconds: Int64? = nil) {
-            self.gracePeriodSeconds = gracePeriodSeconds
-        }
+    public func update(code: String? = nil, enabled: Bool? = nil, variables: [String: String]? = nil) async throws(Svix.Failure) {
+        try await self.contract.app.endpoint.transformation.update(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Transformation.Request.Update(code: code, enabled: enabled, variables: variables)
+        )
     }
 }

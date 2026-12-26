@@ -1,23 +1,17 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Auth: Auth.Interface, Sendable {
-        public protocol Interface {
-            var appPortalAccess: Svix.API.Auth.AppPortalAccess { get }
-            var whoami: Svix.API.Auth.Whoami { get }
-            var logout: Svix.API.Auth.Logout { get }
-            var app: Svix.API.Auth.App { get }
-            var orgGroupAdminToken: Svix.API.Auth.OrgGroupAdminToken { get }
-            var dashboard: Svix.API.Auth.Dashboard { get }
-            var streamPortalAccess: Svix.API.Auth.StreamPortalAccess { get }
-            var streamLogout: Svix.API.Auth.StreamLogout { get }
-            var stream: Svix.API.Auth.Stream { get }
-            var oneTimeToken: Svix.API.Auth.OneTimeToken { get }
-        }
+extension Svix.Path.Auth.Dashboard.McpOauth {
+    public struct GrantStep: Sendable {
+        package let contract: SvixContracts.API
+        package let grantId: String
     }
 }
 
-extension Svix.API.Auth: HTTP.Interface {}
+extension Svix.Path.Auth.Dashboard.McpOauth {
+    public func grant(_ grantId: String) -> Svix.Path.Auth.Dashboard.McpOauth.GrantStep { .init(contract: contract, grantId: grantId) }
+}
+
+extension Svix.Path.Auth.Dashboard.McpOauth.GrantStep {
+    public func delete() async throws(Svix.Failure) { try await self.contract.auth.dashboard.mcpOauth.grant.delete(grantId: self.grantId) }
+}

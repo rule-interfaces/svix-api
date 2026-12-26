@@ -6,6 +6,8 @@ Class: composition.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
+The API description `Tests/Fixtures/openapi.json` keeps its vendor's licence, MIT (`Tests/Fixtures/openapi.LICENSE`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add.
+
 This package is independent of Svix: Svix neither makes nor endorses it.
 
 ## Install
@@ -36,7 +38,7 @@ This package is independent of Svix: Svix neither makes nor endorses it.
 
 ## Operations
 
-`Svix.API` holds the 270 operations of the description of Svix's API from which Svix's own SDKs are generated, [codegen/lib-openapi.json](https://github.com/svix/svix-webhooks/blob/3e76618dccd36293d3fdee1c4bfb5fca038ea3ec/codegen/lib-openapi.json) at commit 3e76618, version 1.960.0. It is pinned as published at `Tests/Fixtures/openapi.json`, and `Sources/Svix/Generated` is written from it: `swift run --traits Generator "Svix Generator" generate`.
+`Svix.API` holds the 270 operations of the description of Svix's API from which Svix's own SDKs are generated, [codegen/lib-openapi.json](https://github.com/svix/svix-webhooks/blob/3e76618dccd36293d3fdee1c4bfb5fca038ea3ec/codegen/lib-openapi.json) at commit 3e76618, version 1.960.0. It is pinned as published at `Tests/Fixtures/openapi.json`, and the `Generated` folders of `Sources/Svix`, `Sources/Svix Types` and `Sources/Svix Contracts 1` and `2` are written from it: `swift run --traits Generator "Svix Generator" generate`.
 
 A call is named by its path without `api/v1`. `Svix.client(token:over:)` sends to the region that the token ends with.
 

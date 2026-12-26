@@ -1,90 +1,27 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint.AutoConfig {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rotate: Rotate.Interface, Sendable {
-        public protocol Interface {
-            func create(
-                appId: String,
-                endpointId: String,
-                _ headers: Svix.API.App.Endpoint.AutoConfig.Rotate.Request.CreateHeaders,
-                _ request: Svix.API.App.Endpoint.AutoConfig.Rotate.Request.Create
-            ) async throws(Svix.Failure) -> Svix.AutoConfigV1Out
-        }
+extension Svix.Path.Management {
+    public struct CustomDomainStep: Sendable {
+        package let contract: SvixContracts.API
+        package let customDomainId: String
     }
 }
 
-extension Svix.API.App.Endpoint.AutoConfig.Rotate: HTTP.Interface {}
+extension Svix.Path.Management {
+    public func customDomain(_ customDomainId: String) -> Svix.Path.Management.CustomDomainStep { .init(contract: contract, customDomainId: customDomainId) }
+}
 
-extension Svix.API.App.Endpoint.AutoConfig.Rotate.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "auto-config/rotate"
-        HTTP.Header.record(Svix.API.App.Endpoint.AutoConfig.Rotate.Request.CreateHeaders.self)
-        HTTP.Body.json(Svix.API.App.Endpoint.AutoConfig.Rotate.Request.Create.self)
+extension Svix.Path.Management.CustomDomainStep {
+    public func get() async throws(Svix.Failure) -> Svix.CustomDomainOut { try await self.contract.management.customDomain.get(customDomainId: self.customDomainId) }
+
+    public func delete() async throws(Svix.Failure) { try await self.contract.management.customDomain.delete(customDomainId: self.customDomainId) }
+
+    public func disable(idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.CustomDomainOut {
+        try await self.contract.management.customDomain.disable(customDomainId: self.customDomainId, SvixContracts1.Management.CustomDomain.Request.DisableHeaders(idempotencyKey: idempotencyKey))
     }
-}
 
-extension Svix.API.App.Endpoint.AutoConfig.Rotate {
-    public enum Request {}
-}
-
-extension Svix.API.App.Endpoint.AutoConfig.Rotate.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
-    }
-}
-
-extension Svix.API.App.Endpoint.AutoConfig.Rotate.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("signingSecret")
-        public var signingSecret: Svix.EndpointSecretRotateIn?
-
-        public init(signingSecret: Svix.EndpointSecretRotateIn? = nil) {
-            self.signingSecret = signingSecret
-        }
+    public func enable(idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.CustomDomainOut {
+        try await self.contract.management.customDomain.enable(customDomainId: self.customDomainId, SvixContracts1.Management.CustomDomain.Request.EnableHeaders(idempotencyKey: idempotencyKey))
     }
 }

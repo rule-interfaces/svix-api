@@ -1,38 +1,18 @@
-public import HTTP
-public import HTTP_Router_Interface
-import IETF_RFC_9110
-public import Interface
+import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.App.Msg {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Precheck: Precheck.Interface, Sendable {
-        public protocol Interface {
-            var active: Svix.API.App.Msg.Precheck.Active { get }
-        }
+extension Svix.Path.EventType.Export {
+    public struct Openapi: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Msg.Precheck: HTTP.Interface {}
-
-extension Svix.API.App.Msg {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Content: Content.Interface, Sendable {
-        public protocol Interface {
-            func delete(appId: String, msgId: String) async throws(Svix.Failure)
-        }
-    }
+extension Svix.Path.EventType.Export {
+    public var openapi: Svix.Path.EventType.Export.Openapi { .init(contract: contract) }
 }
 
-extension Svix.API.App.Msg.Content: HTTP.Interface {}
-
-extension Svix.API.App.Msg.Content.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v1/app"
-        \.appId
-        "msg"
-        \.msgId
-        "content"
+extension Svix.Path.EventType.Export.Openapi {
+    public func create(idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.ExportEventTypeOut {
+        try await self.contract.eventType.export.openapi.create(SvixContracts2.EventType.Export.Openapi.Request.CreateHeaders(idempotencyKey: idempotencyKey))
     }
 }

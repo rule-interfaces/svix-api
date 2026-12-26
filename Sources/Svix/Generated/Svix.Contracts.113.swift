@@ -1,25 +1,26 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.Stats.Usage {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct EventTypes: EventTypes.Interface, Sendable {
-        public protocol Interface {
-            func replace() async throws(Svix.Failure) -> Svix.AggregateEventTypesOut
-        }
+extension Svix.Path.Ingest.SourceStep.EndpointStep {
+    public struct Headers: Sendable {
+        package let contract: SvixContracts.API
+        package let sourceId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Stats.Usage.EventTypes: HTTP.Interface {}
+extension Svix.Path.Ingest.SourceStep.EndpointStep {
+    public var headers: Svix.Path.Ingest.SourceStep.EndpointStep.Headers { .init(contract: contract, sourceId: sourceId, endpointId: endpointId) }
+}
 
-extension Svix.API.Stats.Usage.EventTypes.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/stats/usage/event-types"
+extension Svix.Path.Ingest.SourceStep.EndpointStep.Headers {
+    public func get() async throws(Svix.Failure) -> Svix.IngestEndpointHeadersOut { try await self.contract.ingest.source.endpoint.headers.get(sourceId: self.sourceId, endpointId: self.endpointId) }
+
+    public func replace(headers: [String: String]) async throws(Svix.Failure) {
+        try await self.contract.ingest.source.endpoint.headers.replace(
+            sourceId: self.sourceId,
+            endpointId: self.endpointId,
+            SvixContracts2.Ingest.Source.Endpoint.Headers.Request.Replace(headers: headers)
+        )
     }
 }

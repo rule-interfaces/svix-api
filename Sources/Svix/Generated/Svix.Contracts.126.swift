@@ -1,29 +1,12 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Types
 
-extension Svix.API.Stream.Sink {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NextEvent: NextEvent.Interface, Sendable {
-        public protocol Interface {
-            func get(streamId: String, sinkId: String) async throws(Svix.Failure) -> Svix.EventOut
-        }
+extension Svix.Path.AppStep.Msg {
+    public struct Precheck: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stream.Sink.NextEvent: HTTP.Interface {}
-
-extension Svix.API.Stream.Sink.NextEvent.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/stream"
-        \.streamId
-        "sink"
-        \.sinkId
-        "next-event"
-    }
+extension Svix.Path.AppStep.Msg {
+    public var precheck: Svix.Path.AppStep.Msg.Precheck { .init(contract: contract, appId: appId) }
 }

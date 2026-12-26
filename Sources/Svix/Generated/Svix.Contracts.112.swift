@@ -1,16 +1,23 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Environment: Environment.Interface, Sendable {
-        public protocol Interface {
-            var settings: Svix.API.Environment.Settings { get }
-            var export: Svix.API.Environment.Export { get }
-            var `import`: Svix.API.Environment.Import { get }
-        }
+extension Svix.Path.Ingest.SourceStep.EndpointStep.Secret {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let sourceId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Environment: HTTP.Interface {}
+extension Svix.Path.Ingest.SourceStep.EndpointStep.Secret {
+    public var rotate: Svix.Path.Ingest.SourceStep.EndpointStep.Secret.Rotate { .init(contract: contract, sourceId: sourceId, endpointId: endpointId) }
+}
+
+extension Svix.Path.Ingest.SourceStep.EndpointStep.Secret.Rotate {
+    public func create(
+        _ headers: SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.Create
+    ) async throws(Svix.Failure) {
+        try await self.contract.ingest.source.endpoint.secret.rotate.create(sourceId: self.sourceId, endpointId: self.endpointId, headers, request)
+    }
+}

@@ -1,0 +1,1 @@
+public enum SvixContracts1 {}

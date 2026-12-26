@@ -1,14 +1,11 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.Management {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Authentication: Authentication.Interface, Sendable {
-        public protocol Interface {
-            var apiToken: Svix.API.Management.Authentication.ApiToken { get }
-        }
+extension Svix.Path.Auth {
+    public struct StreamPortalAccess: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.Management.Authentication: HTTP.Interface {}
+extension Svix.Path.Auth {
+    public var streamPortalAccess: Svix.Path.Auth.StreamPortalAccess { .init(contract: contract) }
+}

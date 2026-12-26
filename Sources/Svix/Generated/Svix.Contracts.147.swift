@@ -1,14 +1,13 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OperationalWebhook: OperationalWebhook.Interface, Sendable {
-        public protocol Interface {
-            var endpoint: Svix.API.OperationalWebhook.Endpoint { get }
-        }
+extension Svix.Path.AppStep.PollingEndpoint.Item {
+    public struct Consumer: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let sinkId: String
     }
 }
 
-extension Svix.API.OperationalWebhook: HTTP.Interface {}
+extension Svix.Path.AppStep.PollingEndpoint.Item {
+    public var consumer: Svix.Path.AppStep.PollingEndpoint.Item.Consumer { .init(contract: contract, appId: appId, sinkId: sinkId) }
+}

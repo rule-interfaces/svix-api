@@ -1,44 +1,18 @@
-public import HTTP
-public import HTTP_Router_Interface
-import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AlertEmail: AlertEmail.Interface, Sendable {
-        public protocol Interface {
-            func update(appId: String, _ request: Svix.API.App.AlertEmail.Request.Update) async throws(Svix.Failure)
-        }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller {
+    public struct Token: Sendable {
+        package let contract: SvixContracts.API
+        package let streamId: String
+        package let sinkId: String
     }
 }
 
-extension Svix.API.App.AlertEmail: HTTP.Interface {}
-
-extension Svix.API.App.AlertEmail.Update: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v1/app"
-        \.appId
-        "alert-email"
-        HTTP.Body.json(Svix.API.App.AlertEmail.Request.Update.self)
-    }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller {
+    public var token: Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
 }
 
-extension Svix.API.App.AlertEmail {
-    public enum Request {}
-}
-
-extension Svix.API.App.AlertEmail.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var email: String?
-
-        public init(email: String? = nil) {
-            self.email = email
-        }
-    }
+extension Svix.Path.Auth.Stream.Item.SinkStep.Poller.Token {
+    public func get() async throws(Svix.Failure) -> Svix.ApiTokenOut { try await self.contract.auth.stream.sink.poller.token.get(streamId: self.streamId, sinkId: self.sinkId) }
 }

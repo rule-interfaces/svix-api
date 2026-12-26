@@ -1,14 +1,21 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stats {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Endpoint: Endpoint.Interface, Sendable {
-        public protocol Interface {
-            var count: Svix.API.Stats.Endpoint.Count { get }
-        }
+extension Svix.Path.AppStep {
+    public struct SettingsInternal: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stats.Endpoint: HTTP.Interface {}
+extension Svix.Path.AppStep {
+    public var settingsInternal: Svix.Path.AppStep.SettingsInternal { .init(contract: contract, appId: appId) }
+}
+
+extension Svix.Path.AppStep.SettingsInternal {
+    public func get() async throws(Svix.Failure) -> Svix.ApplicationSettingsOut { try await self.contract.app.settingsInternal.get(appId: self.appId) }
+
+    public func update(nonRetryableStatusCodes: [Int64]? = nil) async throws(Svix.Failure) -> Svix.ApplicationSettingsOut {
+        try await self.contract.app.settingsInternal.update(appId: self.appId, SvixContracts1.App.SettingsInternal.Request.Update(nonRetryableStatusCodes: nonRetryableStatusCodes))
+    }
+}

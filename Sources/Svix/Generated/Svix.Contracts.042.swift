@@ -1,30 +1,33 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Secret: Secret.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.App.Endpoint.Secret.Rotate { get }
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.EndpointSecretOut
-        }
+extension Svix.Path.Management.Authentication.Item {
+    public struct ApiToken: Sendable {
+        package let contract: SvixContracts.API
+        package let envId: String
     }
 }
 
-extension Svix.API.App.Endpoint.Secret: HTTP.Interface {}
+extension Svix.Path.Management.Authentication.Item {
+    public var apiToken: Svix.Path.Management.Authentication.Item.ApiToken { .init(contract: contract, envId: envId) }
+}
 
-extension Svix.API.App.Endpoint.Secret.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "secret"
+extension Svix.Path.Management.Authentication.Item.ApiToken {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts1.Management.Authentication.ApiToken.Request.GetEnvIdQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseApiTokenCensoredOut {
+        try await self.contract.management.authentication.apiToken.get(
+            envId: self.envId,
+            SvixContracts1.Management.Authentication.ApiToken.Request.GetEnvIdQuery(limit: limit, iterator: iterator, order: order)
+        )
+    }
+
+    public func create(
+        _ headers: SvixContracts1.Management.Authentication.ApiToken.Request.CreateHeaders,
+        _ request: SvixContracts1.Management.Authentication.ApiToken.Request.Create
+    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.management.authentication.apiToken.create(envId: self.envId, headers, request)
     }
 }

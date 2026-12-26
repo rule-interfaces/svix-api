@@ -1,25 +1,19 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Types
 
-extension Svix.API.Auth {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Whoami: Whoami.Interface, Sendable {
-        public protocol Interface {
-            func get() async throws(Svix.Failure) -> Svix.WhoamiOut
-        }
+extension Svix {
+    public struct Path: Sendable {
+        package let contract: SvixContracts.API
+
+        public init(_ api: SvixContracts.API) { contract = api }
     }
 }
 
-extension Svix.API.Auth.Whoami: HTTP.Interface {}
-
-extension Svix.API.Auth.Whoami.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/auth/whoami"
+extension Svix.Path {
+    public struct Auth: Sendable {
+        package let contract: SvixContracts.API
     }
+}
+
+extension Svix.Path {
+    public var auth: Svix.Path.Auth { .init(contract: contract) }
 }

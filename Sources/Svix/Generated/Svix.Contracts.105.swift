@@ -1,57 +1,52 @@
-import Coder_Macros
 public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import HTTP_Router_Reply
+public import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.EventType {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RetrySchedule: RetrySchedule.Interface, Sendable {
-        public protocol Interface {
-            func get(eventTypeName: String) async throws(Svix.Failure) -> Svix.RetryScheduleInOut
-            func replace(eventTypeName: String, _ request: Svix.API.EventType.RetrySchedule.Request.Replace) async throws(Svix.Failure) -> Svix.RetryScheduleInOut
-        }
+extension Svix.Path.Ingest {
+    public struct SourceStep: Sendable {
+        package let contract: SvixContracts.API
+        package let sourceId: String
     }
 }
 
-extension Svix.API.EventType.RetrySchedule: HTTP.Interface {}
+extension Svix.Path.Ingest {
+    public func source(_ sourceId: String) -> Svix.Path.Ingest.SourceStep { .init(contract: contract, sourceId: sourceId) }
+}
 
-extension Svix.API.EventType.RetrySchedule.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/event-type"
-        \.eventTypeName
-        "retry-schedule"
+extension Svix.Path.Ingest.SourceStep {
+    public func get() async throws(Svix.Failure) -> Svix.IngestSourceOut { try await self.contract.ingest.source.get(sourceId: self.sourceId) }
+
+    public func replace(
+        name: String,
+        type: SvixContracts2.Ingest.Source.Request.Replace.TypeValue,
+        uid: String? = nil,
+        metadata: [String: String]? = nil,
+        config: SvixContracts2.Ingest.Source.Request.Replace.Config? = nil
+    ) async throws(Svix.Failure) -> Svix.IngestSourceOut {
+        try await self.contract.ingest.source.replace(sourceId: self.sourceId, SvixContracts2.Ingest.Source.Request.Replace(name: name, type: type, uid: uid, metadata: metadata, config: config)).body
     }
-}
 
-extension Svix.API.EventType.RetrySchedule.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/event-type"
-        \.eventTypeName
-        "retry-schedule"
-        HTTP.Body.json(Svix.API.EventType.RetrySchedule.Request.Replace.self)
+    public func update(name: String? = nil, uid: String? = nil, metadata: [String: String]? = nil) async throws(Svix.Failure) -> Svix.IngestSourceOut {
+        try await self.contract.ingest.source.update(sourceId: self.sourceId, SvixContracts2.Ingest.Source.Request.Update(name: name, uid: uid, metadata: metadata))
     }
-}
 
-extension Svix.API.EventType.RetrySchedule {
-    public enum Request {}
-}
+    public func delete() async throws(Svix.Failure) { try await self.contract.ingest.source.delete(sourceId: self.sourceId) }
 
-extension Svix.API.EventType.RetrySchedule.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        @Named("retrySchedule")
-        public var retrySchedule: [Svix.Duration]?
+    public func dashboard(
+        _ headers: SvixContracts2.Ingest.Source.Request.DashboardHeaders,
+        _ request: SvixContracts2.Ingest.Source.Request.Dashboard
+    ) async throws(Svix.Failure) -> Svix.AppPortalAccessOut {
+        try await self.contract.ingest.source.dashboard(sourceId: self.sourceId, headers, request)
+    }
 
-        public init(retrySchedule: [Svix.Duration]? = nil) {
-            self.retrySchedule = retrySchedule
-        }
+    public func replaceReply(
+        name: String,
+        type: SvixContracts2.Ingest.Source.Request.Replace.TypeValue,
+        uid: String? = nil,
+        metadata: [String: String]? = nil,
+        config: SvixContracts2.Ingest.Source.Request.Replace.Config? = nil
+    ) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.IngestSourceOut> {
+        try await self.contract.ingest.source.replace(sourceId: self.sourceId, SvixContracts2.Ingest.Source.Request.Replace(name: name, type: type, uid: uid, metadata: metadata, config: config))
     }
 }

@@ -1,59 +1,196 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Coder
+public import IETF_RFC_3986
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ca: Ca.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.EndpointServerCaOut
-            func replace(appId: String, endpointId: String, _ request: Svix.API.App.Endpoint.Ca.Request.Replace) async throws(Svix.Failure)
-        }
+extension Svix.Path.Management {
+    public struct EnvironmentSettings: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Endpoint.Ca: HTTP.Interface {}
+extension Svix.Path.Management {
+    public var environmentSettings: Svix.Path.Management.EnvironmentSettings { .init(contract: contract) }
+}
 
-extension Svix.API.App.Endpoint.Ca.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "ca"
+extension Svix.Path.Management.EnvironmentSettings {
+    public func get() async throws(Svix.Failure) -> Svix.SettingsInternalOut { try await self.contract.management.environmentSettings.get() }
+
+    public func replace(
+        retryPolicy: [Int32]? = nil,
+        requireEndpointChannel: Bool? = nil,
+        whitelabelHeaders: Bool? = nil,
+        sendSvixWebhookHeaders: Bool? = nil,
+        enableMsgAtmptLog: Bool? = nil,
+        enableOtlp: Bool? = nil,
+        customColor: String? = nil,
+        customLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        customThemeOverride: Svix.CustomThemeOverride? = nil,
+        customStringsOverride: Svix.CustomStringsOverride? = nil,
+        customBaseFontSize: Int64? = nil,
+        customFontFamily: String? = nil,
+        customFontFamilyUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        customFontStack: String? = nil,
+        disableEndpointOnFailure: Bool? = nil,
+        displayName: String? = nil,
+        eventCatalogPublished: Bool? = nil,
+        enforceHttps: Bool? = nil,
+        enableChannels: Bool? = nil,
+        enableMessageStream: Bool? = nil,
+        advancedDestinations: [SvixContracts1.Management.EnvironmentSettings.Request.Replace.AdvancedDestinations]? = nil,
+        readOnly: Bool? = nil,
+        enableIntegrationManagement: Bool? = nil,
+        enableTransformations: Bool? = nil,
+        requireEndpointFilterTypes: Bool? = nil,
+        enableEndpointOauthConfig: Bool? = nil,
+        enableEndpointMtlsConfig: Bool? = nil,
+        colorPaletteLight: Svix.CustomColorPalette? = nil,
+        colorPaletteDark: Svix.CustomColorPalette? = nil,
+        showUseSvixPlay: Bool? = nil,
+        wipeSuccessfulPayload: Bool? = nil,
+        enableApplicationAlerts: Bool? = nil,
+        applicationAlertEvents: [SvixContracts1.Management.EnvironmentSettings.Request.Replace.ApplicationAlertEvents]? = nil,
+        applicationAlertsDashboardUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        applicationAlertsLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        showFeatureTooltips: Bool? = nil,
+        webhooksAutoConfig: Bool? = nil,
+        endpointsPerAppLimit: UInt32? = nil,
+        channelsPerEndpointLimit: UInt32? = nil,
+        mcpToken: Bool? = nil
+    ) async throws(Svix.Failure) -> Svix.SettingsInternalUpdateOut {
+        try await self.contract.management.environmentSettings.replace(
+            SvixContracts1.Management.EnvironmentSettings.Request.Replace(
+                retryPolicy: retryPolicy,
+                requireEndpointChannel: requireEndpointChannel,
+                whitelabelHeaders: whitelabelHeaders,
+                sendSvixWebhookHeaders: sendSvixWebhookHeaders,
+                enableMsgAtmptLog: enableMsgAtmptLog,
+                enableOtlp: enableOtlp,
+                customColor: customColor,
+                customLogoUrl: customLogoUrl,
+                customThemeOverride: customThemeOverride,
+                customStringsOverride: customStringsOverride,
+                customBaseFontSize: customBaseFontSize,
+                customFontFamily: customFontFamily,
+                customFontFamilyUrl: customFontFamilyUrl,
+                customFontStack: customFontStack,
+                disableEndpointOnFailure: disableEndpointOnFailure,
+                displayName: displayName,
+                eventCatalogPublished: eventCatalogPublished,
+                enforceHttps: enforceHttps,
+                enableChannels: enableChannels,
+                enableMessageStream: enableMessageStream,
+                advancedDestinations: advancedDestinations,
+                readOnly: readOnly,
+                enableIntegrationManagement: enableIntegrationManagement,
+                enableTransformations: enableTransformations,
+                requireEndpointFilterTypes: requireEndpointFilterTypes,
+                enableEndpointOauthConfig: enableEndpointOauthConfig,
+                enableEndpointMtlsConfig: enableEndpointMtlsConfig,
+                colorPaletteLight: colorPaletteLight,
+                colorPaletteDark: colorPaletteDark,
+                showUseSvixPlay: showUseSvixPlay,
+                wipeSuccessfulPayload: wipeSuccessfulPayload,
+                enableApplicationAlerts: enableApplicationAlerts,
+                applicationAlertEvents: applicationAlertEvents,
+                applicationAlertsDashboardUrl: applicationAlertsDashboardUrl,
+                applicationAlertsLogoUrl: applicationAlertsLogoUrl,
+                showFeatureTooltips: showFeatureTooltips,
+                webhooksAutoConfig: webhooksAutoConfig,
+                endpointsPerAppLimit: endpointsPerAppLimit,
+                channelsPerEndpointLimit: channelsPerEndpointLimit,
+                mcpToken: mcpToken
+            )
+        )
     }
-}
 
-extension Svix.API.App.Endpoint.Ca.Replace: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "ca"
-        HTTP.Body.json(Svix.API.App.Endpoint.Ca.Request.Replace.self)
-    }
-}
-
-extension Svix.API.App.Endpoint.Ca {
-    public enum Request {}
-}
-
-extension Svix.API.App.Endpoint.Ca.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var cert: String?
-
-        public init(cert: String? = nil) {
-            self.cert = cert
-        }
+    public func update(
+        customColor: String? = nil,
+        customLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        customThemeOverride: Svix.CustomThemeOverride? = nil,
+        customStringsOverride: Svix.CustomStringsOverride? = nil,
+        customBaseFontSize: Int64? = nil,
+        customFontFamily: String? = nil,
+        customFontFamilyUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        customFontStack: String? = nil,
+        disableEndpointOnFailure: Bool? = nil,
+        displayName: String? = nil,
+        enableChannels: Bool? = nil,
+        enableEndpointMtlsConfig: Bool? = nil,
+        enableEndpointOauthConfig: Bool? = nil,
+        enableIntegrationManagement: Bool? = nil,
+        enableMessageStream: Bool? = nil,
+        advancedDestinations: [SvixContracts1.Management.EnvironmentSettings.Request.Update.AdvancedDestinations]? = nil,
+        ipAllowlist: [String]? = nil,
+        enableMsgAtmptLog: Bool? = nil,
+        enableOtlp: Bool? = nil,
+        enableTransformations: Bool? = nil,
+        enforceHttps: Bool? = nil,
+        eventCatalogPublished: Bool? = nil,
+        readOnly: Bool? = nil,
+        requireEndpointChannel: Bool? = nil,
+        requireEndpointFilterTypes: Bool? = nil,
+        retryPolicy: [Int32]? = nil,
+        whitelabelHeaders: Bool? = nil,
+        sendSvixWebhookHeaders: Bool? = nil,
+        colorPaletteLight: Svix.CustomColorPalette? = nil,
+        colorPaletteDark: Svix.CustomColorPalette? = nil,
+        showUseSvixPlay: Bool? = nil,
+        wipeSuccessfulPayload: Bool? = nil,
+        enableApplicationAlerts: Bool? = nil,
+        applicationAlertEvents: [SvixContracts1.Management.EnvironmentSettings.Request.Update.ApplicationAlertEvents]? = nil,
+        applicationAlertsDashboardUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        applicationAlertsLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        showFeatureTooltips: Bool? = nil,
+        webhooksAutoConfig: Bool? = nil,
+        endpointsPerAppLimit: UInt32? = nil,
+        channelsPerEndpointLimit: UInt32? = nil,
+        mcpToken: Bool? = nil
+    ) async throws(Svix.Failure) -> Svix.SettingsInternalOut {
+        try await self.contract.management.environmentSettings.update(
+            SvixContracts1.Management.EnvironmentSettings.Request.Update(
+                customColor: customColor,
+                customLogoUrl: customLogoUrl,
+                customThemeOverride: customThemeOverride,
+                customStringsOverride: customStringsOverride,
+                customBaseFontSize: customBaseFontSize,
+                customFontFamily: customFontFamily,
+                customFontFamilyUrl: customFontFamilyUrl,
+                customFontStack: customFontStack,
+                disableEndpointOnFailure: disableEndpointOnFailure,
+                displayName: displayName,
+                enableChannels: enableChannels,
+                enableEndpointMtlsConfig: enableEndpointMtlsConfig,
+                enableEndpointOauthConfig: enableEndpointOauthConfig,
+                enableIntegrationManagement: enableIntegrationManagement,
+                enableMessageStream: enableMessageStream,
+                advancedDestinations: advancedDestinations,
+                ipAllowlist: ipAllowlist,
+                enableMsgAtmptLog: enableMsgAtmptLog,
+                enableOtlp: enableOtlp,
+                enableTransformations: enableTransformations,
+                enforceHttps: enforceHttps,
+                eventCatalogPublished: eventCatalogPublished,
+                readOnly: readOnly,
+                requireEndpointChannel: requireEndpointChannel,
+                requireEndpointFilterTypes: requireEndpointFilterTypes,
+                retryPolicy: retryPolicy,
+                whitelabelHeaders: whitelabelHeaders,
+                sendSvixWebhookHeaders: sendSvixWebhookHeaders,
+                colorPaletteLight: colorPaletteLight,
+                colorPaletteDark: colorPaletteDark,
+                showUseSvixPlay: showUseSvixPlay,
+                wipeSuccessfulPayload: wipeSuccessfulPayload,
+                enableApplicationAlerts: enableApplicationAlerts,
+                applicationAlertEvents: applicationAlertEvents,
+                applicationAlertsDashboardUrl: applicationAlertsDashboardUrl,
+                applicationAlertsLogoUrl: applicationAlertsLogoUrl,
+                showFeatureTooltips: showFeatureTooltips,
+                webhooksAutoConfig: webhooksAutoConfig,
+                endpointsPerAppLimit: endpointsPerAppLimit,
+                channelsPerEndpointLimit: channelsPerEndpointLimit,
+                mcpToken: mcpToken
+            )
+        )
     }
 }

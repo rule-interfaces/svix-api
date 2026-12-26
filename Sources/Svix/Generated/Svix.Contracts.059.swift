@@ -1,15 +1,11 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct McpEvents: McpEvents.Interface, Sendable {
-        public protocol Interface {
-            var subscribe: Svix.API.App.McpEvents.Subscribe { get }
-            var unsubscribe: Svix.API.App.McpEvents.Unsubscribe { get }
-        }
+extension Svix.Path.EventType {
+    public struct Import: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.McpEvents: HTTP.Interface {}
+extension Svix.Path.EventType {
+    public var `import`: Svix.Path.EventType.Import { .init(contract: contract) }
+}

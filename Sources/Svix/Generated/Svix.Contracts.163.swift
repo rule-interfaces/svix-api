@@ -1,30 +1,24 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Ingest.Source.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Secret: Secret.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.Ingest.Source.Endpoint.Secret.Rotate { get }
-            func get(sourceId: String, endpointId: String) async throws(Svix.Failure) -> Svix.IngestEndpointSecretOut
-        }
+extension Svix.Path.AppStep.EndpointStep {
+    public struct Mtls: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Ingest.Source.Endpoint.Secret: HTTP.Interface {}
+extension Svix.Path.AppStep.EndpointStep {
+    public var mtls: Svix.Path.AppStep.EndpointStep.Mtls { .init(contract: contract, appId: appId, endpointId: endpointId) }
+}
 
-extension Svix.API.Ingest.Source.Endpoint.Secret.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "ingest/api/v1/source"
-        \.sourceId
-        "endpoint"
-        \.endpointId
-        "secret"
+extension Svix.Path.AppStep.EndpointStep.Mtls {
+    public func get() async throws(Svix.Failure) -> Svix.EndpointMtlsOut { try await self.contract.app.endpoint.mtls.get(appId: self.appId, endpointId: self.endpointId) }
+
+    public func replace(identity: String) async throws(Svix.Failure) {
+        try await self.contract.app.endpoint.mtls.replace(appId: self.appId, endpointId: self.endpointId, SvixContracts1.App.Endpoint.Mtls.Request.Replace(identity: identity))
     }
+
+    public func delete() async throws(Svix.Failure) { try await self.contract.app.endpoint.mtls.delete(appId: self.appId, endpointId: self.endpointId) }
 }

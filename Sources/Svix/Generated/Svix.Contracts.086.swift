@@ -1,59 +1,21 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.App.Destination {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Headers: Headers.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, destinationId: String) async throws(Svix.Failure) -> Svix.EndpointHeadersOut
-            func update(appId: String, destinationId: String, _ request: Svix.API.App.Destination.Headers.Request.Update) async throws(Svix.Failure) -> Svix.EndpointHeadersOut
-        }
+extension Svix.Path.Stream.Transformations.V2 {
+    public struct Simulate: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Destination.Headers: HTTP.Interface {}
-
-extension Svix.API.App.Destination.Headers.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "destination"
-        \.destinationId
-        "headers"
-    }
+extension Svix.Path.Stream.Transformations.V2 {
+    public var simulate: Svix.Path.Stream.Transformations.V2.Simulate { .init(contract: contract) }
 }
 
-extension Svix.API.App.Destination.Headers.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v1/app"
-        \.appId
-        "destination"
-        \.destinationId
-        "headers"
-        HTTP.Body.json(Svix.API.App.Destination.Headers.Request.Update.self)
-    }
-}
-
-extension Svix.API.App.Destination.Headers {
-    public enum Request {}
-}
-
-extension Svix.API.App.Destination.Headers.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var headers: [String: String]
-
-        public init(headers: [String: String]) {
-            self.headers = headers
-        }
+extension Svix.Path.Stream.Transformations.V2.Simulate {
+    public func create(
+        _ headers: SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeaders,
+        _ request: SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create
+    ) async throws(Svix.Failure) -> Svix.StreamTransformationSimulateV2Out {
+        try await self.contract.stream.transformations.v2.simulate.create(headers, request)
     }
 }

@@ -1,52 +1,23 @@
-public import Form
-public import Form_Macros
-public import HTTP
-import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
-        public protocol Interface {
-            func get(_ query: Svix.API.Events.Request.GetQuery) async throws(Svix.Failure) -> Svix.MessageEventsOut
-        }
+extension Svix.Path.AppStep.EndpointStep.Secret {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Events: HTTP.Interface {}
-
-extension Svix.API.Events.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/events"
-        HTTP.Query.form(Svix.API.Events.Request.GetQuery.self)
-    }
+extension Svix.Path.AppStep.EndpointStep.Secret {
+    public var rotate: Svix.Path.AppStep.EndpointStep.Secret.Rotate { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.API.Events {
-    public enum Request {}
-}
-
-extension Svix.API.Events.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Int64?
-        public var iterator: String?
-        public var eventTypes: [String]?
-        public var channels: [String]?
-        public var after: String?
-
-        public init(limit: Int64? = nil, iterator: String? = nil, eventTypes: [String]? = nil, channels: [String]? = nil, after: String? = nil) {
-            self.limit = limit
-            self.iterator = iterator
-            self.eventTypes = eventTypes
-            self.channels = channels
-            self.after = after
-        }
+extension Svix.Path.AppStep.EndpointStep.Secret.Rotate {
+    public func create(
+        _ headers: SvixContracts1.App.Endpoint.Secret.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Endpoint.Secret.Rotate.Request.Create
+    ) async throws(Svix.Failure) -> Svix.EndpointSecretOut {
+        try await self.contract.app.endpoint.secret.rotate.create(appId: self.appId, endpointId: self.endpointId, headers, request)
     }
 }

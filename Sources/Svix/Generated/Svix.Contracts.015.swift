@@ -1,65 +1,29 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-import IETF_RFC_9110
-public import Interface
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Auth {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct StreamLogout: StreamLogout.Interface, Sendable {
-        public protocol Interface {
-            func create(_ headers: Svix.API.Auth.StreamLogout.Request.CreateHeaders) async throws(Svix.Failure)
-        }
+extension Svix.Path.Auth {
+    public struct OrgGroupAdminToken: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.Auth.StreamLogout: HTTP.Interface {}
+extension Svix.Path.Auth {
+    public var orgGroupAdminToken: Svix.Path.Auth.OrgGroupAdminToken { .init(contract: contract) }
+}
 
-extension Svix.API.Auth.StreamLogout.Create: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/auth/stream-logout"
-        HTTP.Header.record(Svix.API.Auth.StreamLogout.Request.CreateHeaders.self)
+extension Svix.Path.Auth.OrgGroupAdminToken {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts1.Auth.OrgGroupAdminToken.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseGlobalApiTokenCensoredOut {
+        try await self.contract.auth.orgGroupAdminToken.get(SvixContracts1.Auth.OrgGroupAdminToken.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
-}
 
-extension Svix.API.Auth.StreamLogout {
-    public enum Request {}
-}
-
-extension Svix.API.Auth.StreamLogout.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
+    public func create(
+        _ headers: SvixContracts1.Auth.OrgGroupAdminToken.Request.CreateHeaders,
+        _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Create
+    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.auth.orgGroupAdminToken.create(headers, request)
     }
 }

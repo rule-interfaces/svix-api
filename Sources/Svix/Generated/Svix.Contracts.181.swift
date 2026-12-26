@@ -1,13 +1,13 @@
-extension Svix.Path {
-    public struct Msg: Sendable {
-        let contract: Svix.API
-        public var broadcast: Svix.Path.Msg.Broadcast { .init(contract: contract) }
+public import Svix_Types
 
-        public struct Broadcast: Sendable {
-            let contract: Svix.API
-            public func create(_ headers: Svix.API.Msg.Broadcast.Request.CreateHeaders, _ request: Svix.API.Msg.Broadcast.Request.Create) async throws(Svix.Failure) -> Svix.MessageBroadcastOut {
-                try await self.contract.msg.broadcast.create(headers, request)
-            }
-        }
+extension Svix.Path.AppStep.Integ {
+    public struct Key: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let integId: String
     }
+}
+
+extension Svix.Path.AppStep.Integ {
+    public var key: Svix.Path.AppStep.Integ.Key { .init(contract: contract, appId: appId, integId: integId) }
 }

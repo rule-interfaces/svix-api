@@ -1,28 +1,23 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Auth.Dashboard {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct McpOauth: McpOauth.Interface, Sendable {
-        public protocol Interface {
-            var client: Svix.API.Auth.Dashboard.McpOauth.Client { get }
-            var consent: Svix.API.Auth.Dashboard.McpOauth.Consent { get }
-            var grant: Svix.API.Auth.Dashboard.McpOauth.Grant { get }
-        }
+extension Svix.Path.Auth.App.Item.Endpoint.Token {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Auth.Dashboard.McpOauth: HTTP.Interface {}
-
-extension Svix.API.Auth {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Dashboard: Dashboard.Interface, Sendable {
-        public protocol Interface {
-            var mcpToken: Svix.API.Auth.Dashboard.McpToken { get }
-            var mcpOauth: Svix.API.Auth.Dashboard.McpOauth { get }
-        }
-    }
+extension Svix.Path.Auth.App.Item.Endpoint.Token {
+    public var rotate: Svix.Path.Auth.App.Item.Endpoint.Token.Rotate { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.API.Auth.Dashboard: HTTP.Interface {}
+extension Svix.Path.Auth.App.Item.Endpoint.Token.Rotate {
+    public func create(
+        _ headers: SvixContracts1.Auth.App.Poller.Token.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts1.Auth.App.Poller.Token.Rotate.Request.Create
+    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.auth.app.poller.token.rotate.create(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+}

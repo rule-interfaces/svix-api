@@ -1,67 +1,37 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Coder
+public import IETF_RFC_3986
+import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.Environment {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Export: Export.Interface, Sendable {
-        public protocol Interface {
-            func create(_ headers: Svix.API.Environment.Export.Request.CreateHeaders) async throws(Svix.Failure) -> Svix.EnvironmentOut
-        }
+extension Svix.Path.Ingest.SourceStep {
+    public struct EndpointStep: Sendable {
+        package let contract: SvixContracts.API
+        package let sourceId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Environment.Export: HTTP.Interface {}
-
-extension Svix.API.Environment.Export.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/environment/export"
-        HTTP.Header.record(Svix.API.Environment.Export.Request.CreateHeaders.self)
-    }
+extension Svix.Path.Ingest.SourceStep {
+    public func endpoint(_ endpointId: String) -> Svix.Path.Ingest.SourceStep.EndpointStep { .init(contract: contract, sourceId: sourceId, endpointId: endpointId) }
 }
 
-extension Svix.API.Environment.Export {
-    public enum Request {}
-}
+extension Svix.Path.Ingest.SourceStep.EndpointStep {
+    public func get() async throws(Svix.Failure) -> Svix.IngestEndpointOut { try await self.contract.ingest.source.endpoint.get(sourceId: self.sourceId, endpointId: self.endpointId) }
 
-extension Svix.API.Environment.Export.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
+    public func replace(
+        url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        description: String? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        disabled: Bool? = nil,
+        metadata: [String: String]? = nil
+    ) async throws(Svix.Failure) -> Svix.IngestEndpointOut {
+        try await self.contract.ingest.source.endpoint.replace(
+            sourceId: self.sourceId,
+            endpointId: self.endpointId,
+            SvixContracts2.Ingest.Source.Endpoint.Request.Replace(url: url, description: description, throttleRate: throttleRate, uid: uid, disabled: disabled, metadata: metadata)
+        )
     }
+
+    public func delete() async throws(Svix.Failure) { try await self.contract.ingest.source.endpoint.delete(sourceId: self.sourceId, endpointId: self.endpointId) }
 }

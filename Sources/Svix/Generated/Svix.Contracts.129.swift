@@ -1,30 +1,33 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Coder
+public import IETF_RFC_3339
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stream.Sink {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Secret: Secret.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.Stream.Sink.Secret.Rotate { get }
-            func get(streamId: String, sinkId: String) async throws(Svix.Failure) -> Svix.SinkSecretOut
-        }
+extension Svix.Path.AppStep.Msg {
+    public struct Search: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stream.Sink.Secret: HTTP.Interface {}
+extension Svix.Path.AppStep.Msg {
+    public var search: Svix.Path.AppStep.Msg.Search { .init(contract: contract, appId: appId) }
+}
 
-extension Svix.API.Stream.Sink.Secret.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/stream"
-        \.streamId
-        "sink"
-        \.sinkId
-        "secret"
+extension Svix.Path.AppStep.Msg.Search {
+    public func create(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        channel: String? = nil,
+        before: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        withContent: Bool? = nil,
+        tag: String? = nil,
+        eventTypes: [String]? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseMessageOut {
+        try await self.contract.app.msg.search.create(
+            appId: self.appId,
+            SvixContracts1.App.Msg.Search.Request.Create(limit: limit, iterator: iterator, channel: channel, before: before, after: after, withContent: withContent, tag: tag, eventTypes: eventTypes)
+        )
     }
 }

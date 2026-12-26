@@ -1,14 +1,11 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Inbound: Inbound.Interface, Sendable {
-        public protocol Interface {
-            var rotateUrl: Svix.API.App.Inbound.RotateUrl { get }
-        }
+extension Svix.Path {
+    public struct Msg: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Inbound: HTTP.Interface {}
+extension Svix.Path {
+    public var msg: Svix.Path.Msg { .init(contract: contract) }
+}

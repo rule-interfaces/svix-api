@@ -1,27 +1,48 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Coder
+public import IETF_RFC_3339
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct API: API.Interface, Sendable {
-        public protocol Interface {
-            var auth: Svix.API.Auth { get }
-            var management: Svix.API.Management { get }
-            var app: Svix.API.App { get }
-            var eventType: Svix.API.EventType { get }
-            var environment: Svix.API.Environment { get }
-            var stats: Svix.API.Stats { get }
-            var backgroundTask: Svix.API.BackgroundTask { get }
-            var stream: Svix.API.Stream { get }
-            var operationalWebhook: Svix.API.OperationalWebhook { get }
-            var connector: Svix.API.Connector { get }
-            var msg: Svix.API.Msg { get }
-            var events: Svix.API.Events { get }
-            var health: Svix.API.Health { get }
-            var ingest: Svix.API.Ingest { get }
-        }
+extension Svix.Path.AppStep.EndpointStep {
+    public struct Msg: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API: HTTP.Interface {}
+extension Svix.Path.AppStep.EndpointStep {
+    public var msg: Svix.Path.AppStep.EndpointStep.Msg { .init(contract: contract, appId: appId, endpointId: endpointId) }
+}
+
+extension Svix.Path.AppStep.EndpointStep.Msg {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        channel: String? = nil,
+        tag: String? = nil,
+        status: Int64? = nil,
+        before: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        withContent: Bool? = nil,
+        expandedStatuses: Bool? = nil,
+        eventTypes: [String]? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseEndpointMessageOut {
+        try await self.contract.app.endpoint.msg.get(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Msg.Request.GetQuery(
+                limit: limit,
+                iterator: iterator,
+                channel: channel,
+                tag: tag,
+                status: status,
+                before: before,
+                after: after,
+                withContent: withContent,
+                expandedStatuses: expandedStatuses,
+                eventTypes: eventTypes
+            )
+        )
+    }
+}

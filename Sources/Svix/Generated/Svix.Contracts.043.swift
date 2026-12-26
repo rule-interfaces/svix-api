@@ -1,88 +1,37 @@
-import Coder_Macros
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Headers: Headers.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.EndpointHeadersOut
-            func replace(appId: String, endpointId: String, _ request: Svix.API.App.Endpoint.Headers.Request.Replace) async throws(Svix.Failure)
-            func update(appId: String, endpointId: String, _ request: Svix.API.App.Endpoint.Headers.Request.Update) async throws(Svix.Failure)
-        }
+extension Svix.Path.Management.Authentication.Item {
+    public struct Key: Sendable {
+        package let contract: SvixContracts.API
+        package let envId: String
+        package let keyId: String
     }
 }
 
-extension Svix.API.App.Endpoint.Headers: HTTP.Interface {}
+extension Svix.Path.Management.Authentication.Item {
+    public func key(_ keyId: String) -> Svix.Path.Management.Authentication.Item.Key { .init(contract: contract, envId: envId, keyId: keyId) }
+}
 
-extension Svix.API.App.Endpoint.Headers.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "headers"
+extension Svix.Path.Management.Authentication.Item.Key {
+    public func expire(
+        _ headers: SvixContracts1.Management.Authentication.ApiToken.Request.ExpireHeaders,
+        _ request: SvixContracts1.Management.Authentication.ApiToken.Request.Expire
+    ) async throws(Svix.Failure) {
+        try await self.contract.management.authentication.apiToken.expire(envId: self.envId, keyId: self.keyId, headers, request)
     }
-}
 
-extension Svix.API.App.Endpoint.Headers.Replace: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "headers"
-        HTTP.Body.json(Svix.API.App.Endpoint.Headers.Request.Replace.self)
+    public func get() async throws(Svix.Failure) -> Svix.ApiTokenCensoredOut { try await self.contract.management.authentication.apiToken.get(envId: self.envId, keyId: self.keyId) }
+
+    public func replace(name: String) async throws(Svix.Failure) -> Svix.ApiTokenCensoredOut {
+        try await self.contract.management.authentication.apiToken.replace(envId: self.envId, keyId: self.keyId, SvixContracts1.Management.Authentication.ApiToken.Request.Replace(name: name))
     }
-}
 
-extension Svix.API.App.Endpoint.Headers.Update: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "headers"
-        HTTP.Body.json(Svix.API.App.Endpoint.Headers.Request.Update.self)
-    }
-}
-
-extension Svix.API.App.Endpoint.Headers {
-    public enum Request {}
-}
-
-extension Svix.API.App.Endpoint.Headers.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var headers: [String: String]
-
-        public init(headers: [String: String]) {
-            self.headers = headers
-        }
-    }
-}
-
-extension Svix.API.App.Endpoint.Headers.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var headers: [String: String]
-        @Named("deleteHeaders")
-        public var deleteHeaders: [String]?
-
-        public init(headers: [String: String], deleteHeaders: [String]? = nil) {
-            self.headers = headers
-            self.deleteHeaders = deleteHeaders
-        }
+    public func update(name: String? = nil, scopes: [String]? = nil) async throws(Svix.Failure) -> Svix.ApiTokenCensoredOut {
+        try await self.contract.management.authentication.apiToken.update(
+            envId: self.envId,
+            keyId: self.keyId,
+            SvixContracts1.Management.Authentication.ApiToken.Request.Update(name: name, scopes: scopes)
+        )
     }
 }

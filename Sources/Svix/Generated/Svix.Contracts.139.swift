@@ -1,14 +1,27 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stream.Transformations {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct V2: V2.Interface, Sendable {
-        public protocol Interface {
-            var simulate: Svix.API.Stream.Transformations.V2.Simulate { get }
-        }
+extension Svix.Path.AppStep {
+    public struct Autoconfig: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stream.Transformations.V2: HTTP.Interface {}
+extension Svix.Path.AppStep {
+    public var autoconfig: Svix.Path.AppStep.Autoconfig { .init(contract: contract, appId: appId) }
+}
+
+extension Svix.Path.AppStep.Autoconfig {
+    public func get(
+        status: SvixContracts1.App.Autoconfig.Request.GetAppIdQuery.Status? = nil,
+        endpId: String? = nil,
+        destId: String? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseAutoConfigSubscriptionOut {
+        try await self.contract.app.autoconfig.get(appId: self.appId, SvixContracts1.App.Autoconfig.Request.GetAppIdQuery(status: status, endpId: endpId, destId: destId))
+    }
+
+    public func create(_ headers: SvixContracts1.App.Autoconfig.Request.CreateHeaders, _ request: SvixContracts1.App.Autoconfig.Request.Create) async throws(Svix.Failure) -> Svix.AutoConfigOut {
+        try await self.contract.app.autoconfig.create(appId: self.appId, headers, request)
+    }
+}

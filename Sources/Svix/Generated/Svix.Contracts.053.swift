@@ -1,62 +1,52 @@
 public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import HTTP_Router_Reply
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AutoConfig: AutoConfig.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.App.Endpoint.AutoConfig.Rotate { get }
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.AutoConfigCensoredOut
-            func replace(appId: String, endpointId: String, _ request: Svix.API.App.Endpoint.AutoConfig.Request.Replace) async throws(Svix.Failure) -> Svix.EndpointOut
-        }
+extension Svix.Path {
+    public struct App: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Endpoint.AutoConfig: HTTP.Interface {}
+extension Svix.Path {
+    public var app: Svix.Path.App { .init(contract: contract) }
+}
 
-extension Svix.API.App.Endpoint.AutoConfig.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "auto-config"
+extension Svix.Path.App {
+    public func get(
+        excludeAppsWithNoEndpoints: Bool? = nil,
+        excludeAppsWithDisabledEndpoints: Bool? = nil,
+        excludeAppsWithSvixPlayEndpoints: Bool? = nil,
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts1.App.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseApplicationOut {
+        try await self.contract.app.get(
+            SvixContracts1.App.Request.GetQuery(
+                excludeAppsWithNoEndpoints: excludeAppsWithNoEndpoints,
+                excludeAppsWithDisabledEndpoints: excludeAppsWithDisabledEndpoints,
+                excludeAppsWithSvixPlayEndpoints: excludeAppsWithSvixPlayEndpoints,
+                limit: limit,
+                iterator: iterator,
+                order: order
+            )
+        )
     }
-}
 
-extension Svix.API.App.Endpoint.AutoConfig.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "auto-config"
-        HTTP.Body.json(Svix.API.App.Endpoint.AutoConfig.Request.Replace.self)
+    public func create(
+        _ query: SvixContracts1.App.Request.CreateQuery,
+        _ headers: SvixContracts1.App.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Request.Create
+    ) async throws(Svix.Failure) -> Svix.ApplicationOut {
+        try await self.contract.app.create(query, headers, request).body
     }
-}
 
-extension Svix.API.App.Endpoint.AutoConfig {
-    public enum Request {}
-}
-
-extension Svix.API.App.Endpoint.AutoConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var endpoint: Svix.EndpointIn?
-        public var sink: Svix.AutoConfigSinkType?
-
-        public init(endpoint: Svix.EndpointIn? = nil, sink: Svix.AutoConfigSinkType? = nil) {
-            self.endpoint = endpoint
-            self.sink = sink
-        }
+    public func createReply(
+        _ query: SvixContracts1.App.Request.CreateQuery,
+        _ headers: SvixContracts1.App.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Request.Create
+    ) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.ApplicationOut> {
+        try await self.contract.app.create(query, headers, request)
     }
 }

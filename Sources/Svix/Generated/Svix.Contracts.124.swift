@@ -1,52 +1,41 @@
-public import Form
-public import Form_Macros
-public import HTTP
-import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Coder
+public import IETF_RFC_3339
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stream.Sink {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
-        public protocol Interface {
-            func get(streamId: String, sinkId: String, _ query: Svix.API.Stream.Sink.Events.Request.GetQuery) async throws(Svix.Failure) -> Svix.EventStreamOut
-        }
+extension Svix.Path.AppStep {
+    public struct Msg: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stream.Sink.Events: HTTP.Interface {}
+extension Svix.Path.AppStep {
+    public var msg: Svix.Path.AppStep.Msg { .init(contract: contract, appId: appId) }
+}
 
-extension Svix.API.Stream.Sink.Events.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/stream"
-        \.streamId
-        "sink"
-        \.sinkId
-        "events"
-        HTTP.Query.form(Svix.API.Stream.Sink.Events.Request.GetQuery.self)
+extension Svix.Path.AppStep.Msg {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        channel: String? = nil,
+        before: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        withContent: Bool? = nil,
+        tag: String? = nil,
+        eventTypes: [String]? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseMessageOut {
+        try await self.contract.app.msg.get(
+            appId: self.appId,
+            SvixContracts1.App.Msg.Request.GetAppIdQuery(limit: limit, iterator: iterator, channel: channel, before: before, after: after, withContent: withContent, tag: tag, eventTypes: eventTypes)
+        )
     }
-}
 
-extension Svix.API.Stream.Sink.Events {
-    public enum Request {}
-}
-
-extension Svix.API.Stream.Sink.Events.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Int64?
-        public var iterator: String?
-        public var after: String?
-
-        public init(limit: Int64? = nil, iterator: String? = nil, after: String? = nil) {
-            self.limit = limit
-            self.iterator = iterator
-            self.after = after
-        }
+    public func create(
+        _ query: SvixContracts1.App.Msg.Request.CreateQuery,
+        _ headers: SvixContracts1.App.Msg.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Msg.Request.Create
+    ) async throws(Svix.Failure) -> Svix.MessageOut {
+        try await self.contract.app.msg.create(appId: self.appId, query, headers, request)
     }
 }

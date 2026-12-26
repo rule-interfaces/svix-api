@@ -1,54 +1,18 @@
-public import Form
-public import Form_Macros
-public import HTTP
-import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, _ query: Svix.API.App.Events.Request.GetQuery) async throws(Svix.Failure) -> Svix.MessageEventsOut
-        }
+extension Svix.Path.Stats.Endpoint {
+    public struct Count: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Events: HTTP.Interface {}
-
-extension Svix.API.App.Events.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "events"
-        HTTP.Query.form(Svix.API.App.Events.Request.GetQuery.self)
-    }
+extension Svix.Path.Stats.Endpoint {
+    public var count: Svix.Path.Stats.Endpoint.Count { .init(contract: contract) }
 }
 
-extension Svix.API.App.Events {
-    public enum Request {}
-}
-
-extension Svix.API.App.Events.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: Int64?
-        public var iterator: String?
-        public var eventTypes: [String]?
-        public var channels: [String]?
-        public var after: String?
-
-        public init(limit: Int64? = nil, iterator: String? = nil, eventTypes: [String]? = nil, channels: [String]? = nil, after: String? = nil) {
-            self.limit = limit
-            self.iterator = iterator
-            self.eventTypes = eventTypes
-            self.channels = channels
-            self.after = after
-        }
+extension Svix.Path.Stats.Endpoint.Count {
+    public func get(excludeSvixPlay: Bool? = nil) async throws(Svix.Failure) -> Svix.EndpointCountOut {
+        try await self.contract.stats.endpoint.count.get(SvixContracts2.Stats.Endpoint.Count.Request.GetQuery(excludeSvixPlay: excludeSvixPlay))
     }
 }

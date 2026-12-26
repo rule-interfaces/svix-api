@@ -1,14 +1,25 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Coder
+public import IETF_RFC_3339
+import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stats.App {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ep: Ep.Interface, Sendable {
-        public protocol Interface {
-            var attempt: Svix.API.Stats.App.Ep.Attempt { get }
-        }
+extension Svix.Path.AppStep.Stats {
+    public struct Attempts: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stats.App.Ep: HTTP.Interface {}
+extension Svix.Path.AppStep.Stats {
+    public var attempts: Svix.Path.AppStep.Stats.Attempts { .init(contract: contract, appId: appId) }
+}
+
+extension Svix.Path.AppStep.Stats.Attempts {
+    public func get(
+        since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        until: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        eventTypes: [String]? = nil
+    ) async throws(Svix.Failure) -> Svix.AppAttemptStatsOut {
+        try await self.contract.app.stats.attempts.get(appId: self.appId, SvixContracts1.App.Stats.Attempts.Request.GetQuery(since: since, until: until, eventTypes: eventTypes))
+    }
+}

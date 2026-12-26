@@ -1,29 +1,13 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.Management {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Organization: Organization.Interface, Sendable {
-        public protocol Interface {
-            var member: Svix.API.Management.Organization.Member { get }
-        }
+extension Svix.Path.Auth.Stream.Item.SinkStep {
+    public struct Poller: Sendable {
+        package let contract: SvixContracts.API
+        package let streamId: String
+        package let sinkId: String
     }
 }
 
-extension Svix.API.Management.Organization: HTTP.Interface {}
-
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Management: Management.Interface, Sendable {
-        public protocol Interface {
-            var authentication: Svix.API.Management.Authentication { get }
-            var customDomain: Svix.API.Management.CustomDomain { get }
-            var environment: Svix.API.Management.Environment { get }
-            var environmentSettings: Svix.API.Management.EnvironmentSettings { get }
-            var organization: Svix.API.Management.Organization { get }
-        }
-    }
+extension Svix.Path.Auth.Stream.Item.SinkStep {
+    public var poller: Svix.Path.Auth.Stream.Item.SinkStep.Poller { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
 }
-
-extension Svix.API.Management: HTTP.Interface {}

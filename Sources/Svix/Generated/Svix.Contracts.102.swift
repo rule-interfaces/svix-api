@@ -1,14 +1,16 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.EventType {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct List: List.Interface, Sendable {
-        public protocol Interface {
-            var all: Svix.API.EventType.List.All { get }
-        }
+extension Svix.Path {
+    public struct Health: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.EventType.List: HTTP.Interface {}
+extension Svix.Path {
+    public var health: Svix.Path.Health { .init(contract: contract) }
+}
+
+extension Svix.Path.Health {
+    public func get() async throws(Svix.Failure) { try await self.contract.health.get() }
+}

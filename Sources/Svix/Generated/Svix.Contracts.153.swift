@@ -1,16 +1,13 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.Connector {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Oauth: Oauth.Interface, Sendable {
-        public protocol Interface {
-            var slack: Svix.API.Connector.Oauth.Slack { get }
-            var discord: Svix.API.Connector.Oauth.Discord { get }
-            var hubspot: Svix.API.Connector.Oauth.Hubspot { get }
-        }
+extension Svix.Path.AppStep.EndpointStep.Connector {
+    public struct Oauth: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Connector.Oauth: HTTP.Interface {}
+extension Svix.Path.AppStep.EndpointStep.Connector {
+    public var oauth: Svix.Path.AppStep.EndpointStep.Connector.Oauth { .init(contract: contract, appId: appId, endpointId: endpointId) }
+}

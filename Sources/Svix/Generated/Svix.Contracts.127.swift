@@ -1,59 +1,22 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Stream.Sink {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Transformation: Transformation.Interface, Sendable {
-        public protocol Interface {
-            func get(streamId: String, sinkId: String) async throws(Svix.Failure) -> Svix.SinkTransformationOut
-            func update(streamId: String, sinkId: String, _ request: Svix.API.Stream.Sink.Transformation.Request.Update) async throws(Svix.Failure) -> JSON
-        }
+extension Svix.Path.AppStep.Msg.Precheck {
+    public struct Active: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stream.Sink.Transformation: HTTP.Interface {}
-
-extension Svix.API.Stream.Sink.Transformation.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/stream"
-        \.streamId
-        "sink"
-        \.sinkId
-        "transformation"
-    }
+extension Svix.Path.AppStep.Msg.Precheck {
+    public var active: Svix.Path.AppStep.Msg.Precheck.Active { .init(contract: contract, appId: appId) }
 }
 
-extension Svix.API.Stream.Sink.Transformation.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v1/stream"
-        \.streamId
-        "sink"
-        \.sinkId
-        "transformation"
-        HTTP.Body.json(Svix.API.Stream.Sink.Transformation.Request.Update.self)
-    }
-}
-
-extension Svix.API.Stream.Sink.Transformation {
-    public enum Request {}
-}
-
-extension Svix.API.Stream.Sink.Transformation.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var code: String?
-
-        public init(code: String? = nil) {
-            self.code = code
-        }
+extension Svix.Path.AppStep.Msg.Precheck.Active {
+    public func create(
+        _ headers: SvixContracts1.App.Msg.Precheck.Active.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Msg.Precheck.Active.Request.Create
+    ) async throws(Svix.Failure) -> Svix.MessagePrecheckOut {
+        try await self.contract.app.msg.precheck.active.create(appId: self.appId, headers, request)
     }
 }

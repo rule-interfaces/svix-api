@@ -1,86 +1,134 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
+public import Coder
 public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import HTTP_Router_Reply
+public import IETF_RFC_3986
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.Connector.Oauth {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Discord: Discord.Interface, Sendable {
-        public protocol Interface {
-            func create(
-                _ headers: Svix.API.Connector.Oauth.Discord.Request.CreateHeaders,
-                _ request: Svix.API.Connector.Oauth.Discord.Request.Create
-            ) async throws(Svix.Failure) -> Svix.IncomingWebhookPayloadOut
-        }
+extension Svix.Path.AppStep {
+    public struct EndpointStep: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.API.Connector.Oauth.Discord: HTTP.Interface {}
+extension Svix.Path.AppStep {
+    public func endpoint(_ endpointId: String) -> Svix.Path.AppStep.EndpointStep { .init(contract: contract, appId: appId, endpointId: endpointId) }
+}
 
-extension Svix.API.Connector.Oauth.Discord.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/connector/oauth/discord"
-        HTTP.Header.record(Svix.API.Connector.Oauth.Discord.Request.CreateHeaders.self)
-        HTTP.Body.json(Svix.API.Connector.Oauth.Discord.Request.Create.self)
+extension Svix.Path.AppStep.EndpointStep {
+    public func get() async throws(Svix.Failure) -> Svix.EndpointOut { try await self.contract.app.endpoint.get(appId: self.appId, endpointId: self.endpointId) }
+
+    public func replace(
+        url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        description: String? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        disabled: Bool? = nil,
+        eventTypes: [String]? = nil,
+        channels: [String]? = nil,
+        channelsQuery: String? = nil,
+        metadata: [String: String]? = nil
+    ) async throws(Svix.Failure) -> Svix.EndpointOut {
+        try await self.contract.app.endpoint.replace(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Request.Replace(
+                url: url,
+                description: description,
+                throttleRate: throttleRate,
+                uid: uid,
+                disabled: disabled,
+                eventTypes: eventTypes,
+                channels: channels,
+                channelsQuery: channelsQuery,
+                metadata: metadata
+            )
+        ).body
     }
-}
 
-extension Svix.API.Connector.Oauth.Discord {
-    public enum Request {}
-}
-
-extension Svix.API.Connector.Oauth.Discord.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-
-        public static var names: [String] { ["idempotency-key"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(idempotencyKey: values.idempotencyKey)
-        }
-
-        public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("idempotency-key")
-            public var idempotencyKey: String?
-
-            public init(idempotencyKey: String? = nil) {
-                self.idempotencyKey = idempotencyKey
-            }
-        }
+    public func update(
+        description: String? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        disabled: Bool? = nil,
+        eventTypes: [String]? = nil,
+        channels: [String]? = nil,
+        channelsQuery: String? = nil,
+        metadata: [String: String]? = nil
+    ) async throws(Svix.Failure) -> Svix.EndpointOut {
+        try await self.contract.app.endpoint.update(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Request.Update(
+                description: description,
+                throttleRate: throttleRate,
+                uid: uid,
+                url: url,
+                disabled: disabled,
+                eventTypes: eventTypes,
+                channels: channels,
+                channelsQuery: channelsQuery,
+                metadata: metadata
+            )
+        )
     }
-}
 
-extension Svix.API.Connector.Oauth.Discord.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var code: String
-        @Named("redirectUri")
-        public var redirectUri: String
+    public func delete() async throws(Svix.Failure) { try await self.contract.app.endpoint.delete(appId: self.appId, endpointId: self.endpointId) }
 
-        public init(code: String, redirectUri: String) {
-            self.code = code
-            self.redirectUri = redirectUri
-        }
+    public func cancelMsgs(_ headers: SvixContracts1.App.Endpoint.Request.CancelMsgsHeaders, _ request: SvixContracts1.App.Endpoint.Request.CancelMsgs) async throws(Svix.Failure) {
+        try await self.contract.app.endpoint.cancelMsgs(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+
+    public func replayMissing(
+        _ headers: SvixContracts1.App.Endpoint.Request.ReplayMissingHeaders,
+        _ request: SvixContracts1.App.Endpoint.Request.ReplayMissing
+    ) async throws(Svix.Failure) -> Svix.ReplayOut {
+        try await self.contract.app.endpoint.replayMissing(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+
+    public func bulkReplay(_ headers: SvixContracts1.App.Endpoint.Request.BulkReplayHeaders, _ request: SvixContracts1.App.Endpoint.Request.BulkReplay) async throws(Svix.Failure) -> Svix.ReplayOut {
+        try await self.contract.app.endpoint.bulkReplay(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+
+    public func recover(_ headers: SvixContracts1.App.Endpoint.Request.RecoverHeaders, _ request: SvixContracts1.App.Endpoint.Request.Recover) async throws(Svix.Failure) -> Svix.RecoverOut {
+        try await self.contract.app.endpoint.recover(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+
+    public func sendExample(
+        _ headers: SvixContracts1.App.Endpoint.Request.SendExampleHeaders,
+        _ request: SvixContracts1.App.Endpoint.Request.SendExample
+    ) async throws(Svix.Failure) -> Svix.MessageOut {
+        try await self.contract.app.endpoint.sendExample(appId: self.appId, endpointId: self.endpointId, headers, request)
+    }
+
+    public func replaceReply(
+        url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        description: String? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        disabled: Bool? = nil,
+        eventTypes: [String]? = nil,
+        channels: [String]? = nil,
+        channelsQuery: String? = nil,
+        metadata: [String: String]? = nil
+    ) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.EndpointOut> {
+        try await self.contract.app.endpoint.replace(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.App.Endpoint.Request.Replace(
+                url: url,
+                description: description,
+                throttleRate: throttleRate,
+                uid: uid,
+                disabled: disabled,
+                eventTypes: eventTypes,
+                channels: channels,
+                channelsQuery: channelsQuery,
+                metadata: metadata
+            )
+        )
     }
 }

@@ -1,29 +1,22 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RateLimitStatus: RateLimitStatus.Interface, Sendable {
-        public protocol Interface {
-            func get(appId: String, endpointId: String) async throws(Svix.Failure) -> Svix.EndpointThrottleRateStatusOut
-        }
+extension Svix.Path.Management.Organization {
+    public struct Member: Sendable {
+        package let contract: SvixContracts.API
     }
 }
 
-extension Svix.API.App.Endpoint.RateLimitStatus: HTTP.Interface {}
+extension Svix.Path.Management.Organization {
+    public var member: Svix.Path.Management.Organization.Member { .init(contract: contract) }
+}
 
-extension Svix.API.App.Endpoint.RateLimitStatus.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "rate-limit-status"
+extension Svix.Path.Management.Organization.Member {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts1.Management.Organization.Member.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseOrganizationMemberOut {
+        try await self.contract.management.organization.member.get(SvixContracts1.Management.Organization.Member.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
 }

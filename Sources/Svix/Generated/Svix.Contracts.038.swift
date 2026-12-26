@@ -1,48 +1,23 @@
-import Coder_Macros
-public import HTTP
-public import HTTP_Router_Interface
-import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-public import JSON
-public import JSON_Macros
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.App.Endpoint.Connector.Oauth {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hubspot: Hubspot.Interface, Sendable {
-        public protocol Interface {
-            func replace(appId: String, endpointId: String, _ request: Svix.API.App.Endpoint.Connector.Oauth.Hubspot.Request.Replace) async throws(Svix.Failure)
-        }
+extension Svix.Path.Auth {
+    public struct Key: Sendable {
+        package let contract: SvixContracts.API
+        package let keyId: String
     }
 }
 
-extension Svix.API.App.Endpoint.Connector.Oauth.Hubspot: HTTP.Interface {}
+extension Svix.Path.Auth {
+    public func key(_ keyId: String) -> Svix.Path.Auth.Key { .init(contract: contract, keyId: keyId) }
+}
 
-extension Svix.API.App.Endpoint.Connector.Oauth.Hubspot.Replace: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/app"
-        \.appId
-        "endpoint"
-        \.endpointId
-        "connector/oauth/hubspot"
-        HTTP.Body.json(Svix.API.App.Endpoint.Connector.Oauth.Hubspot.Request.Replace.self)
+extension Svix.Path.Auth.Key {
+    public func replace(name: String) async throws(Svix.Failure) -> Svix.GlobalApiTokenCensoredOut {
+        try await self.contract.auth.orgGroupAdminToken.replace(keyId: self.keyId, SvixContracts1.Auth.OrgGroupAdminToken.Request.Replace(name: name))
     }
-}
 
-extension Svix.API.App.Endpoint.Connector.Oauth.Hubspot {
-    public enum Request {}
-}
-
-extension Svix.API.App.Endpoint.Connector.Oauth.Hubspot.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        @Named("refreshToken")
-        public var refreshToken: String
-
-        public init(refreshToken: String) {
-            self.refreshToken = refreshToken
-        }
+    public func expire(_ headers: SvixContracts1.Auth.OrgGroupAdminToken.Request.ExpireHeaders, _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Expire) async throws(Svix.Failure) {
+        try await self.contract.auth.orgGroupAdminToken.expire(keyId: self.keyId, headers, request)
     }
 }

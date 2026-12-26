@@ -1,30 +1,22 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_2
+public import Svix_Types
 
-extension Svix.API.App.Destination.PollingEndpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Token: Token.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.App.Destination.PollingEndpoint.Token.Rotate { get }
-            func get(appId: String, destinationId: String) async throws(Svix.Failure) -> Svix.ApiTokenOut
-        }
+extension Svix.Path.OperationalWebhook.EndpointStep.Secret {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let endpointId: String
     }
 }
 
-extension Svix.API.App.Destination.PollingEndpoint.Token: HTTP.Interface {}
+extension Svix.Path.OperationalWebhook.EndpointStep.Secret {
+    public var rotate: Svix.Path.OperationalWebhook.EndpointStep.Secret.Rotate { .init(contract: contract, endpointId: endpointId) }
+}
 
-extension Svix.API.App.Destination.PollingEndpoint.Token.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/app"
-        \.appId
-        "destination"
-        \.destinationId
-        "polling-endpoint/token"
+extension Svix.Path.OperationalWebhook.EndpointStep.Secret.Rotate {
+    public func create(
+        _ headers: SvixContracts2.OperationalWebhook.Endpoint.Secret.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts2.OperationalWebhook.Endpoint.Secret.Rotate.Request.Create
+    ) async throws(Svix.Failure) {
+        try await self.contract.operationalWebhook.endpoint.secret.rotate.create(endpointId: self.endpointId, headers, request)
     }
 }

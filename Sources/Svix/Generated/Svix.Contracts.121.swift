@@ -1,28 +1,12 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Svix_Types
 
-extension Svix.API.Stats {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct App: App.Interface, Sendable {
-        public protocol Interface {
-            var ep: Svix.API.Stats.App.Ep { get }
-            var attempt: Svix.API.Stats.App.Attempt { get }
-        }
+extension Svix.Path.AppStep {
+    public struct McpEvents: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
     }
 }
 
-extension Svix.API.Stats.App: HTTP.Interface {}
-
-extension Svix.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stats: Stats.Interface, Sendable {
-        public protocol Interface {
-            var usage: Svix.API.Stats.Usage { get }
-            var endpoint: Svix.API.Stats.Endpoint { get }
-            var app: Svix.API.Stats.App { get }
-        }
-    }
+extension Svix.Path.AppStep {
+    public var mcpEvents: Svix.Path.AppStep.McpEvents { .init(contract: contract, appId: appId) }
 }
-
-extension Svix.API.Stats: HTTP.Interface {}

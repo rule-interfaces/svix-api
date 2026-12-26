@@ -1,66 +1,23 @@
-extension Svix.Path {
-    public struct ConnectorStep: Sendable {
-        let contract: Svix.API
-        let connectorId: String
-        public var options: Svix.Path.ConnectorStep.Options { .init(contract: contract, connectorId: connectorId) }
-        public func get() async throws(Svix.Failure) -> Svix.ConnectorOut { try await self.contract.connector.get(connectorId: self.connectorId) }
-        public func replace(
-            transformation: String,
-            name: String? = nil,
-            logo: String? = nil,
-            description: String? = nil,
-            kind: Svix.API.Connector.Request.Replace.Kind? = nil,
-            instructions: String? = nil,
-            allowedEventTypes: [String]? = nil,
-            featureFlags: [String]? = nil
-        ) async throws(Svix.Failure) -> Svix.ConnectorOut {
-            try await self.contract.connector.replace(
-                connectorId: self.connectorId,
-                Svix.API.Connector.Request.Replace(
-                    transformation: transformation,
-                    name: name,
-                    logo: logo,
-                    description: description,
-                    kind: kind,
-                    instructions: instructions,
-                    allowedEventTypes: allowedEventTypes,
-                    featureFlags: featureFlags
-                )
-            )
-        }
-        public func update(
-            name: String? = nil,
-            logo: String? = nil,
-            description: String? = nil,
-            kind: Svix.API.Connector.Request.Update.Kind? = nil,
-            instructions: String? = nil,
-            allowedEventTypes: [String]? = nil,
-            transformation: String? = nil,
-            featureFlags: [String]? = nil
-        ) async throws(Svix.Failure) -> Svix.ConnectorOut {
-            try await self.contract.connector.update(
-                connectorId: self.connectorId,
-                Svix.API.Connector.Request.Update(
-                    name: name,
-                    logo: logo,
-                    description: description,
-                    kind: kind,
-                    instructions: instructions,
-                    allowedEventTypes: allowedEventTypes,
-                    transformation: transformation,
-                    featureFlags: featureFlags
-                )
-            )
-        }
-        public func delete() async throws(Svix.Failure) { try await self.contract.connector.delete(connectorId: self.connectorId) }
+public import Svix_Contracts_1
+public import Svix_Types
 
-        public struct Options: Sendable {
-            let contract: Svix.API
-            let connectorId: String
-            public func get() async throws(Svix.Failure) -> Svix.ConnectorOptions { try await self.contract.connector.options.get(connectorId: self.connectorId) }
-            public func replace(_ request: Svix.ConnectorOptions) async throws(Svix.Failure) -> Svix.ConnectorOptions {
-                try await self.contract.connector.options.replace(connectorId: self.connectorId, request)
-            }
-        }
+extension Svix.Path.AppStep.DestinationStep.Secret {
+    public struct Rotate: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let destinationId: String
+    }
+}
+
+extension Svix.Path.AppStep.DestinationStep.Secret {
+    public var rotate: Svix.Path.AppStep.DestinationStep.Secret.Rotate { .init(contract: contract, appId: appId, destinationId: destinationId) }
+}
+
+extension Svix.Path.AppStep.DestinationStep.Secret.Rotate {
+    public func create(
+        _ headers: SvixContracts1.App.Destination.Secret.Rotate.Request.CreateHeaders,
+        _ request: SvixContracts1.App.Destination.Secret.Rotate.Request.Create
+    ) async throws(Svix.Failure) -> Svix.DestinationSecretRotateOut {
+        try await self.contract.app.destination.secret.rotate.create(appId: self.appId, destinationId: self.destinationId, headers, request)
     }
 }

@@ -1,28 +1,33 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
-public import Interface
-import JSON
+public import Svix_Contracts_1
+public import Svix_Types
 
-extension Svix.API.OperationalWebhook.Endpoint {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Secret: Secret.Interface, Sendable {
-        public protocol Interface {
-            var rotate: Svix.API.OperationalWebhook.Endpoint.Secret.Rotate { get }
-            func get(endpointId: String) async throws(Svix.Failure) -> Svix.OperationalWebhookEndpointSecretOut
-        }
+extension Svix.Path.AppStep.Poller.Item {
+    public struct ConsumerStep: Sendable {
+        package let contract: SvixContracts.API
+        package let appId: String
+        package let sinkId: String
+        package let consumerId: String
     }
 }
 
-extension Svix.API.OperationalWebhook.Endpoint.Secret: HTTP.Interface {}
+extension Svix.Path.AppStep.Poller.Item {
+    public func consumer(_ consumerId: String) -> Svix.Path.AppStep.Poller.Item.ConsumerStep { .init(contract: contract, appId: appId, sinkId: sinkId, consumerId: consumerId) }
+}
 
-extension Svix.API.OperationalWebhook.Endpoint.Secret.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/operational-webhook/endpoint"
-        \.endpointId
-        "secret"
+extension Svix.Path.AppStep.Poller.Item.ConsumerStep {
+    public func seek(
+        _ headers: SvixContracts1.App.Poller.Consumer.Request.SeekHeaders,
+        _ request: SvixContracts1.App.Poller.Consumer.Request.Seek
+    ) async throws(Svix.Failure) -> Svix.PollingEndpointConsumerSeekOut {
+        try await self.contract.app.poller.consumer.seek(appId: self.appId, sinkId: self.sinkId, consumerId: self.consumerId, headers, request)
+    }
+
+    public func get(limit: UInt64? = nil, iterator: String? = nil) async throws(Svix.Failure) -> Svix.PollingEndpointOut {
+        try await self.contract.app.poller.consumer.get(
+            appId: self.appId,
+            sinkId: self.sinkId,
+            consumerId: self.consumerId,
+            SvixContracts1.App.Poller.Consumer.Request.GetQuery(limit: limit, iterator: iterator)
+        )
     }
 }
