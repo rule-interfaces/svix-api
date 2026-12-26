@@ -70,17 +70,17 @@
             Self.record("SvixContracts2.Stream.Replace.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Replace.route) }
             Self.record("SvixContracts2.Stream.Update.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Update.route) }
             Self.record("SvixContracts2.Stream.Delete.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Delete.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Secret.Rotate.Create.route", expected: 3) {
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Secret.Rotate.Create.route", expected: 4) {
                 Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Secret.Rotate.Create.route)
             }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Secret.Get.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Secret.Get.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Headers.Get.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Headers.Get.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Headers.Replace.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Headers.Replace.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.GetQuery.route", expected: 2) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.GetQuery.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Create.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.GetEndpointId.route", expected: 2) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.GetEndpointId.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Replace.route", expected: 2) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Replace.route) }
-            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Delete.route", expected: 2) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Delete.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Secret.Get.route", expected: 4) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Secret.Get.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Headers.Get.route", expected: 4) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Headers.Get.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Headers.Replace.route", expected: 4) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Headers.Replace.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.GetQuery.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.GetQuery.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Create.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Create.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.GetEndpointId.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.GetEndpointId.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Replace.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Replace.route) }
+            Self.record("SvixContracts2.OperationalWebhook.Endpoint.Delete.route", expected: 3) { Benchmark.consume(SvixContracts2.OperationalWebhook.Endpoint.Delete.route) }
             Self.record("SvixContracts2.Connector.Options.Get.route", expected: 3) { Benchmark.consume(SvixContracts2.Connector.Options.Get.route) }
             Self.record("SvixContracts2.Connector.Options.Replace.route", expected: 3) { Benchmark.consume(SvixContracts2.Connector.Options.Replace.route) }
             Self.record("SvixContracts2.Connector.Simulate.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Connector.Simulate.Create.route) }
