@@ -44,7 +44,7 @@
             Self.record("SvixContracts2.Stream.Sink.Headers.Update.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.Sink.Headers.Update.route) }
             Self.record("SvixContracts2.Stream.Sink.Attempt.GetStreamIdSinkIdQuery.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.Sink.Attempt.GetStreamIdSinkIdQuery.route) }
             Self.record("SvixContracts2.Stream.Sink.Attempt.GetStreamIdSinkIdAttemptId.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.Sink.Attempt.GetStreamIdSinkIdAttemptId.route) }
-            Self.record("SvixContracts2.Stream.Sink.GetStreamIdQuery.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Sink.GetStreamIdQuery.route) }
+            Self.record("SvixContracts2.Stream.Sink.GetStreamIdQuery.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.Sink.GetStreamIdQuery.route) }
             Self.record("SvixContracts2.Stream.Sink.Create.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Sink.Create.route) }
             Self.record("SvixContracts2.Stream.Sink.GetStreamIdSinkId.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Sink.GetStreamIdSinkId.route) }
             Self.record("SvixContracts2.Stream.Sink.Replace.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Sink.Replace.route) }
@@ -63,10 +63,10 @@
             Self.record("SvixContracts2.Stream.PollingEndpoint.Consumer.Commit.route", expected: 5) { Benchmark.consume(SvixContracts2.Stream.PollingEndpoint.Consumer.Commit.route) }
             Self.record("SvixContracts2.Stream.Transformations.Simulate.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Transformations.Simulate.Create.route) }
             Self.record("SvixContracts2.Stream.Transformations.V2.Simulate.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Transformations.V2.Simulate.Create.route) }
-            Self.record("SvixContracts2.Stream.AlertEmail.Update.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.AlertEmail.Update.route) }
+            Self.record("SvixContracts2.Stream.AlertEmail.Update.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.AlertEmail.Update.route) }
             Self.record("SvixContracts2.Stream.GetQuery.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.GetQuery.route) }
             Self.record("SvixContracts2.Stream.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Create.route) }
-            Self.record("SvixContracts2.Stream.GetStreamId.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.GetStreamId.route) }
+            Self.record("SvixContracts2.Stream.GetStreamId.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.GetStreamId.route) }
             Self.record("SvixContracts2.Stream.Replace.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Replace.route) }
             Self.record("SvixContracts2.Stream.Update.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Update.route) }
             Self.record("SvixContracts2.Stream.Delete.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Delete.route) }

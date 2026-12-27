@@ -1,4 +1,5 @@
 public import HTTP
+import HTTP_Router
 public import HTTP_Router_Interface
 import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -22,6 +23,7 @@ extension SvixContracts2.Stream.AlertEmail.Update: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
+        HTTP.Segments.Except("api/v1/stream/event-type/{}")
         "api/v1/stream"
         \.streamId
         "alert-email"

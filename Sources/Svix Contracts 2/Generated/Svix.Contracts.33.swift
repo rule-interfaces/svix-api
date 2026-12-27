@@ -62,6 +62,7 @@ extension SvixContracts2.Stream.Sink.GetStreamIdQuery: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v1/stream/event-type/{}")
         "api/v1/stream"
         \.streamId
         "sink"
