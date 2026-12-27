@@ -1,5 +1,5 @@
 extension Svix {
-    @frozen public enum Region: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Region: String, Hashable, CaseIterable {
         case australia = "au"
         case canada = "ca"
         case europe = "eu"
