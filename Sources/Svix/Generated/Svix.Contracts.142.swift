@@ -1,32 +1,30 @@
-public import Coder
-public import IETF_RFC_3339
-import Svix_Contracts_1
-public import Svix_Types
+public import Svix_Contracts_1
 
-extension Svix.Path.AppStep.Poller {
-    public struct Item: Sendable {
+extension Svix.Path.AppStep {
+    public struct Autoconfig: Sendable {
         package let contract: SvixContracts.API
         package let appId: String
-        package let sinkId: String
     }
 }
 
-extension Svix.Path.AppStep.Poller {
-    public func callAsFunction(_ sinkId: String) -> Svix.Path.AppStep.Poller.Item { .init(contract: contract, appId: appId, sinkId: sinkId) }
+extension Svix.Path.AppStep {
+    public var autoconfig: Svix.Path.AppStep.Autoconfig { .init(contract: contract, appId: appId) }
 }
 
-extension Svix.Path.AppStep.Poller.Item {
+extension Svix.Path.AppStep.Autoconfig {
     public func get(
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        eventType: String? = nil,
-        channel: String? = nil,
-        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Svix.Failure) -> Svix.PollingEndpointOut {
-        try await self.contract.app.poller.get(
+        status: SvixContracts1.App.Autoconfig.Request.GetAppIdQuery.Status? = nil,
+        endpId: String? = nil,
+        destId: String? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseAutoConfigSubscriptionOut {
+        try await self.contract.app.autoconfig.get(appId: self.appId, SvixContracts1.App.Autoconfig.Request.GetAppIdQuery(status: status, endpId: endpId, destId: destId))
+    }
+
+    public func create(featureFlags: [String]? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.AutoConfigOut {
+        try await self.contract.app.autoconfig.create(
             appId: self.appId,
-            sinkId: self.sinkId,
-            SvixContracts1.App.Poller.Request.GetQuery(limit: limit, iterator: iterator, eventType: eventType, channel: channel, after: after)
+            SvixContracts1.App.Autoconfig.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.App.Autoconfig.Request.Create(featureFlags: featureFlags)
         )
     }
 }

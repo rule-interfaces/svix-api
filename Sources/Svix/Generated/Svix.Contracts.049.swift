@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Management.EnvironmentSettings.CustomerOtel {
@@ -12,10 +12,10 @@ extension Svix.Path.Management.EnvironmentSettings.CustomerOtel {
 }
 
 extension Svix.Path.Management.EnvironmentSettings.CustomerOtel.Test {
-    public func create(
-        _ headers: SvixContracts1.Management.EnvironmentSettings.CustomerOtel.Test.Request.CreateHeaders,
-        _ request: SvixContracts1.Management.EnvironmentSettings.CustomerOtel.Test.Request.Create
-    ) async throws(Svix.Failure) {
-        try await self.contract.management.environmentSettings.customerOtel.test.create(headers, request)
+    public func create(otelConfig: Svix.OtelConfigIn? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) {
+        try await self.contract.management.environmentSettings.customerOtel.test.create(
+            SvixContracts1.Management.EnvironmentSettings.CustomerOtel.Test.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Management.EnvironmentSettings.CustomerOtel.Test.Request.Create(otelConfig: otelConfig)
+        )
     }
 }

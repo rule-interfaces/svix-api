@@ -1,15 +1,95 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
 public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
+import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
+public import Svix_Types
 
-extension SvixContracts1.App {
+extension SvixContracts1.App.McpEvents.Poll {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct McpEvents: McpEvents.Interface, Sendable {
+    public struct Unsubscribe: Unsubscribe.Interface, Sendable {
         public protocol Interface {
-            var subscribe: SvixContracts1.App.McpEvents.Subscribe { get }
-            var unsubscribe: SvixContracts1.App.McpEvents.Unsubscribe { get }
+            func create(
+                appId: String,
+                _ headers: SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.CreateHeaders,
+                _ request: SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.Create
+            ) async throws(Svix.Failure)
         }
     }
 }
 
-extension SvixContracts1.App.McpEvents: HTTP.Interface {}
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe: HTTP.Interface {}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe.Create: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/app"
+        \.appId
+        "mcp-events/poll/unsubscribe"
+        HTTP.Header.record(SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.CreateHeaders.self)
+        HTTP.Body.json(SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.Create.self)
+    }
+}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe {
+    public enum Request {}
+}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
+        public var idempotencyKey: String?
+
+        public init(idempotencyKey: String? = nil) {
+            self.idempotencyKey = idempotencyKey
+        }
+    }
+}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var arguments: JSON?
+        public var subscriber: String?
+
+        public init(name: String, arguments: JSON? = nil, subscriber: String? = nil) {
+            self.name = name
+            self.arguments = arguments
+            self.subscriber = subscriber
+        }
+    }
+}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.CreateHeaders {
+    public static var names: [String] { ["idempotency-key"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(idempotencyKey: values.idempotencyKey)
+    }
+
+    public var values: Values { .init(idempotencyKey: idempotencyKey) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension SvixContracts1.App.McpEvents.Poll.Unsubscribe.Request.CreateHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("idempotency-key")
+        public var idempotencyKey: String?
+
+        public init(idempotencyKey: String? = nil) {
+            self.idempotencyKey = idempotencyKey
+        }
+    }
+}

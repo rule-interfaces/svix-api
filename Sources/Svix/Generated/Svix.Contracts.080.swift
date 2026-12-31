@@ -1,22 +1,23 @@
 public import Svix_Contracts_2
-public import Svix_Types
 
 extension Svix.Path {
-    public struct Stream: Sendable {
+    public struct BackgroundTask: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
 extension Svix.Path {
-    public var stream: Svix.Path.Stream { .init(contract: contract) }
+    public var backgroundTask: Svix.Path.BackgroundTask { .init(contract: contract) }
 }
 
-extension Svix.Path.Stream {
-    public func get(limit: UInt64? = nil, iterator: String? = nil, order: SvixContracts2.Stream.Request.GetQuery.Order? = nil) async throws(Svix.Failure) -> Svix.ListResponseStreamOut {
-        try await self.contract.stream.get(SvixContracts2.Stream.Request.GetQuery(limit: limit, iterator: iterator, order: order))
-    }
-
-    public func create(_ headers: SvixContracts2.Stream.Request.CreateHeaders, _ request: SvixContracts2.Stream.Request.Create) async throws(Svix.Failure) -> Svix.StreamOut {
-        try await self.contract.stream.create(headers, request)
+extension Svix.Path.BackgroundTask {
+    public func get(
+        status: SvixContracts2.BackgroundTask.Request.GetQuery.Status? = nil,
+        task: SvixContracts2.BackgroundTask.Request.GetQuery.Task? = nil,
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts2.BackgroundTask.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseBackgroundTaskOut {
+        try await self.contract.backgroundTask.get(SvixContracts2.BackgroundTask.Request.GetQuery(status: status, task: task, limit: limit, iterator: iterator, order: order))
     }
 }

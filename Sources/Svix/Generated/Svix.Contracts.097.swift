@@ -1,21 +1,21 @@
-public import Svix_Contracts_2
+import Svix_Contracts_2
 public import Svix_Types
 
 extension Svix.Path.Connector.Oauth {
-    public struct Discord: Sendable {
+    public struct Slack: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
 extension Svix.Path.Connector.Oauth {
-    public var discord: Svix.Path.Connector.Oauth.Discord { .init(contract: contract) }
+    public var slack: Svix.Path.Connector.Oauth.Slack { .init(contract: contract) }
 }
 
-extension Svix.Path.Connector.Oauth.Discord {
-    public func create(
-        _ headers: SvixContracts2.Connector.Oauth.Discord.Request.CreateHeaders,
-        _ request: SvixContracts2.Connector.Oauth.Discord.Request.Create
-    ) async throws(Svix.Failure) -> Svix.IncomingWebhookPayloadOut {
-        try await self.contract.connector.oauth.discord.create(headers, request)
+extension Svix.Path.Connector.Oauth.Slack {
+    public func create(code: String, redirectUri: String, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.IncomingWebhookPayloadOut {
+        try await self.contract.connector.oauth.slack.create(
+            SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Connector.Oauth.Slack.Request.Create(code: code, redirectUri: redirectUri)
+        )
     }
 }

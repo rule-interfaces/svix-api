@@ -4,12 +4,18 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdobeSignConfig: Hashable, Sendable, JSON.Coded {
-        @Named("clientId")
-        public var clientId: String
+    public struct ListResponseIngestSourceOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.IngestSourceOut]
+        public var done: Bool
+        public var iterator: String?
+        @Named("prevIterator")
+        public var prevIterator: String?
 
-        public init(clientId: String) {
-            self.clientId = clientId
+        public init(data: [Svix.IngestSourceOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+            self.data = data
+            self.done = done
+            self.iterator = iterator
+            self.prevIterator = prevIterator
         }
     }
 }

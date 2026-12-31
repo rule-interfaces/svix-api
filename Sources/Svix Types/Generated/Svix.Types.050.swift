@@ -7,14 +7,14 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RecoverOut: Hashable, Sendable, JSON.Coded {
+    public struct ReplayOut: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var status: Svix.RecoverOut.Status
-        public var task: Svix.RecoverOut.Task
+        public var status: Svix.ReplayOut.Status
+        public var task: Svix.ReplayOut.Task
         @Named("updatedAt")
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
 
-        public init(id: String, status: Svix.RecoverOut.Status, task: Svix.RecoverOut.Task, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
+        public init(id: String, status: Svix.ReplayOut.Status, task: Svix.ReplayOut.Task, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
             self.id = id
             self.status = status
             self.task = task
@@ -23,7 +23,7 @@ extension Svix {
     }
 }
 
-extension Svix.RecoverOut.Status {
+extension Svix.ReplayOut.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -46,7 +46,7 @@ extension Svix.RecoverOut.Status {
     }
 }
 
-extension Svix.RecoverOut.Task {
+extension Svix.ReplayOut.Task {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -79,7 +79,7 @@ extension Svix.RecoverOut.Task {
     }
 }
 
-extension Svix.RecoverOut {
+extension Svix.ReplayOut {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case running
         case finished
@@ -88,7 +88,7 @@ extension Svix.RecoverOut {
     }
 }
 
-extension Svix.RecoverOut {
+extension Svix.ReplayOut {
     public enum Task: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case endpointReplay
         case endpointRecover

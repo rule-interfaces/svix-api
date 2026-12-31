@@ -1,16 +1,19 @@
-public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SinkHttpConfigPatch: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct AzureBlobStorageConfigPatch: Hashable, Sendable, JSON.Coded {
+        public var container: String?
+        public var account: String?
+        @Named("accessKey")
+        public var accessKey: String?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.url = url
+        public init(container: String? = nil, account: String? = nil, accessKey: String? = nil) {
+            self.container = container
+            self.account = account
+            self.accessKey = accessKey
         }
     }
 }

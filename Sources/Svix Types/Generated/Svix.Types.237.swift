@@ -7,47 +7,33 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ElasticSearchConfigOut: Hashable, Sendable, JSON.Coded {
-        @Named("indexName")
-        public var indexName: String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var refresh: Bool
-        public var operation: Svix.ElasticSearchConfigOut.Operation
+    public struct SqsConfigOut: Hashable, Sendable, JSON.Coded {
+        @Named("queueUrl")
+        public var queueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var region: String
+        @Named("accessKeyId")
+        public var accessKeyId: String?
+        @Named("roleArn")
+        public var roleArn: String?
+        @Named("externalId")
+        public var externalId: String?
+        @Named("endpointUrl")
+        public var endpointUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(indexName: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, refresh: Bool, operation: Svix.ElasticSearchConfigOut.Operation) {
-            self.indexName = indexName
-            self.url = url
-            self.refresh = refresh
-            self.operation = operation
+        public init(
+            queueUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            region: String,
+            accessKeyId: String? = nil,
+            roleArn: String? = nil,
+            externalId: String? = nil,
+            endpointUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+        ) {
+            self.queueUrl = queueUrl
+            self.region = region
+            self.accessKeyId = accessKeyId
+            self.roleArn = roleArn
+            self.externalId = externalId
+            self.endpointUrl = endpointUrl
         }
-    }
-}
-
-extension Svix.ElasticSearchConfigOut.Operation {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "index": .index
-            case "create": .create
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .index: "index"
-        case .create: "create"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.ElasticSearchConfigOut {
-    public enum Operation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case index
-        case create
-        case other(String)
     }
 }

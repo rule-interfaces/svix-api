@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenericWebhookConfigOut: Hashable, Sendable, JSON.Coded {
-        public var response: Svix.GenericWebhookResponse?
+    public struct AzureServiceBusSimulateOut: Hashable, Sendable, JSON.Coded {
+        public var messages: [Svix.AzureServiceBusMessageSimulateOut]
 
-        public init(response: Svix.GenericWebhookResponse? = nil) {
-            self.response = response
+        public init(messages: [Svix.AzureServiceBusMessageSimulateOut]) {
+            self.messages = messages
         }
     }
 }

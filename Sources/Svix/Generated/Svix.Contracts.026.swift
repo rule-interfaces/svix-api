@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth.StreamPortalAccess {
@@ -13,10 +13,11 @@ extension Svix.Path.Auth.StreamPortalAccess {
 }
 
 extension Svix.Path.Auth.StreamPortalAccess.Item {
-    public func update(
-        _ headers: SvixContracts1.Auth.StreamPortalAccess.Request.UpdateHeaders,
-        _ request: SvixContracts1.Auth.StreamPortalAccess.Request.Update
-    ) async throws(Svix.Failure) -> Svix.AppPortalAccessOut {
-        try await self.contract.auth.streamPortalAccess.update(streamId: self.streamId, headers, request)
+    public func update(featureFlags: [String]? = nil, expiry: UInt64? = nil, sessionId: String? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.AppPortalAccessOut {
+        try await self.contract.auth.streamPortalAccess.update(
+            streamId: self.streamId,
+            SvixContracts1.Auth.StreamPortalAccess.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.StreamPortalAccess.Request.Update(featureFlags: featureFlags, expiry: expiry, sessionId: sessionId)
+        )
     }
 }

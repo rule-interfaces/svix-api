@@ -1,13 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BitbucketConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
+    public struct AdobeSignConfig: Hashable, Sendable, JSON.Coded {
+        @Named("clientId")
+        public var clientId: String
 
-        public init(secret: String) {
-            self.secret = secret
+        public init(clientId: String) {
+            self.clientId = clientId
         }
     }
 }

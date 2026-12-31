@@ -12,36 +12,36 @@ public import JSON
 public import JSON_Macros
 public import Svix_Types
 
-extension SvixContracts2.Connector.Oauth {
+extension SvixContracts2.Connector {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Slack: Slack.Interface, Sendable {
+    public struct Simulate: Simulate.Interface, Sendable {
         public protocol Interface {
             func create(
-                _ headers: SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders,
-                _ request: SvixContracts2.Connector.Oauth.Slack.Request.Create
-            ) async throws(Svix.Failure) -> Svix.IncomingWebhookPayloadOut
+                _ headers: SvixContracts2.Connector.Simulate.Request.CreateHeaders,
+                _ request: SvixContracts2.Connector.Simulate.Request.Create
+            ) async throws(Svix.Failure) -> Svix.TransformationSimulateOut
         }
     }
 }
 
-extension SvixContracts2.Connector.Oauth.Slack: HTTP.Interface {}
+extension SvixContracts2.Connector.Simulate: HTTP.Interface {}
 
-extension SvixContracts2.Connector.Oauth.Slack.Create: HTTP.Operation {
+extension SvixContracts2.Connector.Simulate.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v1/connector/oauth/slack"
-        HTTP.Header.record(SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders.self)
-        HTTP.Body.json(SvixContracts2.Connector.Oauth.Slack.Request.Create.self)
+        "api/v1/connector/simulate"
+        HTTP.Header.record(SvixContracts2.Connector.Simulate.Request.CreateHeaders.self)
+        HTTP.Body.json(SvixContracts2.Connector.Simulate.Request.Create.self)
     }
 }
 
-extension SvixContracts2.Connector.Oauth.Slack {
+extension SvixContracts2.Connector.Simulate {
     public enum Request {}
 }
 
-extension SvixContracts2.Connector.Oauth.Slack.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension SvixContracts2.Connector.Simulate.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -50,21 +50,27 @@ extension SvixContracts2.Connector.Oauth.Slack.Request {
     }
 }
 
-extension SvixContracts2.Connector.Oauth.Slack.Request {
+extension SvixContracts2.Connector.Simulate.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var code: String
-        @Named("redirectUri")
-        public var redirectUri: String
+        @Named("eventType")
+        public var eventType: String
+        public var payload: JSON
+        public var channels: [String]?
+        public var variables: [String: String]?
 
-        public init(code: String, redirectUri: String) {
+        public init(code: String, eventType: String, payload: JSON, channels: [String]? = nil, variables: [String: String]? = nil) {
             self.code = code
-            self.redirectUri = redirectUri
+            self.eventType = eventType
+            self.payload = payload
+            self.channels = channels
+            self.variables = variables
         }
     }
 }
 
-extension SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders {
+extension SvixContracts2.Connector.Simulate.Request.CreateHeaders {
     public static var names: [String] { ["idempotency-key"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -78,7 +84,7 @@ extension SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension SvixContracts2.Connector.Oauth.Slack.Request.CreateHeaders {
+extension SvixContracts2.Connector.Simulate.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("idempotency-key")

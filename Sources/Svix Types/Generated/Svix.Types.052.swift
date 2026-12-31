@@ -1,36 +1,43 @@
 public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3986
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpEventsSubscribeDeliveryIn: Hashable, Sendable, JSON.Coded {
-        public let mode: Svix.McpEventsSubscribeDeliveryIn.Mode
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var secret: String
+    public struct MessageOut: Hashable, Sendable, JSON.Coded {
+        @Named("eventType")
+        public var eventType: String
+        public var payload: JSON
+        public var id: String
+        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("eventId")
+        public var eventId: String?
+        public var channels: [String]?
+        public var tags: [String]?
+        @Named("deliverAt")
+        public var deliverAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, secret: String) {
-            self.url = url
-            self.secret = secret
-            self.mode = .webhook
+        public init(
+            eventType: String,
+            payload: JSON,
+            id: String,
+            timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            eventId: String? = nil,
+            channels: [String]? = nil,
+            tags: [String]? = nil,
+            deliverAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.eventType = eventType
+            self.payload = payload
+            self.id = id
+            self.timestamp = timestamp
+            self.eventId = eventId
+            self.channels = channels
+            self.tags = tags
+            self.deliverAt = deliverAt
         }
-
-        private init(mode: Svix.McpEventsSubscribeDeliveryIn.Mode, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, secret: String) {
-            self.mode = mode
-            self.url = url
-            self.secret = secret
-        }
-    }
-}
-
-extension Svix.McpEventsSubscribeDeliveryIn.Mode {
-    public var description: String { rawValue }
-}
-
-extension Svix.McpEventsSubscribeDeliveryIn {
-    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webhook
     }
 }

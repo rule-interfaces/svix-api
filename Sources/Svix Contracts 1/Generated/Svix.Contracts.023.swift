@@ -41,7 +41,7 @@ extension SvixContracts1.Auth.OneTimeToken.Exchange {
 }
 
 extension SvixContracts1.Auth.OneTimeToken.Exchange.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

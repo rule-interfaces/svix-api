@@ -9,90 +9,54 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageAttemptOut: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var response: String
-        @Named("responseStatusCode")
-        public var responseStatusCode: Int64
-        @Named("responseDurationMs")
-        public var responseDurationMs: Int64
-        public var status: Int64
-        @Named("statusText")
-        public var statusText: Svix.MessageAttemptOut.StatusText
-        @Named("triggerType")
-        public var triggerType: Int64
-        @Named("msgId")
-        public var msgId: String
-        @Named("endpointId")
-        public var endpointId: String
+    public struct EndpointOut: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var msg: Svix.MessageOut?
+        public var metadata: [String: String]
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var description: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("throttleRate")
+        public var throttleRate: Int64?
+        public var uid: String?
+        public var disabled: Bool?
+        @Named("eventTypes")
+        public var eventTypes: [String]?
+        public var channels: [String]?
+        @Named("channelsQuery")
+        public var channelsQuery: String?
+        public var expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            response: String,
-            responseStatusCode: Int64,
-            responseDurationMs: Int64,
-            status: Int64,
-            statusText: Svix.MessageAttemptOut.StatusText,
-            triggerType: Int64,
-            msgId: String,
-            endpointId: String,
             id: String,
-            timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            msg: Svix.MessageOut? = nil
+            metadata: [String: String],
+            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            description: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            throttleRate: Int64? = nil,
+            uid: String? = nil,
+            disabled: Bool? = nil,
+            eventTypes: [String]? = nil,
+            channels: [String]? = nil,
+            channelsQuery: String? = nil,
+            expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.url = url
-            self.response = response
-            self.responseStatusCode = responseStatusCode
-            self.responseDurationMs = responseDurationMs
-            self.status = status
-            self.statusText = statusText
-            self.triggerType = triggerType
-            self.msgId = msgId
-            self.endpointId = endpointId
             self.id = id
-            self.timestamp = timestamp
-            self.msg = msg
+            self.metadata = metadata
+            self.url = url
+            self.description = description
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.throttleRate = throttleRate
+            self.uid = uid
+            self.disabled = disabled
+            self.eventTypes = eventTypes
+            self.channels = channels
+            self.channelsQuery = channelsQuery
+            self.expiry = expiry
         }
-    }
-}
-
-extension Svix.MessageAttemptOut.StatusText {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "success": .success
-            case "pending": .pending
-            case "fail": .fail
-            case "sending": .sending
-            case "canceled": .canceled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .success: "success"
-        case .pending: "pending"
-        case .fail: "fail"
-        case .sending: "sending"
-        case .canceled: "canceled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.MessageAttemptOut {
-    public enum StatusText: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case success
-        case pending
-        case fail
-        case sending
-        case canceled
-        case other(String)
     }
 }

@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AzureServiceBusSimulateOut: Hashable, Sendable, JSON.Coded {
-        public var messages: [Svix.AzureServiceBusMessageSimulateOut]
+    public struct RowsSimulateOut: Hashable, Sendable, JSON.Coded {
+        public var rows: [String]
 
-        public init(messages: [Svix.AzureServiceBusMessageSimulateOut]) {
-            self.messages = messages
+        public init(rows: [String]) {
+            self.rows = rows
         }
     }
 }

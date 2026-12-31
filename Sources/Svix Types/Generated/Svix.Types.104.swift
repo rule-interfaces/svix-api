@@ -1,15 +1,16 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudStorageConfigPatch: Hashable, Sendable, JSON.Coded {
-        public var bucket: String?
-        public var credentials: String?
+    public struct SinkHttpConfigPatch: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(bucket: String? = nil, credentials: String? = nil) {
-            self.bucket = bucket
-            self.credentials = credentials
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
+            self.url = url
         }
     }
 }

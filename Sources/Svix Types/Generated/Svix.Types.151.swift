@@ -1,20 +1,21 @@
-public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SinkHttpConfigIn: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var headers: [String: String]?
-        public var key: String?
+    public struct ListResponseSinkAttemptOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.SinkAttemptOut]
+        public var done: Bool
+        public var iterator: String?
+        @Named("prevIterator")
+        public var prevIterator: String?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, headers: [String: String]? = nil, key: String? = nil) {
-            self.url = url
-            self.headers = headers
-            self.key = key
+        public init(data: [Svix.SinkAttemptOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+            self.data = data
+            self.done = done
+            self.iterator = iterator
+            self.prevIterator = prevIterator
         }
     }
 }

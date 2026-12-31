@@ -2,15 +2,14 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension SvixContracts2 {
+extension SvixContracts2.Stats {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stats: Stats.Interface, Sendable {
+    public struct App: App.Interface, Sendable {
         public protocol Interface {
-            var usage: SvixContracts2.Stats.Usage { get }
-            var endpoint: SvixContracts2.Stats.Endpoint { get }
-            var app: SvixContracts2.Stats.App { get }
+            var ep: SvixContracts2.Stats.App.Ep { get }
+            var attempt: SvixContracts2.Stats.App.Attempt { get }
         }
     }
 }
 
-extension SvixContracts2.Stats: HTTP.Interface {}
+extension SvixContracts2.Stats.App: HTTP.Interface {}

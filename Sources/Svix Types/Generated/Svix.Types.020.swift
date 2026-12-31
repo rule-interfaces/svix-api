@@ -4,15 +4,12 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OtelConfigOut: Hashable, Sendable, JSON.Coded {
-        @Named("svixManaged")
-        public var svixManaged: Bool
-        public var url: String?
+    public struct OtelConfigIn: Hashable, Sendable, JSON.Coded {
+        public var url: String
         @Named("additionalHeaders")
         public var additionalHeaders: [String: String]?
 
-        public init(svixManaged: Bool, url: String? = nil, additionalHeaders: [String: String]? = nil) {
-            self.svixManaged = svixManaged
+        public init(url: String, additionalHeaders: [String: String]? = nil) {
             self.url = url
             self.additionalHeaders = additionalHeaders
         }

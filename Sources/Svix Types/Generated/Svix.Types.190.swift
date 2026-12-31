@@ -1,17 +1,13 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetaConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
-        @Named("verifyToken")
-        public var verifyToken: String
+    public struct GithubConfig: Hashable, Sendable, JSON.Coded {
+        public var secret: String?
 
-        public init(secret: String, verifyToken: String) {
+        public init(secret: String? = nil) {
             self.secret = secret
-            self.verifyToken = verifyToken
         }
     }
 }

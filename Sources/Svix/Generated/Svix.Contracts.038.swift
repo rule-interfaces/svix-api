@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth {
@@ -13,11 +13,15 @@ extension Svix.Path.Auth {
 }
 
 extension Svix.Path.Auth.Key {
-    public func replace(name: String) async throws(Svix.Failure) -> Svix.GlobalApiTokenCensoredOut {
+    public func replace(name: String) async throws(Svix.Failure) -> Svix.GlobalApiKeyCensoredOut {
         try await self.contract.auth.orgGroupAdminToken.replace(keyId: self.keyId, SvixContracts1.Auth.OrgGroupAdminToken.Request.Replace(name: name))
     }
 
-    public func expire(_ headers: SvixContracts1.Auth.OrgGroupAdminToken.Request.ExpireHeaders, _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Expire) async throws(Svix.Failure) {
-        try await self.contract.auth.orgGroupAdminToken.expire(keyId: self.keyId, headers, request)
+    public func expire(expiry: Int32? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) {
+        try await self.contract.auth.orgGroupAdminToken.expire(
+            keyId: self.keyId,
+            SvixContracts1.Auth.OrgGroupAdminToken.Request.ExpireHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.OrgGroupAdminToken.Request.Expire(expiry: expiry)
+        )
     }
 }

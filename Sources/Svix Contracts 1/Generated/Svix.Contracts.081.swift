@@ -13,74 +13,60 @@ import JSON
 import JSON_IETF_RFC_3339
 public import Svix_Types
 
-extension SvixContracts1.App.Attempt {
+extension SvixContracts1.App.Attempt.Endpoint {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Msg: Msg.Interface, Sendable {
+    public struct Count: Count.Interface, Sendable {
         public protocol Interface {
-            func get(appId: String, msgId: String, _ query: SvixContracts1.App.Attempt.Msg.Request.GetQuery) async throws(Svix.Failure) -> Svix.ListResponseMessageAttemptOut
+            func get(appId: String, endpointId: String, _ query: SvixContracts1.App.Attempt.Endpoint.Count.Request.GetQuery) async throws(Svix.Failure) -> Svix.CountOut
         }
     }
 }
 
-extension SvixContracts1.App.Attempt.Msg: HTTP.Interface {}
+extension SvixContracts1.App.Attempt.Endpoint.Count: HTTP.Interface {}
 
-extension SvixContracts1.App.Attempt.Msg.Get: HTTP.Operation {
+extension SvixContracts1.App.Attempt.Endpoint.Count.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "api/v1/app"
         \.appId
-        "attempt/msg"
-        \.msgId
-        HTTP.Query.form(SvixContracts1.App.Attempt.Msg.Request.GetQuery.self)
+        "attempt/endpoint"
+        \.endpointId
+        "count"
+        HTTP.Query.form(SvixContracts1.App.Attempt.Endpoint.Count.Request.GetQuery.self)
     }
 }
 
-extension SvixContracts1.App.Attempt.Msg {
+extension SvixContracts1.App.Attempt.Endpoint.Count {
     public enum Request {}
 }
 
-extension SvixContracts1.App.Attempt.Msg.Request {
+extension SvixContracts1.App.Attempt.Endpoint.Count.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: UInt64?
-        public var iterator: String?
         public var status: Int64?
         public var statusCodeClass: Int64?
         public var channel: String?
         public var tag: String?
-        public var endpointId: String?
         public var before: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var withContent: Bool?
-        public var expandedStatuses: Bool?
         public var eventTypes: [String]?
 
         public init(
-            limit: UInt64? = nil,
-            iterator: String? = nil,
             status: Int64? = nil,
             statusCodeClass: Int64? = nil,
             channel: String? = nil,
             tag: String? = nil,
-            endpointId: String? = nil,
             before: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            withContent: Bool? = nil,
-            expandedStatuses: Bool? = nil,
             eventTypes: [String]? = nil
         ) {
-            self.limit = limit
-            self.iterator = iterator
             self.status = status
             self.statusCodeClass = statusCodeClass
             self.channel = channel
             self.tag = tag
-            self.endpointId = endpointId
             self.before = before
             self.after = after
-            self.withContent = withContent
-            self.expandedStatuses = expandedStatuses
             self.eventTypes = eventTypes
         }
     }

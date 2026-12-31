@@ -4,22 +4,13 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RedshiftConfigIn: Hashable, Sendable, JSON.Coded {
-        @Named("accessKeyId")
-        public var accessKeyId: String?
-        @Named("secretAccessKey")
-        public var secretAccessKey: String?
-        @Named("roleArn")
-        public var roleArn: String?
-        @Named("externalId")
-        public var externalId: String?
-        public var region: String?
-        @Named("clusterIdentifier")
-        public var clusterIdentifier: String?
-        @Named("dbUser")
-        public var dbUser: String?
-        @Named("workgroupName")
-        public var workgroupName: String?
+    public struct SnowflakeConfigIn: Hashable, Sendable, JSON.Coded {
+        @Named("accountIdentifier")
+        public var accountIdentifier: String
+        @Named("userId")
+        public var userId: String
+        @Named("privateKey")
+        public var privateKey: String?
         @Named("dbName")
         public var dbName: String?
         @Named("schemaName")
@@ -27,27 +18,10 @@ extension Svix {
         @Named("tableName")
         public var tableName: String?
 
-        public init(
-            accessKeyId: String? = nil,
-            secretAccessKey: String? = nil,
-            roleArn: String? = nil,
-            externalId: String? = nil,
-            region: String? = nil,
-            clusterIdentifier: String? = nil,
-            dbUser: String? = nil,
-            workgroupName: String? = nil,
-            dbName: String? = nil,
-            schemaName: String? = nil,
-            tableName: String? = nil
-        ) {
-            self.accessKeyId = accessKeyId
-            self.secretAccessKey = secretAccessKey
-            self.roleArn = roleArn
-            self.externalId = externalId
-            self.region = region
-            self.clusterIdentifier = clusterIdentifier
-            self.dbUser = dbUser
-            self.workgroupName = workgroupName
+        public init(accountIdentifier: String, userId: String, privateKey: String? = nil, dbName: String? = nil, schemaName: String? = nil, tableName: String? = nil) {
+            self.accountIdentifier = accountIdentifier
+            self.userId = userId
+            self.privateKey = privateKey
             self.dbName = dbName
             self.schemaName = schemaName
             self.tableName = tableName

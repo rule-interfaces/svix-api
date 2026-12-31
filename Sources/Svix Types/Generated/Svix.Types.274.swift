@@ -4,14 +4,17 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OtelAttributeSimulateOut: Hashable, Sendable, JSON.Coded {
-        @Named("typeUrl")
-        public var typeUrl: String
-        public var value: String
+    public struct SqsMessageSimulateOut: Hashable, Sendable, JSON.Coded {
+        public var payload: String
+        @Named("messageGroupId")
+        public var messageGroupId: String?
+        @Named("messageDeduplicationId")
+        public var messageDeduplicationId: String?
 
-        public init(typeUrl: String, value: String) {
-            self.typeUrl = typeUrl
-            self.value = value
+        public init(payload: String, messageGroupId: String? = nil, messageDeduplicationId: String? = nil) {
+            self.payload = payload
+            self.messageGroupId = messageGroupId
+            self.messageDeduplicationId = messageDeduplicationId
         }
     }
 }

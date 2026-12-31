@@ -4,14 +4,14 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListResponseIntegrationOut: Hashable, Sendable, JSON.Coded {
-        public var data: [Svix.IntegrationOut]
+    public struct ListResponseMessageAttemptOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.MessageAttemptOut]
         public var done: Bool
         public var iterator: String?
         @Named("prevIterator")
         public var prevIterator: String?
 
-        public init(data: [Svix.IntegrationOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+        public init(data: [Svix.MessageAttemptOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
             self.data = data
             self.done = done
             self.iterator = iterator

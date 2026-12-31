@@ -1,50 +1,47 @@
-public import HTTP
-public import HTTP_Router_Reply
-import Svix_Contracts_2
-public import Svix_Types
+public import Svix_Contracts_2
 
-extension Svix.Path.Stream.EventType {
-    public struct Item: Sendable {
+extension Svix.Path.Stream {
+    public struct EventType: Sendable {
         package let contract: SvixContracts.API
-        package let name: String
     }
+}
+
+extension Svix.Path.Stream {
+    public var eventType: Svix.Path.Stream.EventType { .init(contract: contract) }
 }
 
 extension Svix.Path.Stream.EventType {
-    public func callAsFunction(_ name: String) -> Svix.Path.Stream.EventType.Item { .init(contract: contract, name: name) }
-}
-
-extension Svix.Path.Stream.EventType.Item {
-    public func get() async throws(Svix.Failure) -> Svix.StreamEventTypeOut { try await self.contract.stream.eventType.get(name: self.name) }
-
-    public func replace(name: String, description: String? = nil, featureFlags: [String]? = nil, deprecated: Bool? = nil, archived: Bool? = nil) async throws(Svix.Failure) -> Svix.StreamEventTypeOut {
-        try await self.contract.stream.eventType.replace(
-            name: self.name,
-            SvixContracts2.Stream.EventType.Request.Replace(name: name, description: description, featureFlags: featureFlags, deprecated: deprecated, archived: archived)
-        ).body
-    }
-
-    public func update(description: String? = nil, featureFlags: [String]? = nil, deprecated: Bool? = nil, archived: Bool? = nil) async throws(Svix.Failure) -> Svix.StreamEventTypeOut {
-        try await self.contract.stream.eventType.update(
-            name: self.name,
-            SvixContracts2.Stream.EventType.Request.Update(description: description, featureFlags: featureFlags, deprecated: deprecated, archived: archived)
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts2.Stream.EventType.Request.GetQuery.Order? = nil,
+        includeArchived: Bool? = nil,
+        archiveStatus: SvixContracts2.Stream.EventType.Request.GetQuery.ArchiveStatus? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseStreamEventTypeOut {
+        try await self.contract.stream.eventType.get(
+            SvixContracts2.Stream.EventType.Request.GetQuery(limit: limit, iterator: iterator, order: order, includeArchived: includeArchived, archiveStatus: archiveStatus)
         )
     }
 
-    public func delete(expunge: Bool? = nil) async throws(Svix.Failure) {
-        try await self.contract.stream.eventType.delete(name: self.name, SvixContracts2.Stream.EventType.Request.DeleteQuery(expunge: expunge))
-    }
-
-    public func replaceReply(
+    public func create(
         name: String,
         description: String? = nil,
         featureFlags: [String]? = nil,
+        featureFlagsQuery: String? = nil,
         deprecated: Bool? = nil,
-        archived: Bool? = nil
-    ) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.StreamEventTypeOut> {
-        try await self.contract.stream.eventType.replace(
-            name: self.name,
-            SvixContracts2.Stream.EventType.Request.Replace(name: name, description: description, featureFlags: featureFlags, deprecated: deprecated, archived: archived)
+        archived: Bool? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Svix.Failure) -> Svix.StreamEventTypeOut {
+        try await self.contract.stream.eventType.create(
+            SvixContracts2.Stream.EventType.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Stream.EventType.Request.Create(
+                name: name,
+                description: description,
+                featureFlags: featureFlags,
+                featureFlagsQuery: featureFlagsQuery,
+                deprecated: deprecated,
+                archived: archived
+            )
         )
     }
 }

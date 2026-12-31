@@ -1,29 +1,25 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SnowflakeConfigPatch: Hashable, Sendable, JSON.Coded {
-        @Named("privateKey")
-        public var privateKey: String?
-        @Named("accountIdentifier")
-        public var accountIdentifier: String?
-        @Named("userId")
-        public var userId: String?
-        @Named("dbName")
-        public var dbName: String?
-        @Named("schemaName")
-        public var schemaName: String?
+    public struct ClickhouseConfigPatch: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var username: String?
+        public var password: String?
+        public var database: String?
         @Named("tableName")
         public var tableName: String?
 
-        public init(privateKey: String? = nil, accountIdentifier: String? = nil, userId: String? = nil, dbName: String? = nil, schemaName: String? = nil, tableName: String? = nil) {
-            self.privateKey = privateKey
-            self.accountIdentifier = accountIdentifier
-            self.userId = userId
-            self.dbName = dbName
-            self.schemaName = schemaName
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, username: String? = nil, password: String? = nil, database: String? = nil, tableName: String? = nil) {
+            self.url = url
+            self.username = username
+            self.password = password
+            self.database = database
             self.tableName = tableName
         }
     }

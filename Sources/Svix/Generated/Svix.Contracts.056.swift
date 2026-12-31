@@ -1,5 +1,5 @@
+public import JSON
 public import Svix_Contracts_2
-public import Svix_Types
 
 extension Svix.Path {
     public struct EventType: Sendable {
@@ -25,7 +25,31 @@ extension Svix.Path.EventType {
         )
     }
 
-    public func create(_ headers: SvixContracts2.EventType.Request.CreateHeaders, _ request: SvixContracts2.EventType.Request.Create) async throws(Svix.Failure) -> Svix.EventTypeOut {
-        try await self.contract.eventType.create(headers, request)
+    public func create(
+        name: String,
+        description: String,
+        descriptionTranslations: [String: String]? = nil,
+        archived: Bool? = nil,
+        deprecated: Bool? = nil,
+        schemas: JSON? = nil,
+        groupName: String? = nil,
+        featureFlags: [String]? = nil,
+        featureFlagsQuery: String? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Svix.Failure) -> Svix.EventTypeOut {
+        try await self.contract.eventType.create(
+            SvixContracts2.EventType.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.EventType.Request.Create(
+                name: name,
+                description: description,
+                descriptionTranslations: descriptionTranslations,
+                archived: archived,
+                deprecated: deprecated,
+                schemas: schemas,
+                groupName: groupName,
+                featureFlags: featureFlags,
+                featureFlagsQuery: featureFlagsQuery
+            )
+        )
     }
 }

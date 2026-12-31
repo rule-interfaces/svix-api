@@ -1,11 +1,11 @@
 public import Svix_Types
 
-extension Svix.Path.Stats {
-    public struct Usage: Sendable {
+extension Svix.Path {
+    public struct Stats: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
-extension Svix.Path.Stats {
-    public var usage: Svix.Path.Stats.Usage { .init(contract: contract) }
+extension Svix.Path {
+    public var stats: Svix.Path.Stats { .init(contract: contract) }
 }

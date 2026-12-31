@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SlackConfig: Hashable, Sendable, JSON.Coded {
+    public struct RutterConfig: Hashable, Sendable, JSON.Coded {
         public var secret: String
 
         public init(secret: String) {

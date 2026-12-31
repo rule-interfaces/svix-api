@@ -1,27 +1,21 @@
-public import Svix_Contracts_2
+import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path {
-    public struct Connector: Sendable {
+extension Svix.Path.OperationalWebhook.EndpointStep {
+    public struct Headers: Sendable {
         package let contract: SvixContracts.API
+        package let endpointId: String
     }
 }
 
-extension Svix.Path {
-    public var connector: Svix.Path.Connector { .init(contract: contract) }
+extension Svix.Path.OperationalWebhook.EndpointStep {
+    public var headers: Svix.Path.OperationalWebhook.EndpointStep.Headers { .init(contract: contract, endpointId: endpointId) }
 }
 
-extension Svix.Path.Connector {
-    public func get(
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        order: SvixContracts2.Connector.Request.GetQuery.Order? = nil,
-        productType: SvixContracts2.Connector.Request.GetQuery.ProductType? = nil
-    ) async throws(Svix.Failure) -> Svix.ListResponseConnectorOut {
-        try await self.contract.connector.get(SvixContracts2.Connector.Request.GetQuery(limit: limit, iterator: iterator, order: order, productType: productType))
-    }
+extension Svix.Path.OperationalWebhook.EndpointStep.Headers {
+    public func get() async throws(Svix.Failure) -> Svix.OperationalWebhookEndpointHeadersOut { try await self.contract.operationalWebhook.endpoint.headers.get(endpointId: self.endpointId) }
 
-    public func create(_ headers: SvixContracts2.Connector.Request.CreateHeaders, _ request: SvixContracts2.Connector.Request.Create) async throws(Svix.Failure) -> Svix.ConnectorOut {
-        try await self.contract.connector.create(headers, request)
+    public func replace(headers: [String: String]) async throws(Svix.Failure) {
+        try await self.contract.operationalWebhook.endpoint.headers.replace(endpointId: self.endpointId, SvixContracts2.OperationalWebhook.Endpoint.Headers.Request.Replace(headers: headers))
     }
 }

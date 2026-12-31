@@ -1,62 +1,85 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_3339
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointOut: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var metadata: [String: String]
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var description: String
-        @Named("createdAt")
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("updatedAt")
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("throttleRate")
-        public var throttleRate: Int64?
-        public var uid: String?
-        public var disabled: Bool?
-        @Named("eventTypes")
-        public var eventTypes: [String]?
-        public var channels: [String]?
-        @Named("channelsQuery")
-        public var channelsQuery: String?
-        public var expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public enum AutoConfigSinkType: Hashable, Sendable, JSON.Coded {
+        indirect case poller(Svix.AutoConfigSinkType.Poller)
+        indirect case http(Svix.AutoConfigSinkType.Http)
+        case other(JSON)
+    }
+}
 
-        public init(
-            id: String,
-            metadata: [String: String],
-            url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            description: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            throttleRate: Int64? = nil,
-            uid: String? = nil,
-            disabled: Bool? = nil,
-            eventTypes: [String]? = nil,
-            channels: [String]? = nil,
-            channelsQuery: String? = nil,
-            expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.id = id
-            self.metadata = metadata
-            self.url = url
-            self.description = description
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.throttleRate = throttleRate
-            self.uid = uid
-            self.disabled = disabled
-            self.eventTypes = eventTypes
-            self.channels = channels
-            self.channelsQuery = channelsQuery
-            self.expiry = expiry
+extension Svix.AutoConfigSinkType.Poller.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Svix.AutoConfigSinkType.Poller {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case poller
+    }
+}
+
+extension Svix.AutoConfigSinkType.Http.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Svix.AutoConfigSinkType.Http {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case http
+    }
+}
+
+extension Svix.AutoConfigSinkType {
+    public static var coder: Svix.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("poller") { return .poller(try Svix.AutoConfigSinkType.Poller.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("http") { return .http(try Svix.AutoConfigSinkType.Http.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .poller(let value): try Svix.AutoConfigSinkType.Poller.coder.json(value)
+                case .http(let value): try Svix.AutoConfigSinkType.Http.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Svix.AutoConfigSinkType {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Poller: Hashable, Sendable, JSON.Coded {
+        public let type: Svix.AutoConfigSinkType.Poller.TypeValue
+        public var config: Svix.SinkInCommon
+
+        public init(config: Svix.SinkInCommon) {
+            self.config = config
+            self.type = .poller
+        }
+
+        private init(type: Svix.AutoConfigSinkType.Poller.TypeValue, config: Svix.SinkInCommon) {
+            self.type = type
+            self.config = config
+        }
+    }
+}
+
+extension Svix.AutoConfigSinkType {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Http: Hashable, Sendable, JSON.Coded {
+        public let type: Svix.AutoConfigSinkType.Http.TypeValue
+        public var config: Svix.EndpointIn
+
+        public init(config: Svix.EndpointIn) {
+            self.config = config
+            self.type = .http
+        }
+
+        private init(type: Svix.AutoConfigSinkType.Http.TypeValue, config: Svix.EndpointIn) {
+            self.type = type
+            self.config = config
         }
     }
 }

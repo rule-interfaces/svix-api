@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path {
     public struct App: Sendable {
@@ -35,18 +34,32 @@ extension Svix.Path.App {
     }
 
     public func create(
-        _ query: SvixContracts1.App.Request.CreateQuery,
-        _ headers: SvixContracts1.App.Request.CreateHeaders,
-        _ request: SvixContracts1.App.Request.Create
+        name: String,
+        getIfExists: Bool? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        metadata: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Svix.Failure) -> Svix.ApplicationOut {
-        try await self.contract.app.create(query, headers, request).body
+        try await self.contract.app.create(
+            SvixContracts1.App.Request.CreateQuery(getIfExists: getIfExists),
+            SvixContracts1.App.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.App.Request.Create(name: name, throttleRate: throttleRate, uid: uid, metadata: metadata)
+        ).body
     }
 
     public func createReply(
-        _ query: SvixContracts1.App.Request.CreateQuery,
-        _ headers: SvixContracts1.App.Request.CreateHeaders,
-        _ request: SvixContracts1.App.Request.Create
+        name: String,
+        getIfExists: Bool? = nil,
+        throttleRate: Int64? = nil,
+        uid: String? = nil,
+        metadata: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.ApplicationOut> {
-        try await self.contract.app.create(query, headers, request)
+        try await self.contract.app.create(
+            SvixContracts1.App.Request.CreateQuery(getIfExists: getIfExists),
+            SvixContracts1.App.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.App.Request.Create(name: name, throttleRate: throttleRate, uid: uid, metadata: metadata)
+        )
     }
 }

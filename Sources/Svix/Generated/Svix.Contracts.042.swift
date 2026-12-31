@@ -1,33 +1,33 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Management.Authentication.Item {
-    public struct ApiToken: Sendable {
+    public struct ApiKey: Sendable {
         package let contract: SvixContracts.API
         package let envId: String
     }
 }
 
 extension Svix.Path.Management.Authentication.Item {
-    public var apiToken: Svix.Path.Management.Authentication.Item.ApiToken { .init(contract: contract, envId: envId) }
+    public var apiKey: Svix.Path.Management.Authentication.Item.ApiKey { .init(contract: contract, envId: envId) }
 }
 
-extension Svix.Path.Management.Authentication.Item.ApiToken {
+extension Svix.Path.Management.Authentication.Item.ApiKey {
     public func get(
         limit: UInt64? = nil,
         iterator: String? = nil,
-        order: SvixContracts1.Management.Authentication.ApiToken.Request.GetEnvIdQuery.Order? = nil
-    ) async throws(Svix.Failure) -> Svix.ListResponseApiTokenCensoredOut {
-        try await self.contract.management.authentication.apiToken.get(
+        order: SvixContracts1.Management.Authentication.ApiKey.Request.GetEnvIdQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseApiKeyCensoredOut {
+        try await self.contract.management.authentication.apiKey.get(
             envId: self.envId,
-            SvixContracts1.Management.Authentication.ApiToken.Request.GetEnvIdQuery(limit: limit, iterator: iterator, order: order)
+            SvixContracts1.Management.Authentication.ApiKey.Request.GetEnvIdQuery(limit: limit, iterator: iterator, order: order)
         )
     }
 
-    public func create(
-        _ headers: SvixContracts1.Management.Authentication.ApiToken.Request.CreateHeaders,
-        _ request: SvixContracts1.Management.Authentication.ApiToken.Request.Create
-    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
-        try await self.contract.management.authentication.apiToken.create(envId: self.envId, headers, request)
+    public func create(name: String, scopes: [String]? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.ApiKeyOut {
+        try await self.contract.management.authentication.apiKey.create(
+            envId: self.envId,
+            SvixContracts1.Management.Authentication.ApiKey.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Management.Authentication.ApiKey.Request.Create(name: name, scopes: scopes)
+        )
     }
 }

@@ -1,8 +1,10 @@
+public import Coder
+public import IETF_RFC_3339
 import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.AppStep.EndpointStep {
-    public struct AutoConfig: Sendable {
+    public struct Stats: Sendable {
         package let contract: SvixContracts.API
         package let appId: String
         package let endpointId: String
@@ -10,13 +12,11 @@ extension Svix.Path.AppStep.EndpointStep {
 }
 
 extension Svix.Path.AppStep.EndpointStep {
-    public var autoConfig: Svix.Path.AppStep.EndpointStep.AutoConfig { .init(contract: contract, appId: appId, endpointId: endpointId) }
+    public var stats: Svix.Path.AppStep.EndpointStep.Stats { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.Path.AppStep.EndpointStep.AutoConfig {
-    public func get() async throws(Svix.Failure) -> Svix.AutoConfigCensoredOut { try await self.contract.app.endpoint.autoConfig.get(appId: self.appId, endpointId: self.endpointId) }
-
-    public func replace(endpoint: Svix.EndpointIn? = nil, sink: Svix.AutoConfigSinkType? = nil) async throws(Svix.Failure) -> Svix.EndpointOut {
-        try await self.contract.app.endpoint.autoConfig.replace(appId: self.appId, endpointId: self.endpointId, SvixContracts1.App.Endpoint.AutoConfig.Request.Replace(endpoint: endpoint, sink: sink))
+extension Svix.Path.AppStep.EndpointStep.Stats {
+    public func get(since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, until: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Svix.Failure) -> Svix.EndpointStats {
+        try await self.contract.app.endpoint.stats.get(appId: self.appId, endpointId: self.endpointId, SvixContracts1.App.Endpoint.Stats.Request.GetQuery(since: since, until: until))
     }
 }

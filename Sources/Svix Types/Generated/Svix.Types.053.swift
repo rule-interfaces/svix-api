@@ -1,27 +1,36 @@
 public import Coder
-import Coder_Macros
-public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpEventsSubscribeOut: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        @Named("endpointId")
-        public var endpointId: String
-        public var truncated: Bool
-        @Named("refreshBefore")
-        public var refreshBefore: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var cursor: String?
+    public struct McpEventsSubscribeDeliveryIn: Hashable, Sendable, JSON.Coded {
+        public let mode: Svix.McpEventsSubscribeDeliveryIn.Mode
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var secret: String
 
-        public init(id: String, endpointId: String, truncated: Bool, refreshBefore: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, cursor: String? = nil) {
-            self.id = id
-            self.endpointId = endpointId
-            self.truncated = truncated
-            self.refreshBefore = refreshBefore
-            self.cursor = cursor
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, secret: String) {
+            self.url = url
+            self.secret = secret
+            self.mode = .webhook
         }
+
+        private init(mode: Svix.McpEventsSubscribeDeliveryIn.Mode, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, secret: String) {
+            self.mode = mode
+            self.url = url
+            self.secret = secret
+        }
+    }
+}
+
+extension Svix.McpEventsSubscribeDeliveryIn.Mode {
+    public var description: String { rawValue }
+}
+
+extension Svix.McpEventsSubscribeDeliveryIn {
+    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webhook
     }
 }

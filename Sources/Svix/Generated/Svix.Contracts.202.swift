@@ -1,27 +1,21 @@
-public import Svix_Contracts_2
+import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path.StreamStep {
-    public struct Sink: Sendable {
+extension Svix.Path.EventTypeStep {
+    public struct RetrySchedule: Sendable {
         package let contract: SvixContracts.API
-        package let streamId: String
+        package let eventTypeName: String
     }
 }
 
-extension Svix.Path.StreamStep {
-    public var sink: Svix.Path.StreamStep.Sink { .init(contract: contract, streamId: streamId) }
+extension Svix.Path.EventTypeStep {
+    public var retrySchedule: Svix.Path.EventTypeStep.RetrySchedule { .init(contract: contract, eventTypeName: eventTypeName) }
 }
 
-extension Svix.Path.StreamStep.Sink {
-    public func get(
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        order: SvixContracts2.Stream.Sink.Request.GetStreamIdQuery.Order? = nil
-    ) async throws(Svix.Failure) -> Svix.ListResponseStreamSinkOut {
-        try await self.contract.stream.sink.get(streamId: self.streamId, SvixContracts2.Stream.Sink.Request.GetStreamIdQuery(limit: limit, iterator: iterator, order: order))
-    }
+extension Svix.Path.EventTypeStep.RetrySchedule {
+    public func get() async throws(Svix.Failure) -> Svix.RetryScheduleInOut { try await self.contract.eventType.retrySchedule.get(eventTypeName: self.eventTypeName) }
 
-    public func create(_ headers: SvixContracts2.Stream.Sink.Request.CreateHeaders, _ request: SvixContracts2.Stream.Sink.Request.Create) async throws(Svix.Failure) -> Svix.StreamSinkOut {
-        try await self.contract.stream.sink.create(streamId: self.streamId, headers, request)
+    public func replace(retrySchedule: [Svix.Duration]? = nil) async throws(Svix.Failure) -> Svix.RetryScheduleInOut {
+        try await self.contract.eventType.retrySchedule.replace(eventTypeName: self.eventTypeName, SvixContracts2.EventType.RetrySchedule.Request.Replace(retrySchedule: retrySchedule))
     }
 }

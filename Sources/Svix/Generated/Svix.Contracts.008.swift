@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth.App {
@@ -13,14 +13,19 @@ extension Svix.Path.Auth.App {
 }
 
 extension Svix.Path.Auth.App.Item {
-    public func expireAll(_ headers: SvixContracts1.Auth.App.Request.ExpireAllHeaders, _ request: SvixContracts1.Auth.App.Request.ExpireAll) async throws(Svix.Failure) {
-        try await self.contract.auth.app.expireAll(appId: self.appId, headers, request)
+    public func expireAll(expiry: Int64? = nil, sessionIds: [String]? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) {
+        try await self.contract.auth.app.expireAll(
+            appId: self.appId,
+            SvixContracts1.Auth.App.Request.ExpireAllHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.App.Request.ExpireAll(expiry: expiry, sessionIds: sessionIds)
+        )
     }
 
-    public func createMessageToken(
-        _ headers: SvixContracts1.Auth.App.Request.CreateMessageTokenHeaders,
-        _ request: SvixContracts1.Auth.App.Request.CreateMessageToken
-    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
-        try await self.contract.auth.app.createMessageToken(appId: self.appId, headers, request)
+    public func createMessageToken(name: String, expiry: UInt64? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.auth.app.createMessageToken(
+            appId: self.appId,
+            SvixContracts1.Auth.App.Request.CreateMessageTokenHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.App.Request.CreateMessageToken(name: name, expiry: expiry)
+        )
     }
 }

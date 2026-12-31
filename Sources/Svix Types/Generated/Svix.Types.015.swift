@@ -1,21 +1,36 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListResponseCustomDomainOut: Hashable, Sendable, JSON.Coded {
-        public var data: [Svix.CustomDomainOut]
-        public var done: Bool
-        public var iterator: String?
-        @Named("prevIterator")
-        public var prevIterator: String?
+    public struct ApiKeyOut: Hashable, Sendable, JSON.Coded {
+        public var token: String
+        public var id: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String?
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var scopes: [String]?
 
-        public init(data: [Svix.CustomDomainOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
-            self.data = data
-            self.done = done
-            self.iterator = iterator
-            self.prevIterator = prevIterator
+        public init(
+            token: String,
+            id: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            scopes: [String]? = nil
+        ) {
+            self.token = token
+            self.id = id
+            self.createdAt = createdAt
+            self.name = name
+            self.expiresAt = expiresAt
+            self.scopes = scopes
         }
     }
 }

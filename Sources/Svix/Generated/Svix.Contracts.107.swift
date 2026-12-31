@@ -1,22 +1,12 @@
-public import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path.Ingest.SourceStep.Token {
-    public struct Rotate: Sendable {
+extension Svix.Path.Ingest.SourceStep {
+    public struct Token: Sendable {
         package let contract: SvixContracts.API
         package let sourceId: String
     }
 }
 
-extension Svix.Path.Ingest.SourceStep.Token {
-    public var rotate: Svix.Path.Ingest.SourceStep.Token.Rotate { .init(contract: contract, sourceId: sourceId) }
-}
-
-extension Svix.Path.Ingest.SourceStep.Token.Rotate {
-    public func create(
-        _ headers: SvixContracts2.Ingest.Source.Token.Rotate.Request.CreateHeaders,
-        _ request: SvixContracts2.Ingest.Source.Token.Rotate.Request.Create
-    ) async throws(Svix.Failure) -> Svix.RotateTokenOut {
-        try await self.contract.ingest.source.token.rotate.create(sourceId: self.sourceId, headers, request)
-    }
+extension Svix.Path.Ingest.SourceStep {
+    public var token: Svix.Path.Ingest.SourceStep.Token { .init(contract: contract, sourceId: sourceId) }
 }

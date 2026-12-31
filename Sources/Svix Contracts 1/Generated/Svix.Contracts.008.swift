@@ -59,7 +59,7 @@ extension SvixContracts1.Auth.App {
 }
 
 extension SvixContracts1.Auth.App.Request {
-    public struct ExpireAllHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExpireAllHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -83,7 +83,7 @@ extension SvixContracts1.Auth.App.Request {
 }
 
 extension SvixContracts1.Auth.App.Request {
-    public struct CreateMessageTokenHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateMessageTokenHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

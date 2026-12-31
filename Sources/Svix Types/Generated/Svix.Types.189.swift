@@ -3,10 +3,10 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MergeConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
+    public struct EasypostConfig: Hashable, Sendable, JSON.Coded {
+        public var secret: String?
 
-        public init(secret: String) {
+        public init(secret: String? = nil) {
             self.secret = secret
         }
     }

@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct QueuePayloadsSimulateOut: Hashable, Sendable, JSON.Coded {
-        public var payloads: [String]
+    public struct StreamPollerV2EventOut: Hashable, Sendable, JSON.Coded {
+        public var offset: UInt64
+        public var event: Svix.EventOut
 
-        public init(payloads: [String]) {
-            self.payloads = payloads
+        public init(offset: UInt64, event: Svix.EventOut) {
+            self.offset = offset
+            self.event = event
         }
     }
 }

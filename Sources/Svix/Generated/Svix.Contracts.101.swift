@@ -1,26 +1,39 @@
-public import Coder
-public import IETF_RFC_3339
+public import JSON
 import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path {
-    public struct Events: Sendable {
+extension Svix.Path.Msg {
+    public struct Broadcast: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
-extension Svix.Path {
-    public var events: Svix.Path.Events { .init(contract: contract) }
+extension Svix.Path.Msg {
+    public var broadcast: Svix.Path.Msg.Broadcast { .init(contract: contract) }
 }
 
-extension Svix.Path.Events {
-    public func get(
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        eventTypes: [String]? = nil,
+extension Svix.Path.Msg.Broadcast {
+    public func create(
+        eventType: String,
+        payload: JSON,
+        eventId: String? = nil,
         channels: [String]? = nil,
-        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Svix.Failure) -> Svix.MessageEventsOut {
-        try await self.contract.events.get(SvixContracts2.Events.Request.GetQuery(limit: limit, iterator: iterator, eventTypes: eventTypes, channels: channels, after: after))
+        appIds: [String]? = nil,
+        payloadRetentionPeriod: Int64? = nil,
+        payloadRetentionHours: Int64? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Svix.Failure) -> Svix.MessageBroadcastOut {
+        try await self.contract.msg.broadcast.create(
+            SvixContracts2.Msg.Broadcast.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Msg.Broadcast.Request.Create(
+                eventType: eventType,
+                payload: payload,
+                eventId: eventId,
+                channels: channels,
+                appIds: appIds,
+                payloadRetentionPeriod: payloadRetentionPeriod,
+                payloadRetentionHours: payloadRetentionHours
+            )
+        )
     }
 }

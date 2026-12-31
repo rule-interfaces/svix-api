@@ -1,24 +1,26 @@
 import Svix_Contracts_1
 public import Svix_Types
 
-extension Svix.Path.AppStep {
-    public struct Integ: Sendable {
+extension Svix.Path.AppStep.MsgStep {
+    public struct AttemptStep: Sendable {
         package let contract: SvixContracts.API
         package let appId: String
-        package let integId: String
+        package let msgId: String
+        package let attemptId: String
     }
 }
 
-extension Svix.Path.AppStep {
-    public func integ(_ integId: String) -> Svix.Path.AppStep.Integ { .init(contract: contract, appId: appId, integId: integId) }
+extension Svix.Path.AppStep.MsgStep {
+    public func attempt(_ attemptId: String) -> Svix.Path.AppStep.MsgStep.AttemptStep { .init(contract: contract, appId: appId, msgId: msgId, attemptId: attemptId) }
 }
 
-extension Svix.Path.AppStep.Integ {
-    public func get() async throws(Svix.Failure) -> Svix.IntegrationOut { try await self.contract.app.integration.get(appId: self.appId, integId: self.integId) }
-
-    public func replace(name: String, featureFlags: [String]? = nil) async throws(Svix.Failure) -> Svix.IntegrationOut {
-        try await self.contract.app.integration.replace(appId: self.appId, integId: self.integId, SvixContracts1.App.Integration.Request.Replace(name: name, featureFlags: featureFlags))
+extension Svix.Path.AppStep.MsgStep.AttemptStep {
+    public func get(expandedStatuses: Bool? = nil) async throws(Svix.Failure) -> Svix.MessageAttemptOut {
+        try await self.contract.app.msg.attempt.get(
+            appId: self.appId,
+            msgId: self.msgId,
+            attemptId: self.attemptId,
+            SvixContracts1.App.Msg.Attempt.Request.GetQuery(expandedStatuses: expandedStatuses)
+        )
     }
-
-    public func delete() async throws(Svix.Failure) { try await self.contract.app.integration.delete(appId: self.appId, integId: self.integId) }
 }

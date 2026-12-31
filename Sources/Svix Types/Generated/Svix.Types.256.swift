@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SegmentSimulateOut: Hashable, Sendable, JSON.Coded {
-        public var batch: [JSON]
-        public var context: JSON?
+    public struct SqsSimulateOut: Hashable, Sendable, JSON.Coded {
+        public var messages: [Svix.SqsMessageSimulateOut]
 
-        public init(batch: [JSON], context: JSON? = nil) {
-            self.batch = batch
-            self.context = context
+        public init(messages: [Svix.SqsMessageSimulateOut]) {
+            self.messages = messages
         }
     }
 }

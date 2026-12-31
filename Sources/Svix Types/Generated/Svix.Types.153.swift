@@ -4,14 +4,18 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventIn: Hashable, Sendable, JSON.Coded {
-        @Named("eventType")
-        public var eventType: String
-        public var payload: String
+    public struct ListResponseStreamSinkOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.StreamSinkOut]
+        public var done: Bool
+        public var iterator: String?
+        @Named("prevIterator")
+        public var prevIterator: String?
 
-        public init(eventType: String, payload: String) {
-            self.eventType = eventType
-            self.payload = payload
+        public init(data: [Svix.StreamSinkOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+            self.data = data
+            self.done = done
+            self.iterator = iterator
+            self.prevIterator = prevIterator
         }
     }
 }

@@ -1,33 +1,12 @@
-public import Svix_Contracts_1
 public import Svix_Types
 
-extension Svix.Path.AppStep.Poller.Item {
-    public struct ConsumerStep: Sendable {
+extension Svix.Path.AppStep {
+    public struct Poller: Sendable {
         package let contract: SvixContracts.API
         package let appId: String
-        package let sinkId: String
-        package let consumerId: String
     }
 }
 
-extension Svix.Path.AppStep.Poller.Item {
-    public func consumer(_ consumerId: String) -> Svix.Path.AppStep.Poller.Item.ConsumerStep { .init(contract: contract, appId: appId, sinkId: sinkId, consumerId: consumerId) }
-}
-
-extension Svix.Path.AppStep.Poller.Item.ConsumerStep {
-    public func seek(
-        _ headers: SvixContracts1.App.Poller.Consumer.Request.SeekHeaders,
-        _ request: SvixContracts1.App.Poller.Consumer.Request.Seek
-    ) async throws(Svix.Failure) -> Svix.PollingEndpointConsumerSeekOut {
-        try await self.contract.app.poller.consumer.seek(appId: self.appId, sinkId: self.sinkId, consumerId: self.consumerId, headers, request)
-    }
-
-    public func get(limit: UInt64? = nil, iterator: String? = nil) async throws(Svix.Failure) -> Svix.PollingEndpointOut {
-        try await self.contract.app.poller.consumer.get(
-            appId: self.appId,
-            sinkId: self.sinkId,
-            consumerId: self.consumerId,
-            SvixContracts1.App.Poller.Consumer.Request.GetQuery(limit: limit, iterator: iterator)
-        )
-    }
+extension Svix.Path.AppStep {
+    public var poller: Svix.Path.AppStep.Poller { .init(contract: contract, appId: appId) }
 }

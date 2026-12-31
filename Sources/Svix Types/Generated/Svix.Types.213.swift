@@ -1,131 +1,26 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BorderRadiusConfig: Hashable, Sendable, JSON.Coded {
-        public var button: Svix.BorderRadiusConfig.Button?
-        public var card: Svix.BorderRadiusConfig.Card?
-        public var input: Svix.BorderRadiusConfig.Input?
+    public struct McpTokenOut: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        @Named("censoredToken")
+        public var censoredToken: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
 
-        public init(button: Svix.BorderRadiusConfig.Button? = nil, card: Svix.BorderRadiusConfig.Card? = nil, input: Svix.BorderRadiusConfig.Input? = nil) {
-            self.button = button
-            self.card = card
-            self.input = input
+        public init(id: String, censoredToken: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
+            self.id = id
+            self.censoredToken = censoredToken
+            self.createdAt = createdAt
+            self.expiresAt = expiresAt
         }
-    }
-}
-
-extension Svix.BorderRadiusConfig.Button {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "lg": .lg
-            case "md": .md
-            case "sm": .sm
-            case "full": .full
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .lg: "lg"
-        case .md: "md"
-        case .sm: "sm"
-        case .full: "full"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.BorderRadiusConfig.Card {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "lg": .lg
-            case "md": .md
-            case "sm": .sm
-            case "full": .full
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .lg: "lg"
-        case .md: "md"
-        case .sm: "sm"
-        case .full: "full"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.BorderRadiusConfig.Input {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "lg": .lg
-            case "md": .md
-            case "sm": .sm
-            case "full": .full
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .lg: "lg"
-        case .md: "md"
-        case .sm: "sm"
-        case .full: "full"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.BorderRadiusConfig {
-    public enum Button: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case lg
-        case md
-        case sm
-        case full
-        case other(String)
-    }
-}
-
-extension Svix.BorderRadiusConfig {
-    public enum Card: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case lg
-        case md
-        case sm
-        case full
-        case other(String)
-    }
-}
-
-extension Svix.BorderRadiusConfig {
-    public enum Input: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case lg
-        case md
-        case sm
-        case full
-        case other(String)
     }
 }

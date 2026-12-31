@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApiTokenCensoredOut: Hashable, Sendable, JSON.Coded {
+    public struct ApiKeyCensoredOut: Hashable, Sendable, JSON.Coded {
         @Named("censoredToken")
         public var censoredToken: String
         public var id: String

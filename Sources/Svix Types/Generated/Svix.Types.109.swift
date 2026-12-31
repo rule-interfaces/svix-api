@@ -7,20 +7,37 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClickhouseConfigPatch: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var username: String?
-        public var password: String?
-        public var database: String?
-        @Named("tableName")
-        public var tableName: String?
+    public struct SnsConfigPatch: Hashable, Sendable, JSON.Coded {
+        @Named("topicArn")
+        public var topicArn: String?
+        public var region: String?
+        @Named("accessKeyId")
+        public var accessKeyId: String?
+        @Named("secretAccessKey")
+        public var secretAccessKey: String?
+        @Named("roleArn")
+        public var roleArn: String?
+        @Named("externalId")
+        public var externalId: String?
+        @Named("endpointUrl")
+        public var endpointUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, username: String? = nil, password: String? = nil, database: String? = nil, tableName: String? = nil) {
-            self.url = url
-            self.username = username
-            self.password = password
-            self.database = database
-            self.tableName = tableName
+        public init(
+            topicArn: String? = nil,
+            region: String? = nil,
+            accessKeyId: String? = nil,
+            secretAccessKey: String? = nil,
+            roleArn: String? = nil,
+            externalId: String? = nil,
+            endpointUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+        ) {
+            self.topicArn = topicArn
+            self.region = region
+            self.accessKeyId = accessKeyId
+            self.secretAccessKey = secretAccessKey
+            self.roleArn = roleArn
+            self.externalId = externalId
+            self.endpointUrl = endpointUrl
         }
     }
 }

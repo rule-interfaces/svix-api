@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PollerV2PollOut: Hashable, Sendable, JSON.Coded {
-        public var data: [Svix.PollerV2MessageOut]
-        public var done: Bool
+    public struct PollingEndpointConsumerSeekOut: Hashable, Sendable, JSON.Coded {
+        public var iterator: String
 
-        public init(data: [Svix.PollerV2MessageOut], done: Bool) {
-            self.data = data
-            self.done = done
+        public init(iterator: String) {
+            self.iterator = iterator
         }
     }
 }

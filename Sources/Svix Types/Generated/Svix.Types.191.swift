@@ -3,10 +3,10 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NangoConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
+    public struct HubspotConfig: Hashable, Sendable, JSON.Coded {
+        public var secret: String?
 
-        public init(secret: String) {
+        public init(secret: String? = nil) {
             self.secret = secret
         }
     }

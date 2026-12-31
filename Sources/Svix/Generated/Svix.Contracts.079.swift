@@ -1,24 +1,25 @@
-public import Svix_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path {
-    public struct BackgroundTask: Sendable {
+extension Svix.Path.Stats.AppStep.Endpoint {
+    public struct Attempt: Sendable {
         package let contract: SvixContracts.API
+        package let appId: String
+        package let endpointId: String
     }
 }
 
-extension Svix.Path {
-    public var backgroundTask: Svix.Path.BackgroundTask { .init(contract: contract) }
+extension Svix.Path.Stats.AppStep.Endpoint {
+    public var attempt: Svix.Path.Stats.AppStep.Endpoint.Attempt { .init(contract: contract, appId: appId, endpointId: endpointId) }
 }
 
-extension Svix.Path.BackgroundTask {
+extension Svix.Path.Stats.AppStep.Endpoint.Attempt {
     public func get(
-        status: SvixContracts2.BackgroundTask.Request.GetQuery.Status? = nil,
-        task: SvixContracts2.BackgroundTask.Request.GetQuery.Task? = nil,
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        order: SvixContracts2.BackgroundTask.Request.GetQuery.Order? = nil
-    ) async throws(Svix.Failure) -> Svix.ListResponseBackgroundTaskOut {
-        try await self.contract.backgroundTask.get(SvixContracts2.BackgroundTask.Request.GetQuery(status: status, task: task, limit: limit, iterator: iterator, order: order))
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Svix.Failure) -> Svix.EndpointAttemptStatisticsResponse {
+        try await self.contract.stats.app.ep.attempt.get(appId: self.appId, endpointId: self.endpointId, SvixContracts2.Stats.App.Ep.Attempt.Request.GetQuery(startDate: startDate, endDate: endDate))
     }
 }

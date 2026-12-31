@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Management {
     public struct EnvironmentSettings: Sendable {

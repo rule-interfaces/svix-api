@@ -4,16 +4,15 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RabbitMqConfigOut: Hashable, Sendable, JSON.Coded {
-        public var uri: String
-        @Named("routingKey")
-        public var routingKey: String
-        public var mandatory: Bool
+    public struct GoogleCloudPubSubConfigOut: Hashable, Sendable, JSON.Coded {
+        @Named("projectId")
+        public var projectId: String
+        @Named("topicId")
+        public var topicId: String
 
-        public init(uri: String, routingKey: String, mandatory: Bool) {
-            self.uri = uri
-            self.routingKey = routingKey
-            self.mandatory = mandatory
+        public init(projectId: String, topicId: String) {
+            self.projectId = projectId
+            self.topicId = topicId
         }
     }
 }

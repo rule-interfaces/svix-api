@@ -1,44 +1,51 @@
 public import Coder
 public import IETF_RFC_3986
-import Svix_Contracts_2
-public import Svix_Types
+public import Svix_Contracts_2
 
 extension Svix.Path.OperationalWebhook {
-    public struct EndpointStep: Sendable {
+    public struct Endpoint: Sendable {
         package let contract: SvixContracts.API
-        package let endpointId: String
     }
 }
 
 extension Svix.Path.OperationalWebhook {
-    public func endpoint(_ endpointId: String) -> Svix.Path.OperationalWebhook.EndpointStep { .init(contract: contract, endpointId: endpointId) }
+    public var endpoint: Svix.Path.OperationalWebhook.Endpoint { .init(contract: contract) }
 }
 
-extension Svix.Path.OperationalWebhook.EndpointStep {
-    public func get() async throws(Svix.Failure) -> Svix.OperationalWebhookEndpointOut { try await self.contract.operationalWebhook.endpoint.get(endpointId: self.endpointId) }
+extension Svix.Path.OperationalWebhook.Endpoint {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        order: SvixContracts2.OperationalWebhook.Endpoint.Request.GetQuery.Order? = nil
+    ) async throws(Svix.Failure) -> Svix.ListResponseOperationalWebhookEndpointOut {
+        try await self.contract.operationalWebhook.endpoint.get(SvixContracts2.OperationalWebhook.Endpoint.Request.GetQuery(limit: limit, iterator: iterator, order: order))
+    }
 
-    public func replace(
+    public func create(
         url: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
         description: String? = nil,
         throttleRate: Int64? = nil,
         uid: String? = nil,
         disabled: Bool? = nil,
         eventTypes: [String]? = nil,
-        metadata: [String: String]? = nil
+        secret: String? = nil,
+        metadata: [String: String]? = nil,
+        headers: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Svix.Failure) -> Svix.OperationalWebhookEndpointOut {
-        try await self.contract.operationalWebhook.endpoint.replace(
-            endpointId: self.endpointId,
-            SvixContracts2.OperationalWebhook.Endpoint.Request.Replace(
+        try await self.contract.operationalWebhook.endpoint.create(
+            SvixContracts2.OperationalWebhook.Endpoint.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.OperationalWebhook.Endpoint.Request.Create(
                 url: url,
                 description: description,
                 throttleRate: throttleRate,
                 uid: uid,
                 disabled: disabled,
                 eventTypes: eventTypes,
-                metadata: metadata
+                secret: secret,
+                metadata: metadata,
+                headers: headers
             )
         )
     }
-
-    public func delete() async throws(Svix.Failure) { try await self.contract.operationalWebhook.endpoint.delete(endpointId: self.endpointId) }
 }

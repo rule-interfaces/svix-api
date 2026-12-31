@@ -250,7 +250,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -386,7 +386,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct CancelMsgsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelMsgsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -408,7 +408,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct ReplayMissingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplayMissingHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -431,7 +431,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct BulkReplayHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct BulkReplayHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -474,7 +474,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct RecoverHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RecoverHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -497,7 +497,7 @@ extension SvixContracts1.App.Endpoint.Request {
 }
 
 extension SvixContracts1.App.Endpoint.Request {
-    public struct SendExampleHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendExampleHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

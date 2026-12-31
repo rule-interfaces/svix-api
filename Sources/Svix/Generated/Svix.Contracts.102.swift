@@ -1,16 +1,26 @@
+public import Coder
+public import IETF_RFC_3339
 import Svix_Contracts_2
 public import Svix_Types
 
 extension Svix.Path {
-    public struct Health: Sendable {
+    public struct Events: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
 extension Svix.Path {
-    public var health: Svix.Path.Health { .init(contract: contract) }
+    public var events: Svix.Path.Events { .init(contract: contract) }
 }
 
-extension Svix.Path.Health {
-    public func get() async throws(Svix.Failure) { try await self.contract.health.get() }
+extension Svix.Path.Events {
+    public func get(
+        limit: UInt64? = nil,
+        iterator: String? = nil,
+        eventTypes: [String]? = nil,
+        channels: [String]? = nil,
+        after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Svix.Failure) -> Svix.MessageEventsOut {
+        try await self.contract.events.get(SvixContracts2.Events.Request.GetQuery(limit: limit, iterator: iterator, eventTypes: eventTypes, channels: channels, after: after))
+    }
 }

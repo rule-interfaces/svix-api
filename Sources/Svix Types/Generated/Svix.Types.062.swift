@@ -1,13 +1,21 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageRawPayloadOut: Hashable, Sendable, JSON.Coded {
-        public var payload: String
+    public struct ListResponseMessageOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.MessageOut]
+        public var done: Bool
+        public var iterator: String?
+        @Named("prevIterator")
+        public var prevIterator: String?
 
-        public init(payload: String) {
-            self.payload = payload
+        public init(data: [Svix.MessageOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+            self.data = data
+            self.done = done
+            self.iterator = iterator
+            self.prevIterator = prevIterator
         }
     }
 }

@@ -1,18 +1,24 @@
 public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3986
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OtelTracingConfigOut: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var headers: Svix.EndpointHeadersOut
+    public struct McpEventOccurrenceOut: Hashable, Sendable, JSON.Coded {
+        @Named("eventId")
+        public var eventId: String
+        public var name: String
+        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var data: JSON
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, headers: Svix.EndpointHeadersOut) {
-            self.url = url
-            self.headers = headers
+        public init(eventId: String, name: String, timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, data: JSON) {
+            self.eventId = eventId
+            self.name = name
+            self.timestamp = timestamp
+            self.data = data
         }
     }
 }

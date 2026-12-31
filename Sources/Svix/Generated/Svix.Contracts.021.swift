@@ -1,5 +1,4 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Auth.Dashboard.McpOauth {
     public struct Grant: Sendable {

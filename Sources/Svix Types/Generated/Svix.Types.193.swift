@@ -4,12 +4,14 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrumIoConfig: Hashable, Sendable, JSON.Coded {
-        @Named("publicKey")
-        public var publicKey: String
+    public struct MetaConfig: Hashable, Sendable, JSON.Coded {
+        public var secret: String
+        @Named("verifyToken")
+        public var verifyToken: String
 
-        public init(publicKey: String) {
-            self.publicKey = publicKey
+        public init(secret: String, verifyToken: String) {
+            self.secret = secret
+            self.verifyToken = verifyToken
         }
     }
 }

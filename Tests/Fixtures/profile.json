@@ -56,14 +56,14 @@
       "/api/v1/auth/app/{app_id}/create-message-token": {
         "x-place": "/auth/app/{app_id}/create-message-token"
       },
-      "/api/v1/management/authentication/{env_id}/api-token/{key_id}/expire": {
-        "x-place": "/management/authentication/{env_id}/api-token/{key_id}/expire"
+      "/api/v1/management/authentication/{env_id}/api-key/{key_id}/expire": {
+        "x-place": "/management/authentication/{env_id}/api-key/{key_id}/expire"
       },
-      "/api/v1/management/authentication/{env_id}/api-token/{key_id}": {
-        "x-place": "/management/authentication/{env_id}/api-token/{key_id}"
+      "/api/v1/management/authentication/{env_id}/api-key/{key_id}": {
+        "x-place": "/management/authentication/{env_id}/api-key/{key_id}"
       },
-      "/api/v1/management/authentication/{env_id}/api-token": {
-        "x-place": "/management/authentication/{env_id}/api-token"
+      "/api/v1/management/authentication/{env_id}/api-key": {
+        "x-place": "/management/authentication/{env_id}/api-key"
       },
       "/api/v1/auth/stream-portal-access/{stream_id}": {
         "x-place": "/auth/stream-portal-access/{stream_id}"
@@ -562,6 +562,15 @@
       },
       "/ingest/api/v1/source/{source_id}/endpoint/{endpoint_id}/transformation": {
         "x-place": "/ingest/source/{source_id}/endpoint/{endpoint_id}/transformation"
+      },
+      "/api/v1/app/{app_id}/mcp-events/poll": {
+        "x-place": "/app/{app_id}/mcp-events/poll"
+      },
+      "/api/v1/app/{app_id}/mcp-events/poll/unsubscribe": {
+        "x-place": "/app/{app_id}/mcp-events/poll/unsubscribe"
+      },
+      "/api/v1/event-type/export/openapi.json": {
+        "x-place": "/event-type/export/openapi.json"
       }
     }
   }

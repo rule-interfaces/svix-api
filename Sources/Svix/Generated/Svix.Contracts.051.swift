@@ -1,5 +1,4 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Management.Organization {
     public struct Member: Sendable {

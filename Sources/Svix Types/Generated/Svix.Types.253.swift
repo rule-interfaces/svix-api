@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RowsSimulateOut: Hashable, Sendable, JSON.Coded {
-        public var rows: [String]
+    public struct ObjectStorageSimulateOut: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var blob: String
 
-        public init(rows: [String]) {
-            self.rows = rows
+        public init(key: String, blob: String) {
+            self.key = key
+            self.blob = blob
         }
     }
 }

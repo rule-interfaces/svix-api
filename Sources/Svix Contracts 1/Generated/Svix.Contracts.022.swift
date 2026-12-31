@@ -41,7 +41,7 @@ extension SvixContracts1.Auth.Stream {
 }
 
 extension SvixContracts1.Auth.Stream.Request {
-    public struct ExpireAllHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExpireAllHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

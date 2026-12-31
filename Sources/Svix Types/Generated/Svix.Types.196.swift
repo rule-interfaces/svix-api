@@ -1,13 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RutterConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
+    public struct OrumIoConfig: Hashable, Sendable, JSON.Coded {
+        @Named("publicKey")
+        public var publicKey: String
 
-        public init(secret: String) {
-            self.secret = secret
+        public init(publicKey: String) {
+            self.publicKey = publicKey
         }
     }
 }

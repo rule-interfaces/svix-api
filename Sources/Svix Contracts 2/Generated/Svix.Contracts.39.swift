@@ -12,36 +12,36 @@ public import JSON
 public import JSON_Macros
 public import Svix_Types
 
-extension SvixContracts2.Stream.Transformations.V2 {
+extension SvixContracts2.Stream.Transformations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Simulate: Simulate.Interface, Sendable {
         public protocol Interface {
             func create(
-                _ headers: SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeaders,
-                _ request: SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create
-            ) async throws(Svix.Failure) -> Svix.StreamTransformationSimulateV2Out
+                _ headers: SvixContracts2.Stream.Transformations.Simulate.Request.CreateHeaders,
+                _ request: SvixContracts2.Stream.Transformations.Simulate.Request.Create
+            ) async throws(Svix.Failure) -> Svix.StreamTransformationSimulateOut
         }
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate: HTTP.Interface {}
+extension SvixContracts2.Stream.Transformations.Simulate: HTTP.Interface {}
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Create: HTTP.Operation {
+extension SvixContracts2.Stream.Transformations.Simulate.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v1/stream/transformations/v2/simulate"
-        HTTP.Header.record(SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeaders.self)
-        HTTP.Body.json(SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create.self)
+        "api/v1/stream/transformations/simulate"
+        HTTP.Header.record(SvixContracts2.Stream.Transformations.Simulate.Request.CreateHeaders.self)
+        HTTP.Body.json(SvixContracts2.Stream.Transformations.Simulate.Request.Create.self)
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate {
+extension SvixContracts2.Stream.Transformations.Simulate {
     public enum Request {}
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension SvixContracts2.Stream.Transformations.Simulate.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -50,14 +50,14 @@ extension SvixContracts2.Stream.Transformations.V2.Simulate.Request {
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request {
+extension SvixContracts2.Stream.Transformations.Simulate.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var type: SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create.TypeValue
+        public var type: SvixContracts2.Stream.Transformations.Simulate.Request.Create.TypeValue
         public var code: String
         public var events: [Svix.EventIn]
 
-        public init(type: SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create.TypeValue, code: String, events: [Svix.EventIn]) {
+        public init(type: SvixContracts2.Stream.Transformations.Simulate.Request.Create.TypeValue, code: String, events: [Svix.EventIn]) {
             self.type = type
             self.code = code
             self.events = events
@@ -65,7 +65,7 @@ extension SvixContracts2.Stream.Transformations.V2.Simulate.Request {
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeaders {
+extension SvixContracts2.Stream.Transformations.Simulate.Request.CreateHeaders {
     public static var names: [String] { ["idempotency-key"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -79,7 +79,7 @@ extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeader
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeaders {
+extension SvixContracts2.Stream.Transformations.Simulate.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("idempotency-key")
@@ -91,7 +91,7 @@ extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.CreateHeader
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create.TypeValue {
+extension SvixContracts2.Stream.Transformations.Simulate.Request.Create.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -142,7 +142,7 @@ extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create.TypeV
     }
 }
 
-extension SvixContracts2.Stream.Transformations.V2.Simulate.Request.Create {
+extension SvixContracts2.Stream.Transformations.Simulate.Request.Create {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case http
         case otelTracing

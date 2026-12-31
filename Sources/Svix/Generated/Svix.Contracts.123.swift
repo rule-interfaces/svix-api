@@ -1,22 +1,40 @@
+public import JSON
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.AppStep.McpEvents {
-    public struct Unsubscribe: Sendable {
+    public struct Subscribe: Sendable {
         package let contract: SvixContracts.API
         package let appId: String
     }
 }
 
 extension Svix.Path.AppStep.McpEvents {
-    public var unsubscribe: Svix.Path.AppStep.McpEvents.Unsubscribe { .init(contract: contract, appId: appId) }
+    public var subscribe: Svix.Path.AppStep.McpEvents.Subscribe { .init(contract: contract, appId: appId) }
 }
 
-extension Svix.Path.AppStep.McpEvents.Unsubscribe {
+extension Svix.Path.AppStep.McpEvents.Subscribe {
     public func create(
-        _ headers: SvixContracts1.App.McpEvents.Unsubscribe.Request.CreateHeaders,
-        _ request: SvixContracts1.App.McpEvents.Unsubscribe.Request.Create
-    ) async throws(Svix.Failure) -> Svix.McpEventsUnsubscribeOut {
-        try await self.contract.app.mcpEvents.unsubscribe.create(appId: self.appId, headers, request)
+        name: String,
+        delivery: Svix.McpEventsSubscribeDeliveryIn,
+        arguments: JSON? = nil,
+        ttlMs: UInt64? = nil,
+        secretGracePeriodSeconds: UInt32? = nil,
+        challengeMode: SvixContracts1.App.McpEvents.Subscribe.Request.Create.ChallengeMode? = nil,
+        channels: [String]? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Svix.Failure) -> Svix.McpEventsSubscribeOut {
+        try await self.contract.app.mcpEvents.subscribe.create(
+            appId: self.appId,
+            SvixContracts1.App.McpEvents.Subscribe.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.App.McpEvents.Subscribe.Request.Create(
+                name: name,
+                delivery: delivery,
+                arguments: arguments,
+                ttlMs: ttlMs,
+                secretGracePeriodSeconds: secretGracePeriodSeconds,
+                challengeMode: challengeMode,
+                channels: channels
+            )
+        )
     }
 }

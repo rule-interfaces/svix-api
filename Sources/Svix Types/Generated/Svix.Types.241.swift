@@ -1,46 +1,53 @@
 public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
+public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PollingEndpointMessageOut: Hashable, Sendable, JSON.Coded {
-        @Named("eventType")
-        public var eventType: String
-        public var payload: JSON
-        public var id: String
-        public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var headers: [String: String]?
-        @Named("eventId")
-        public var eventId: String?
-        public var channels: [String]?
-        public var tags: [String]?
-        @Named("deliverAt")
-        public var deliverAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct ElasticSearchConfigOut: Hashable, Sendable, JSON.Coded {
+        @Named("indexName")
+        public var indexName: String
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var refresh: Bool
+        public var operation: Svix.ElasticSearchConfigOut.Operation
 
-        public init(
-            eventType: String,
-            payload: JSON,
-            id: String,
-            timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            headers: [String: String]? = nil,
-            eventId: String? = nil,
-            channels: [String]? = nil,
-            tags: [String]? = nil,
-            deliverAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.eventType = eventType
-            self.payload = payload
-            self.id = id
-            self.timestamp = timestamp
-            self.headers = headers
-            self.eventId = eventId
-            self.channels = channels
-            self.tags = tags
-            self.deliverAt = deliverAt
+        public init(indexName: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, refresh: Bool, operation: Svix.ElasticSearchConfigOut.Operation) {
+            self.indexName = indexName
+            self.url = url
+            self.refresh = refresh
+            self.operation = operation
         }
+    }
+}
+
+extension Svix.ElasticSearchConfigOut.Operation {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "index": .index
+            case "create": .create
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .index: "index"
+        case .create: "create"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Svix.ElasticSearchConfigOut {
+    public enum Operation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case index
+        case create
+        case other(String)
     }
 }

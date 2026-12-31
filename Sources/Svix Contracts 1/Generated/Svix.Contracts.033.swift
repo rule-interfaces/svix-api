@@ -139,6 +139,7 @@ extension SvixContracts1.Management.EnvironmentSettings.Request {
         @Named("mcpToken")
         public var mcpToken: Bool?
 
+        @inline(never)
         public init(
             retryPolicy: [Int32]? = nil,
             requireEndpointChannel: Bool? = nil,
@@ -311,6 +312,7 @@ extension SvixContracts1.Management.EnvironmentSettings.Request {
         @Named("mcpToken")
         public var mcpToken: Bool?
 
+        @inline(never)
         public init(
             customColor: String? = nil,
             customLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,

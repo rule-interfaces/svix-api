@@ -1,15 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IngestEndpointHeadersOut: Hashable, Sendable, JSON.Coded {
-        public var headers: [String: String]
-        public var sensitive: [String]
+    public struct RotateTokenOut: Hashable, Sendable, JSON.Coded {
+        @Named("ingestUrl")
+        public var ingestUrl: String
 
-        public init(headers: [String: String], sensitive: [String]) {
-            self.headers = headers
-            self.sensitive = sensitive
+        public init(ingestUrl: String) {
+            self.ingestUrl = ingestUrl
         }
     }
 }

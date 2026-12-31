@@ -7,35 +7,29 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointAttemptStatisticsResponse: Hashable, Sendable, JSON.Coded {
-        @Named("startDate")
-        public var startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("endDate")
-        public var endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var period: Svix.EndpointAttemptStatisticsResponse.Period
-        public var data: Svix.EndpointAttemptStatisticsData
+    public struct AggregateEventTypesOut: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var status: Svix.AggregateEventTypesOut.Status
+        public var task: Svix.AggregateEventTypesOut.Task
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
 
-        public init(
-            startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            period: Svix.EndpointAttemptStatisticsResponse.Period,
-            data: Svix.EndpointAttemptStatisticsData
-        ) {
-            self.startDate = startDate
-            self.endDate = endDate
-            self.period = period
-            self.data = data
+        public init(id: String, status: Svix.AggregateEventTypesOut.Status, task: Svix.AggregateEventTypesOut.Task, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
+            self.id = id
+            self.status = status
+            self.task = task
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension Svix.EndpointAttemptStatisticsResponse.Period {
+extension Svix.AggregateEventTypesOut.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "OneDay": .oneDay
-            case "OneHour": .oneHour
-            case "FiveMinutes": .fiveMinutes
+            case "running": .running
+            case "finished": .finished
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -44,19 +38,66 @@ extension Svix.EndpointAttemptStatisticsResponse.Period {
 
     public var description: String {
         switch self {
-        case .oneDay: "OneDay"
-        case .oneHour: "OneHour"
-        case .fiveMinutes: "FiveMinutes"
+        case .running: "running"
+        case .finished: "finished"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension Svix.EndpointAttemptStatisticsResponse {
-    public enum Period: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case oneDay
-        case oneHour
-        case fiveMinutes
+extension Svix.AggregateEventTypesOut.Task {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "endpoint.replay": .endpointReplay
+            case "endpoint.recover": .endpointRecover
+            case "application.stats": .applicationStats
+            case "message.broadcast": .messageBroadcast
+            case "sdk.generate": .sdkGenerate
+            case "event-type.aggregate": .eventTypeAggregate
+            case "application.purge_content": .applicationPurgeContent
+            case "endpoint.bulk-replay": .endpointBulkReplay
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .endpointReplay: "endpoint.replay"
+        case .endpointRecover: "endpoint.recover"
+        case .applicationStats: "application.stats"
+        case .messageBroadcast: "message.broadcast"
+        case .sdkGenerate: "sdk.generate"
+        case .eventTypeAggregate: "event-type.aggregate"
+        case .applicationPurgeContent: "application.purge_content"
+        case .endpointBulkReplay: "endpoint.bulk-replay"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Svix.AggregateEventTypesOut {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case running
+        case finished
+        case failed
+        case other(String)
+    }
+}
+
+extension Svix.AggregateEventTypesOut {
+    public enum Task: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case endpointReplay
+        case endpointRecover
+        case applicationStats
+        case messageBroadcast
+        case sdkGenerate
+        case eventTypeAggregate
+        case applicationPurgeContent
+        case endpointBulkReplay
         case other(String)
     }
 }

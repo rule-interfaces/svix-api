@@ -4,17 +4,16 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostgresConfigOut: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        @Named("tableName")
-        public var tableName: String
-        @Named("sslRootCert")
-        public var sslRootCert: String?
+    public struct RabbitMqConfigOut: Hashable, Sendable, JSON.Coded {
+        public var uri: String
+        @Named("routingKey")
+        public var routingKey: String
+        public var mandatory: Bool
 
-        public init(url: String, tableName: String, sslRootCert: String? = nil) {
-            self.url = url
-            self.tableName = tableName
-            self.sslRootCert = sslRootCert
+        public init(uri: String, routingKey: String, mandatory: Bool) {
+            self.uri = uri
+            self.routingKey = routingKey
+            self.mandatory = mandatory
         }
     }
 }

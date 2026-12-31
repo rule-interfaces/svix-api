@@ -8,16 +8,16 @@ public import Svix_Types
 
 extension SvixContracts2.Stream.Sink {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NextEvent: NextEvent.Interface, Sendable {
+    public struct LastAckedEvent: LastAckedEvent.Interface, Sendable {
         public protocol Interface {
             func get(streamId: String, sinkId: String) async throws(Svix.Failure) -> Svix.EventOut
         }
     }
 }
 
-extension SvixContracts2.Stream.Sink.NextEvent: HTTP.Interface {}
+extension SvixContracts2.Stream.Sink.LastAckedEvent: HTTP.Interface {}
 
-extension SvixContracts2.Stream.Sink.NextEvent.Get: HTTP.Operation {
+extension SvixContracts2.Stream.Sink.LastAckedEvent.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -25,6 +25,6 @@ extension SvixContracts2.Stream.Sink.NextEvent.Get: HTTP.Operation {
         \.streamId
         "sink"
         \.sinkId
-        "next-event"
+        "last-acked-event"
     }
 }

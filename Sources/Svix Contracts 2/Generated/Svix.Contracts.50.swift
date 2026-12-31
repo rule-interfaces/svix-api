@@ -1,97 +1,45 @@
-import Coder_Macros
-public import Form
-public import Form_Macros
 public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 public import Svix_Types
 
 extension SvixContracts2.Connector {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Simulate: Simulate.Interface, Sendable {
+    public struct Options: Options.Interface, Sendable {
         public protocol Interface {
-            func create(
-                _ headers: SvixContracts2.Connector.Simulate.Request.CreateHeaders,
-                _ request: SvixContracts2.Connector.Simulate.Request.Create
-            ) async throws(Svix.Failure) -> Svix.TransformationSimulateOut
+            func get(connectorId: String) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.ConnectorOptions?>
+            func replace(connectorId: String, _ request: Svix.ConnectorOptions) async throws(Svix.Failure) -> Svix.ConnectorOptions
         }
     }
 }
 
-extension SvixContracts2.Connector.Simulate: HTTP.Interface {}
+extension SvixContracts2.Connector.Options: HTTP.Interface {}
 
-extension SvixContracts2.Connector.Simulate.Create: HTTP.Operation {
+extension SvixContracts2.Connector.Options.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/connector/simulate"
-        HTTP.Header.record(SvixContracts2.Connector.Simulate.Request.CreateHeaders.self)
-        HTTP.Body.json(SvixContracts2.Connector.Simulate.Request.Create.self)
+        .get
+        "api/v1/connector"
+        \.connectorId
+        "options"
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Optional<HTTP.Reply.JSON<Svix.ConnectorOptions.Codec>>>, Svix.Failure.Refusal> {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.Optional(HTTP.Reply.JSON(Svix.ConnectorOptions.coder))), or: Svix.Failure.refusal)
     }
 }
 
-extension SvixContracts2.Connector.Simulate {
-    public enum Request {}
-}
-
-extension SvixContracts2.Connector.Simulate.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-    }
-}
-
-extension SvixContracts2.Connector.Simulate.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var code: String
-        @Named("eventType")
-        public var eventType: String
-        public var payload: JSON
-        public var channels: [String]?
-        public var variables: [String: String]?
-
-        public init(code: String, eventType: String, payload: JSON, channels: [String]? = nil, variables: [String: String]? = nil) {
-            self.code = code
-            self.eventType = eventType
-            self.payload = payload
-            self.channels = channels
-            self.variables = variables
-        }
-    }
-}
-
-extension SvixContracts2.Connector.Simulate.Request.CreateHeaders {
-    public static var names: [String] { ["idempotency-key"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(idempotencyKey: values.idempotencyKey)
-    }
-
-    public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension SvixContracts2.Connector.Simulate.Request.CreateHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("idempotency-key")
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
+extension SvixContracts2.Connector.Options.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v1/connector"
+        \.connectorId
+        "options"
+        HTTP.Body.json(Svix.ConnectorOptions.self)
     }
 }

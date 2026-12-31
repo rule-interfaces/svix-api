@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth.Dashboard.McpOauth {
@@ -13,9 +13,24 @@ extension Svix.Path.Auth.Dashboard.McpOauth {
 
 extension Svix.Path.Auth.Dashboard.McpOauth.Consent {
     public func create(
-        _ headers: SvixContracts1.Auth.Dashboard.McpOauth.Consent.Request.CreateHeaders,
-        _ request: SvixContracts1.Auth.Dashboard.McpOauth.Consent.Request.Create
+        clientId: String,
+        redirectUri: String,
+        codeChallenge: String,
+        codeChallengeMethod: String,
+        state: String? = nil,
+        resource: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Svix.Failure) -> Svix.McpOAuthConsentOut {
-        try await self.contract.auth.dashboard.mcpOauth.consent.create(headers, request)
+        try await self.contract.auth.dashboard.mcpOauth.consent.create(
+            SvixContracts1.Auth.Dashboard.McpOauth.Consent.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.Dashboard.McpOauth.Consent.Request.Create(
+                clientId: clientId,
+                redirectUri: redirectUri,
+                codeChallenge: codeChallenge,
+                codeChallengeMethod: codeChallengeMethod,
+                state: state,
+                resource: resource
+            )
+        )
     }
 }

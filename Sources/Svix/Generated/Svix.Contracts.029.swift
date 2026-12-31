@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth.Stream {
@@ -13,7 +13,11 @@ extension Svix.Path.Auth.Stream {
 }
 
 extension Svix.Path.Auth.Stream.Item {
-    public func expireAll(_ headers: SvixContracts1.Auth.Stream.Request.ExpireAllHeaders, _ request: SvixContracts1.Auth.Stream.Request.ExpireAll) async throws(Svix.Failure) {
-        try await self.contract.auth.stream.expireAll(streamId: self.streamId, headers, request)
+    public func expireAll(expiry: Int64? = nil, sessionIds: [String]? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) {
+        try await self.contract.auth.stream.expireAll(
+            streamId: self.streamId,
+            SvixContracts1.Auth.Stream.Request.ExpireAllHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.Stream.Request.ExpireAll(expiry: expiry, sessionIds: sessionIds)
+        )
     }
 }

@@ -1,18 +1,28 @@
 public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3986
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OtelTracingConfigIn: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var headers: [String: String]?
+    public struct IntegrationOut: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var id: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("featureFlags")
+        public var featureFlags: [String]?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, headers: [String: String]? = nil) {
-            self.url = url
-            self.headers = headers
+        public init(name: String, id: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, featureFlags: [String]? = nil) {
+            self.name = name
+            self.id = id
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.featureFlags = featureFlags
         }
     }
 }

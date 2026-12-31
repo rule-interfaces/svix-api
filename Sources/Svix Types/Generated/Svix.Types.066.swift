@@ -1,15 +1,20 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CountOut: Hashable, Sendable, JSON.Coded {
-        public var count: UInt64
-        public var approximated: Bool
+    public struct MessageAttemptHeadersOut: Hashable, Sendable, JSON.Coded {
+        @Named("sentHeaders")
+        public var sentHeaders: [String: String]
+        public var sensitive: [String]
+        @Named("responseHeaders")
+        public var responseHeaders: [[String]]?
 
-        public init(count: UInt64, approximated: Bool) {
-            self.count = count
-            self.approximated = approximated
+        public init(sentHeaders: [String: String], sensitive: [String], responseHeaders: [[String]]? = nil) {
+            self.sentHeaders = sentHeaders
+            self.sensitive = sensitive
+            self.responseHeaders = responseHeaders
         }
     }
 }

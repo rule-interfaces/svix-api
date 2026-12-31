@@ -1,27 +1,39 @@
-public import HTTP
-public import HTTP_Router_Reply
-import Svix_Contracts_2
-public import Svix_Types
+public import Svix_Contracts_2
 
-extension Svix.Path.ConnectorStep {
-    public struct Options: Sendable {
+extension Svix.Path.StreamStep.PollingEndpoint.Item {
+    public struct ConsumerStep: Sendable {
         package let contract: SvixContracts.API
-        package let connectorId: String
+        package let streamId: String
+        package let sinkId: String
+        package let consumerId: String
     }
 }
 
-extension Svix.Path.ConnectorStep {
-    public var options: Svix.Path.ConnectorStep.Options { .init(contract: contract, connectorId: connectorId) }
+extension Svix.Path.StreamStep.PollingEndpoint.Item {
+    public func consumer(_ consumerId: String) -> Svix.Path.StreamStep.PollingEndpoint.Item.ConsumerStep { .init(contract: contract, streamId: streamId, sinkId: sinkId, consumerId: consumerId) }
 }
 
-extension Svix.Path.ConnectorStep.Options {
-    public func get() async throws(Svix.Failure) -> Svix.ConnectorOptions? { try await self.contract.connector.options.get(connectorId: self.connectorId).body }
-
-    public func replace(_ request: Svix.ConnectorOptions) async throws(Svix.Failure) -> Svix.ConnectorOptions {
-        try await self.contract.connector.options.replace(connectorId: self.connectorId, request)
+extension Svix.Path.StreamStep.PollingEndpoint.Item.ConsumerStep {
+    public func get(
+        limit: UInt64? = nil,
+        leaseDurationMs: UInt64? = nil,
+        startingPosition: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery.StartingPosition? = nil
+    ) async throws(Svix.Failure) -> Svix.StreamPollerV2PollOut {
+        try await self.contract.stream.pollingEndpoint.consumer.get(
+            streamId: self.streamId,
+            sinkId: self.sinkId,
+            consumerId: self.consumerId,
+            SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery(limit: limit, leaseDurationMs: leaseDurationMs, startingPosition: startingPosition)
+        )
     }
 
-    public func getReply() async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.ConnectorOptions?> {
-        try await self.contract.connector.options.get(connectorId: self.connectorId)
+    public func commit(offset: UInt64, idempotencyKey: String? = nil) async throws(Svix.Failure) {
+        try await self.contract.stream.pollingEndpoint.consumer.commit(
+            streamId: self.streamId,
+            sinkId: self.sinkId,
+            consumerId: self.consumerId,
+            SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Stream.PollingEndpoint.Consumer.Request.Commit(offset: offset)
+        )
     }
 }

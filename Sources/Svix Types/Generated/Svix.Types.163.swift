@@ -1,21 +1,36 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListResponseOperationalWebhookEndpointOut: Hashable, Sendable, JSON.Coded {
-        public var data: [Svix.OperationalWebhookEndpointOut]
-        public var done: Bool
-        public var iterator: String?
-        @Named("prevIterator")
-        public var prevIterator: String?
+    public struct StreamOut: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var metadata: [String: String]
+        public var uid: String?
+        public var name: String?
 
-        public init(data: [Svix.OperationalWebhookEndpointOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
-            self.data = data
-            self.done = done
-            self.iterator = iterator
-            self.prevIterator = prevIterator
+        public init(
+            id: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            metadata: [String: String],
+            uid: String? = nil,
+            name: String? = nil
+        ) {
+            self.id = id
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.metadata = metadata
+            self.uid = uid
+            self.name = name
         }
     }
 }

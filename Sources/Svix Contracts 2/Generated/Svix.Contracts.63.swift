@@ -1,97 +1,62 @@
-import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 public import Svix_Types
 
-extension SvixContracts2.Ingest.Source.Endpoint.Secret {
+extension SvixContracts2.Ingest.Source {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rotate: Rotate.Interface, Sendable {
+    public struct Log: Log.Interface, Sendable {
         public protocol Interface {
-            func create(
-                sourceId: String,
-                endpointId: String,
-                _ headers: SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.CreateHeaders,
-                _ request: SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.Create
-            ) async throws(Svix.Failure)
+            func get(sourceId: String, _ query: SvixContracts2.Ingest.Source.Log.Request.GetQuery) async throws(Svix.Failure) -> Svix.ListResponseIngestLogOut
         }
     }
 }
 
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate: HTTP.Interface {}
+extension SvixContracts2.Ingest.Source.Log: HTTP.Interface {}
 
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Create: HTTP.Acknowledged {
+extension SvixContracts2.Ingest.Source.Log.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "ingest/api/v1/source"
         \.sourceId
-        "endpoint"
-        \.endpointId
-        "secret/rotate"
-        HTTP.Header.record(SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.CreateHeaders.self)
-        HTTP.Body.json(SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.Create.self)
+        "log"
+        HTTP.Query.form(SvixContracts2.Ingest.Source.Log.Request.GetQuery.self)
     }
 }
 
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate {
+extension SvixContracts2.Ingest.Source.Log {
     public enum Request {}
 }
 
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var idempotencyKey: String?
-
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
-        }
-    }
-}
-
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var key: String?
-        @Named("gracePeriodSeconds")
-        public var gracePeriodSeconds: UInt32?
-
-        public init(key: String? = nil, gracePeriodSeconds: UInt32? = nil) {
-            self.key = key
-            self.gracePeriodSeconds = gracePeriodSeconds
-        }
-    }
-}
-
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.CreateHeaders {
-    public static var names: [String] { ["idempotency-key"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(idempotencyKey: values.idempotencyKey)
-    }
-
-    public var values: Values { .init(idempotencyKey: idempotencyKey) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension SvixContracts2.Ingest.Source.Endpoint.Secret.Rotate.Request.CreateHeaders {
+extension SvixContracts2.Ingest.Source.Log.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("idempotency-key")
-        public var idempotencyKey: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var limit: UInt64?
+        public var iterator: String?
+        public var order: SvixContracts2.Ingest.Source.Log.Request.GetQuery.Order?
 
-        public init(idempotencyKey: String? = nil) {
-            self.idempotencyKey = idempotencyKey
+        public init(limit: UInt64? = nil, iterator: String? = nil, order: SvixContracts2.Ingest.Source.Log.Request.GetQuery.Order? = nil) {
+            self.limit = limit
+            self.iterator = iterator
+            self.order = order
         }
+    }
+}
+
+extension SvixContracts2.Ingest.Source.Log.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension SvixContracts2.Ingest.Source.Log.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ascending
+        case descending
     }
 }

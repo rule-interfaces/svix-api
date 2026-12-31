@@ -1,20 +1,22 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PostHogConfigPatch: Hashable, Sendable, JSON.Coded {
-        public var domain: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        @Named("projectToken")
-        public var projectToken: String?
+    public struct PostgresConfigPatch: Hashable, Sendable, JSON.Coded {
+        public var url: String?
+        public var password: String?
+        @Named("tableName")
+        public var tableName: String?
+        @Named("sslRootCert")
+        public var sslRootCert: String?
 
-        public init(domain: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, projectToken: String? = nil) {
-            self.domain = domain
-            self.projectToken = projectToken
+        public init(url: String? = nil, password: String? = nil, tableName: String? = nil, sslRootCert: String? = nil) {
+            self.url = url
+            self.password = password
+            self.tableName = tableName
+            self.sslRootCert = sslRootCert
         }
     }
 }

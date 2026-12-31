@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth {
@@ -12,10 +12,10 @@ extension Svix.Path.Auth {
 }
 
 extension Svix.Path.Auth.OneTimeToken {
-    public func create(
-        _ headers: SvixContracts1.Auth.OneTimeToken.Request.CreateHeaders,
-        _ request: SvixContracts1.Auth.OneTimeToken.Request.Create
-    ) async throws(Svix.Failure) -> Svix.OneTimeTokenOut {
-        try await self.contract.auth.oneTimeToken.create(headers, request)
+    public func create(oneTimeToken: String, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.OneTimeTokenOut {
+        try await self.contract.auth.oneTimeToken.create(
+            SvixContracts1.Auth.OneTimeToken.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.OneTimeToken.Request.Create(oneTimeToken: oneTimeToken)
+        )
     }
 }

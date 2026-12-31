@@ -1,4 +1,4 @@
-public import Svix_Contracts_1
+import Svix_Contracts_1
 public import Svix_Types
 
 extension Svix.Path.Auth.App.Item.Endpoint.Token {
@@ -14,10 +14,12 @@ extension Svix.Path.Auth.App.Item.Endpoint.Token {
 }
 
 extension Svix.Path.Auth.App.Item.Endpoint.Token.Rotate {
-    public func create(
-        _ headers: SvixContracts1.Auth.App.Poller.Token.Rotate.Request.CreateHeaders,
-        _ request: SvixContracts1.Auth.App.Poller.Token.Rotate.Request.Create
-    ) async throws(Svix.Failure) -> Svix.ApiTokenOut {
-        try await self.contract.auth.app.poller.token.rotate.create(appId: self.appId, endpointId: self.endpointId, headers, request)
+    public func create(expiry: Int64? = nil, oldTokenExpiry: Int64? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.auth.app.poller.token.rotate.create(
+            appId: self.appId,
+            endpointId: self.endpointId,
+            SvixContracts1.Auth.App.Poller.Token.Rotate.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.App.Poller.Token.Rotate.Request.Create(expiry: expiry, oldTokenExpiry: oldTokenExpiry)
+        )
     }
 }

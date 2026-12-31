@@ -4,23 +4,18 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplicationSettingsOut: Hashable, Sendable, JSON.Coded {
-        @Named("nonRetryableStatusCodes")
-        public var nonRetryableStatusCodes: [Int64]
+    public struct ListResponseOrganizationMemberOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.OrganizationMemberOut]
+        public var done: Bool
+        public var iterator: String?
+        @Named("prevIterator")
+        public var prevIterator: String?
 
-        public init(nonRetryableStatusCodes: [Int64]) {
-            self.nonRetryableStatusCodes = nonRetryableStatusCodes
-        }
-    }
-}
-
-extension Svix {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ActiveAppCount: Hashable, Sendable, JSON.Coded {
-        public var count: UInt64
-
-        public init(count: UInt64) {
-            self.count = count
+        public init(data: [Svix.OrganizationMemberOut], done: Bool, iterator: String? = nil, prevIterator: String? = nil) {
+            self.data = data
+            self.done = done
+            self.iterator = iterator
+            self.prevIterator = prevIterator
         }
     }
 }

@@ -3,11 +3,15 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotatedUrlOut: Hashable, Sendable, JSON.Coded {
-        public var url: String
+    public struct PollingEndpointOut: Hashable, Sendable, JSON.Coded {
+        public var data: [Svix.PollingEndpointMessageOut]
+        public var iterator: String
+        public var done: Bool
 
-        public init(url: String) {
-            self.url = url
+        public init(data: [Svix.PollingEndpointMessageOut], iterator: String, done: Bool) {
+            self.data = data
+            self.iterator = iterator
+            self.done = done
         }
     }
 }

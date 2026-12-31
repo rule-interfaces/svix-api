@@ -12,80 +12,40 @@ public import JSON
 public import JSON_Macros
 public import Svix_Types
 
-extension SvixContracts2.Stream.PollingEndpoint {
+extension SvixContracts2.Stream {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Consumer: Consumer.Interface, Sendable {
+    public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func get(
+            var latest: SvixContracts2.Stream.Events.Latest { get }
+            func callAsFunction(
                 streamId: String,
-                sinkId: String,
-                consumerId: String,
-                _ query: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery
-            ) async throws(Svix.Failure) -> Svix.StreamPollerV2PollOut
-            func commit(
-                streamId: String,
-                sinkId: String,
-                consumerId: String,
-                _ headers: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders,
-                _ request: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.Commit
-            ) async throws(Svix.Failure)
+                _ headers: SvixContracts2.Stream.Events.RequestValues.CallAsFunctionHeaders,
+                _ request: SvixContracts2.Stream.Events.RequestValues.CallAsFunction
+            ) async throws(Svix.Failure) -> JSON
         }
     }
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer: HTTP.Interface {}
+extension SvixContracts2.Stream.Events: HTTP.Interface {}
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/stream"
-        \.streamId
-        "polling-endpoint"
-        \.sinkId
-        "consumer"
-        \.consumerId
-        HTTP.Query.form(SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery.self)
-    }
-}
-
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Commit: HTTP.Acknowledged {
+extension SvixContracts2.Stream.Events.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "api/v1/stream"
         \.streamId
-        "polling-endpoint"
-        \.sinkId
-        "consumer"
-        \.consumerId
-        "commit"
-        HTTP.Header.record(SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders.self)
-        HTTP.Body.json(SvixContracts2.Stream.PollingEndpoint.Consumer.Request.Commit.self)
+        "events"
+        HTTP.Header.record(SvixContracts2.Stream.Events.RequestValues.CallAsFunctionHeaders.self)
+        HTTP.Body.json(SvixContracts2.Stream.Events.RequestValues.CallAsFunction.self)
     }
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer {
-    public enum Request {}
+extension SvixContracts2.Stream.Events {
+    public enum RequestValues {}
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var limit: UInt64?
-        public var leaseDurationMs: UInt64?
-        public var startingPosition: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery.StartingPosition?
-
-        public init(limit: UInt64? = nil, leaseDurationMs: UInt64? = nil, startingPosition: SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery.StartingPosition? = nil) {
-            self.limit = limit
-            self.leaseDurationMs = leaseDurationMs
-            self.startingPosition = startingPosition
-        }
-    }
-}
-
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request {
-    public struct CommitHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension SvixContracts2.Stream.Events.RequestValues {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -94,29 +54,20 @@ extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request {
     }
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request {
+extension SvixContracts2.Stream.Events.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Commit: Hashable, Sendable, JSON.Coded {
-        public var offset: UInt64
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var events: [Svix.EventIn]
+        public var stream: Svix.StreamIn?
 
-        public init(offset: UInt64) {
-            self.offset = offset
+        public init(events: [Svix.EventIn], stream: Svix.StreamIn? = nil) {
+            self.events = events
+            self.stream = stream
         }
     }
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery.StartingPosition {
-    public var description: String { rawValue }
-}
-
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request.GetQuery {
-    public enum StartingPosition: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case earliest
-        case latest
-    }
-}
-
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders {
+extension SvixContracts2.Stream.Events.RequestValues.CallAsFunctionHeaders {
     public static var names: [String] { ["idempotency-key"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -130,7 +81,7 @@ extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension SvixContracts2.Stream.PollingEndpoint.Consumer.Request.CommitHeaders {
+extension SvixContracts2.Stream.Events.RequestValues.CallAsFunctionHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("idempotency-key")

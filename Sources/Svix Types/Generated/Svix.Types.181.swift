@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AscendConfig: Hashable, Sendable, JSON.Coded {
-        public var secret: String
+    public struct GenericWebhookConfig: Hashable, Sendable, JSON.Coded {
+        public var response: Svix.GenericWebhookResponse?
 
-        public init(secret: String) {
-            self.secret = secret
+        public init(response: Svix.GenericWebhookResponse? = nil) {
+            self.response = response
         }
     }
 }

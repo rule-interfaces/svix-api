@@ -35,16 +35,12 @@
             Self.record("SvixContracts1.Auth.OneTimeToken.Exchange.Create.route", expected: 2) { Benchmark.consume(SvixContracts1.Auth.OneTimeToken.Exchange.Create.route) }
             Self.record("SvixContracts1.Auth.OneTimeToken.Finalize.Create.route", expected: 2) { Benchmark.consume(SvixContracts1.Auth.OneTimeToken.Finalize.Create.route) }
             Self.record("SvixContracts1.Auth.OneTimeToken.Create.route", expected: 2) { Benchmark.consume(SvixContracts1.Auth.OneTimeToken.Create.route) }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.Expire.route", expected: 4) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.Expire.route) }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.GetEnvIdKeyId.route", expected: 3) {
-                Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.GetEnvIdKeyId.route)
-            }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.Replace.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.Replace.route) }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.Update.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.Update.route) }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.GetEnvIdQuery.route", expected: 3) {
-                Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.GetEnvIdQuery.route)
-            }
-            Self.record("SvixContracts1.Management.Authentication.ApiToken.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiToken.Create.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.Expire.route", expected: 4) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.Expire.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.GetEnvIdKeyId.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.GetEnvIdKeyId.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.Replace.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.Replace.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.Update.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.Update.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.GetEnvIdQuery.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.GetEnvIdQuery.route) }
+            Self.record("SvixContracts1.Management.Authentication.ApiKey.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.Management.Authentication.ApiKey.Create.route) }
             Self.record("SvixContracts1.Management.CustomDomain.GetQuery.route", expected: 2) { Benchmark.consume(SvixContracts1.Management.CustomDomain.GetQuery.route) }
             Self.record("SvixContracts1.Management.CustomDomain.Create.route", expected: 2) { Benchmark.consume(SvixContracts1.Management.CustomDomain.Create.route) }
             Self.record("SvixContracts1.Management.CustomDomain.GetCustomDomainId.route", expected: 2) { Benchmark.consume(SvixContracts1.Management.CustomDomain.GetCustomDomainId.route) }
@@ -126,6 +122,8 @@
 
         @Test
         func `Routes 3`() {
+            Self.record("SvixContracts1.App.McpEvents.Poll.Unsubscribe.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.App.McpEvents.Poll.Unsubscribe.Create.route) }
+            Self.record("SvixContracts1.App.McpEvents.Poll.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.App.McpEvents.Poll.Create.route) }
             Self.record("SvixContracts1.App.Msg.Batch.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Msg.Batch.Create.route) }
             Self.record("SvixContracts1.App.Msg.Precheck.Active.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Msg.Precheck.Active.Create.route) }
             Self.record("SvixContracts1.App.Msg.Content.Delete.route", expected: 4) { Benchmark.consume(SvixContracts1.App.Msg.Content.Delete.route) }
@@ -180,12 +178,12 @@
             Self.record("SvixContracts1.App.Destination.Create.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Create.route) }
             Self.record("SvixContracts1.App.Destination.GetAppIdDestinationId.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.GetAppIdDestinationId.route) }
             Self.record("SvixContracts1.App.Destination.Replace.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Replace.route) }
-            Self.record("SvixContracts1.App.Destination.Update.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Update.route) }
-            Self.record("SvixContracts1.App.Destination.Delete.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Delete.route) }
         }
 
         @Test
         func `Routes 4`() {
+            Self.record("SvixContracts1.App.Destination.Update.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Update.route) }
+            Self.record("SvixContracts1.App.Destination.Delete.route", expected: 3) { Benchmark.consume(SvixContracts1.App.Destination.Delete.route) }
             Self.record("SvixContracts1.App.Destination.SendExample.route", expected: 4) { Benchmark.consume(SvixContracts1.App.Destination.SendExample.route) }
             Self.record("SvixContracts1.App.Destination.ForceRetry.route", expected: 4) { Benchmark.consume(SvixContracts1.App.Destination.ForceRetry.route) }
             Self.record("SvixContracts1.App.Destination.Skip.route", expected: 4) { Benchmark.consume(SvixContracts1.App.Destination.Skip.route) }

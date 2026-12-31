@@ -1,15 +1,13 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AzureServiceBusSasAuthOut: Hashable, Sendable, JSON.Coded {
-        @Named("sharedAccessKeyName")
-        public var sharedAccessKeyName: String
+    public struct GenericWebhookConfigOut: Hashable, Sendable, JSON.Coded {
+        public var response: Svix.GenericWebhookResponse?
 
-        public init(sharedAccessKeyName: String) {
-            self.sharedAccessKeyName = sharedAccessKeyName
+        public init(response: Svix.GenericWebhookResponse? = nil) {
+            self.response = response
         }
     }
 }

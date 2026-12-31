@@ -7,10 +7,11 @@
         @Test
         func `Routes 1`() {
             Self.record("SvixContracts2.EventType.List.All.Get.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.List.All.Get.route) }
+            Self.record("SvixContracts2.EventType.Export.OpenapiJson.Get.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.Export.OpenapiJson.Get.route) }
+            Self.record("SvixContracts2.EventType.Export.Openapi.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.Export.Openapi.Create.route) }
             Self.record("SvixContracts2.EventType.Import.Openapi.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.Import.Openapi.Create.route) }
             Self.record("SvixContracts2.EventType.RetrySchedule.Get.route", expected: 3) { Benchmark.consume(SvixContracts2.EventType.RetrySchedule.Get.route) }
             Self.record("SvixContracts2.EventType.RetrySchedule.Replace.route", expected: 3) { Benchmark.consume(SvixContracts2.EventType.RetrySchedule.Replace.route) }
-            Self.record("SvixContracts2.EventType.Export.Openapi.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.Export.Openapi.Create.route) }
             Self.record("SvixContracts2.EventType.GetQuery.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.GetQuery.route) }
             Self.record("SvixContracts2.EventType.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.Create.route) }
             Self.record("SvixContracts2.EventType.GetEventTypeName.route", expected: 2) { Benchmark.consume(SvixContracts2.EventType.GetEventTypeName.route) }
@@ -55,11 +56,11 @@
             Self.record("SvixContracts2.Stream.Sink.Skip.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.Sink.Skip.route) }
             Self.record("SvixContracts2.Stream.Events.Latest.Get.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Events.Latest.Get.route) }
             Self.record("SvixContracts2.Stream.Events.Run.route", expected: 3) { Benchmark.consume(SvixContracts2.Stream.Events.Run.route) }
-            Self.record("SvixContracts2.Stream.PollingEndpoint.Consumer.Get.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.PollingEndpoint.Consumer.Get.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("SvixContracts2.Stream.PollingEndpoint.Consumer.Get.route", expected: 4) { Benchmark.consume(SvixContracts2.Stream.PollingEndpoint.Consumer.Get.route) }
             Self.record("SvixContracts2.Stream.PollingEndpoint.Consumer.Commit.route", expected: 5) { Benchmark.consume(SvixContracts2.Stream.PollingEndpoint.Consumer.Commit.route) }
             Self.record("SvixContracts2.Stream.Transformations.Simulate.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Transformations.Simulate.Create.route) }
             Self.record("SvixContracts2.Stream.Transformations.V2.Simulate.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Stream.Transformations.V2.Simulate.Create.route) }
@@ -111,11 +112,11 @@
             Self.record("SvixContracts2.Ingest.Source.Endpoint.Delete.route", expected: 3) { Benchmark.consume(SvixContracts2.Ingest.Source.Endpoint.Delete.route) }
             Self.record("SvixContracts2.Ingest.Source.GetQuery.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.GetQuery.route) }
             Self.record("SvixContracts2.Ingest.Source.Create.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.Create.route) }
-            Self.record("SvixContracts2.Ingest.Source.GetSourceId.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.GetSourceId.route) }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("SvixContracts2.Ingest.Source.GetSourceId.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.GetSourceId.route) }
             Self.record("SvixContracts2.Ingest.Source.Replace.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.Replace.route) }
             Self.record("SvixContracts2.Ingest.Source.Update.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.Update.route) }
             Self.record("SvixContracts2.Ingest.Source.Delete.route", expected: 2) { Benchmark.consume(SvixContracts2.Ingest.Source.Delete.route) }

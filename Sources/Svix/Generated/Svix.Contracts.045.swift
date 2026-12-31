@@ -1,5 +1,4 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Management {
     public struct Environment: Sendable {
@@ -20,10 +19,10 @@ extension Svix.Path.Management.Environment {
         try await self.contract.management.environment.get(SvixContracts1.Management.Environment.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
 
-    public func create(
-        _ headers: SvixContracts1.Management.Environment.Request.CreateHeaders,
-        _ request: SvixContracts1.Management.Environment.Request.Create
-    ) async throws(Svix.Failure) -> Svix.EnvironmentModelOut {
-        try await self.contract.management.environment.create(headers, request)
+    public func create(name: String, type: SvixContracts1.Management.Environment.Request.Create.TypeValue, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.EnvironmentModelOut {
+        try await self.contract.management.environment.create(
+            SvixContracts1.Management.Environment.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Management.Environment.Request.Create(name: name, type: type)
+        )
     }
 }

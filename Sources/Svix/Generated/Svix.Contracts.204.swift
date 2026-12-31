@@ -1,22 +1,33 @@
-public import Coder
-public import IETF_RFC_3339
+public import HTTP
+public import HTTP_Router_Reply
 import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path.StreamStep.Sink.Item {
-    public struct Events: Sendable {
+extension Svix.Path {
+    public struct StreamStep: Sendable {
         package let contract: SvixContracts.API
         package let streamId: String
-        package let sinkId: String
     }
 }
 
-extension Svix.Path.StreamStep.Sink.Item {
-    public var events: Svix.Path.StreamStep.Sink.Item.Events { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
+extension Svix.Path {
+    public func stream(_ streamId: String) -> Svix.Path.StreamStep { .init(contract: contract, streamId: streamId) }
 }
 
-extension Svix.Path.StreamStep.Sink.Item.Events {
-    public func get(limit: UInt64? = nil, iterator: String? = nil, after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Svix.Failure) -> Svix.EventStreamOut {
-        try await self.contract.stream.sink.events.get(streamId: self.streamId, sinkId: self.sinkId, SvixContracts2.Stream.Sink.Events.Request.GetQuery(limit: limit, iterator: iterator, after: after))
+extension Svix.Path.StreamStep {
+    public func get() async throws(Svix.Failure) -> Svix.StreamOut { try await self.contract.stream.get(streamId: self.streamId) }
+
+    public func replace(name: String, uid: String? = nil, metadata: [String: String]? = nil) async throws(Svix.Failure) -> Svix.StreamOut {
+        try await self.contract.stream.replace(streamId: self.streamId, SvixContracts2.Stream.Request.Replace(name: name, uid: uid, metadata: metadata)).body
+    }
+
+    public func update(description: String? = nil, uid: String? = nil, metadata: [String: String]? = nil) async throws(Svix.Failure) -> Svix.StreamOut {
+        try await self.contract.stream.update(streamId: self.streamId, SvixContracts2.Stream.Request.Update(description: description, uid: uid, metadata: metadata))
+    }
+
+    public func delete() async throws(Svix.Failure) { try await self.contract.stream.delete(streamId: self.streamId) }
+
+    public func replaceReply(name: String, uid: String? = nil, metadata: [String: String]? = nil) async throws(Svix.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Svix.StreamOut> {
+        try await self.contract.stream.replace(streamId: self.streamId, SvixContracts2.Stream.Request.Replace(name: name, uid: uid, metadata: metadata))
     }
 }

@@ -1,17 +1,21 @@
-import Svix_Contracts_2
+import Svix_Contracts_1
 public import Svix_Types
 
-extension Svix.Path {
-    public struct Task: Sendable {
+extension Svix.Path.AppStep.DestinationStep {
+    public struct AttemptStep: Sendable {
         package let contract: SvixContracts.API
-        package let taskId: String
+        package let appId: String
+        package let destinationId: String
+        package let attemptId: String
     }
 }
 
-extension Svix.Path {
-    public func task(_ taskId: String) -> Svix.Path.Task { .init(contract: contract, taskId: taskId) }
+extension Svix.Path.AppStep.DestinationStep {
+    public func attempt(_ attemptId: String) -> Svix.Path.AppStep.DestinationStep.AttemptStep { .init(contract: contract, appId: appId, destinationId: destinationId, attemptId: attemptId) }
 }
 
-extension Svix.Path.Task {
-    public func get() async throws(Svix.Failure) -> Svix.BackgroundTaskOut { try await self.contract.backgroundTask.get(taskId: self.taskId) }
+extension Svix.Path.AppStep.DestinationStep.AttemptStep {
+    public func get() async throws(Svix.Failure) -> Svix.DestinationAttemptOut {
+        try await self.contract.app.destination.attempt.get(appId: self.appId, destinationId: self.destinationId, attemptId: self.attemptId)
+    }
 }

@@ -110,7 +110,7 @@ extension SvixContracts1.Management.CustomDomain.Request {
 }
 
 extension SvixContracts1.Management.CustomDomain.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -135,7 +135,7 @@ extension SvixContracts1.Management.CustomDomain.Request {
 }
 
 extension SvixContracts1.Management.CustomDomain.Request {
-    public struct DisableHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DisableHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -145,7 +145,7 @@ extension SvixContracts1.Management.CustomDomain.Request {
 }
 
 extension SvixContracts1.Management.CustomDomain.Request {
-    public struct EnableHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct EnableHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

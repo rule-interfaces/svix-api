@@ -4,11 +4,11 @@ public import Interface
 
 extension SvixContracts1.App {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Inbound: Inbound.Interface, Sendable {
+    public struct PollingEndpoint: PollingEndpoint.Interface, Sendable {
         public protocol Interface {
-            var rotateUrl: SvixContracts1.App.Inbound.RotateUrl { get }
+            var consumer: SvixContracts1.App.PollingEndpoint.Consumer { get }
         }
     }
 }
 
-extension SvixContracts1.App.Inbound: HTTP.Interface {}
+extension SvixContracts1.App.PollingEndpoint: HTTP.Interface {}

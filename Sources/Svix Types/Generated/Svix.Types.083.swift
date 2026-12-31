@@ -4,16 +4,37 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RabbitMqConfigIn: Hashable, Sendable, JSON.Coded {
-        public var uri: String
-        @Named("routingKey")
-        public var routingKey: String
-        public var mandatory: Bool?
+    public struct EventBridgeConfigIn: Hashable, Sendable, JSON.Coded {
+        @Named("eventBusName")
+        public var eventBusName: String
+        @Named("detailType")
+        public var detailType: String?
+        @Named("accessKeyId")
+        public var accessKeyId: String?
+        @Named("secretAccessKey")
+        public var secretAccessKey: String?
+        @Named("roleArn")
+        public var roleArn: String?
+        @Named("externalId")
+        public var externalId: String?
+        public var region: String?
 
-        public init(uri: String, routingKey: String, mandatory: Bool? = nil) {
-            self.uri = uri
-            self.routingKey = routingKey
-            self.mandatory = mandatory
+        public init(
+            eventBusName: String,
+            detailType: String? = nil,
+            accessKeyId: String? = nil,
+            secretAccessKey: String? = nil,
+            roleArn: String? = nil,
+            externalId: String? = nil,
+            region: String? = nil
+        ) {
+            self.eventBusName = eventBusName
+            self.detailType = detailType
+            self.accessKeyId = accessKeyId
+            self.secretAccessKey = secretAccessKey
+            self.roleArn = roleArn
+            self.externalId = externalId
+            self.region = region
         }
     }
 }

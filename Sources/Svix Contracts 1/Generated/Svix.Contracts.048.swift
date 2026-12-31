@@ -77,11 +77,11 @@ extension SvixContracts1.App.Endpoint.Headers.Request {
 extension SvixContracts1.App.Endpoint.Headers.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var headers: [String: String]
+        public var headers: [String: String?]
         @Named("deleteHeaders")
         public var deleteHeaders: [String]?
 
-        public init(headers: [String: String], deleteHeaders: [String]? = nil) {
+        public init(headers: [String: String?], deleteHeaders: [String]? = nil) {
             self.headers = headers
             self.deleteHeaders = deleteHeaders
         }

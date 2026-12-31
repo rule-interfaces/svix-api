@@ -1,5 +1,4 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Auth.AppPortalAccess {
     public struct Item: Sendable {
@@ -14,9 +13,25 @@ extension Svix.Path.Auth.AppPortalAccess {
 
 extension Svix.Path.Auth.AppPortalAccess.Item {
     public func update(
-        _ headers: SvixContracts1.Auth.AppPortalAccess.Request.UpdateHeaders,
-        _ request: SvixContracts1.Auth.AppPortalAccess.Request.Update
+        application: Svix.ApplicationIn? = nil,
+        readOnly: Bool? = nil,
+        capabilities: [SvixContracts1.Auth.AppPortalAccess.Request.Update.Capabilities]? = nil,
+        featureFlags: [String]? = nil,
+        expiry: UInt64? = nil,
+        sessionId: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Svix.Failure) -> Svix.AppPortalAccessOut {
-        try await self.contract.auth.appPortalAccess.update(appId: self.appId, headers, request)
+        try await self.contract.auth.appPortalAccess.update(
+            appId: self.appId,
+            SvixContracts1.Auth.AppPortalAccess.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.AppPortalAccess.Request.Update(
+                application: application,
+                readOnly: readOnly,
+                capabilities: capabilities,
+                featureFlags: featureFlags,
+                expiry: expiry,
+                sessionId: sessionId
+            )
+        )
     }
 }

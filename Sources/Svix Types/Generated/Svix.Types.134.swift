@@ -7,72 +7,131 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConnectorIn: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var transformation: String
-        public var uid: String?
-        public var logo: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var description: String?
-        public var kind: Svix.ConnectorIn.Kind?
-        public var instructions: String?
-        @Named("allowedEventTypes")
-        public var allowedEventTypes: [String]?
-        @Named("featureFlags")
-        public var featureFlags: [String]?
-        @Named("productType")
-        public var productType: Svix.ConnectorIn.ProductType?
+    public struct EnvironmentSettingsOut: Hashable, Sendable, JSON.Coded {
+        @Named("customColor")
+        public var customColor: String?
+        @Named("logoUrl")
+        public var logoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("customLogoUrl")
+        public var customLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("customFontFamily")
+        public var customFontFamily: String?
+        @Named("customFontFamilyUrl")
+        public var customFontFamilyUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("customFontStack")
+        public var customFontStack: String?
+        @Named("customThemeOverride")
+        public var customThemeOverride: Svix.CustomThemeOverride?
+        @Named("customStringsOverride")
+        public var customStringsOverride: Svix.CustomStringsOverride?
+        @Named("displayName")
+        public var displayName: String?
+        @Named("enableChannels")
+        public var enableChannels: Bool?
+        @Named("enableMessageTags")
+        public var enableMessageTags: Bool?
+        @Named("enableMessageStream")
+        public var enableMessageStream: Bool?
+        @Named("enableIntegrationManagement")
+        public var enableIntegrationManagement: Bool?
+        @Named("enableTransformations")
+        public var enableTransformations: Bool?
+        @Named("enableEndpointOauthConfig")
+        public var enableEndpointOauthConfig: Bool?
+        @Named("enableEndpointMtlsConfig")
+        public var enableEndpointMtlsConfig: Bool?
+        @Named("colorPaletteLight")
+        public var colorPaletteLight: Svix.CustomColorPalette?
+        @Named("colorPaletteDark")
+        public var colorPaletteDark: Svix.CustomColorPalette?
+        @Named("showUseSvixPlay")
+        public var showUseSvixPlay: Bool?
+        @Named("showSvixBrandFooter")
+        public var showSvixBrandFooter: Bool?
+        @Named("wipeSuccessfulPayload")
+        public var wipeSuccessfulPayload: Bool?
+        @Named("showFeatureTooltips")
+        public var showFeatureTooltips: Bool?
+        @Named("advancedDestinations")
+        public var advancedDestinations: [Svix.EnvironmentSettingsOut.AdvancedDestinations]?
 
+        @inline(never)
         public init(
-            name: String,
-            transformation: String,
-            uid: String? = nil,
-            logo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            description: String? = nil,
-            kind: Svix.ConnectorIn.Kind? = nil,
-            instructions: String? = nil,
-            allowedEventTypes: [String]? = nil,
-            featureFlags: [String]? = nil,
-            productType: Svix.ConnectorIn.ProductType? = nil
+            customColor: String? = nil,
+            logoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            customLogoUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            customFontFamily: String? = nil,
+            customFontFamilyUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            customFontStack: String? = nil,
+            customThemeOverride: Svix.CustomThemeOverride? = nil,
+            customStringsOverride: Svix.CustomStringsOverride? = nil,
+            displayName: String? = nil,
+            enableChannels: Bool? = nil,
+            enableMessageTags: Bool? = nil,
+            enableMessageStream: Bool? = nil,
+            enableIntegrationManagement: Bool? = nil,
+            enableTransformations: Bool? = nil,
+            enableEndpointOauthConfig: Bool? = nil,
+            enableEndpointMtlsConfig: Bool? = nil,
+            colorPaletteLight: Svix.CustomColorPalette? = nil,
+            colorPaletteDark: Svix.CustomColorPalette? = nil,
+            showUseSvixPlay: Bool? = nil,
+            showSvixBrandFooter: Bool? = nil,
+            wipeSuccessfulPayload: Bool? = nil,
+            showFeatureTooltips: Bool? = nil,
+            advancedDestinations: [Svix.EnvironmentSettingsOut.AdvancedDestinations]? = nil
         ) {
-            self.name = name
-            self.transformation = transformation
-            self.uid = uid
-            self.logo = logo
-            self.description = description
-            self.kind = kind
-            self.instructions = instructions
-            self.allowedEventTypes = allowedEventTypes
-            self.featureFlags = featureFlags
-            self.productType = productType
+            self.customColor = customColor
+            self.logoUrl = logoUrl
+            self.customLogoUrl = customLogoUrl
+            self.customFontFamily = customFontFamily
+            self.customFontFamilyUrl = customFontFamilyUrl
+            self.customFontStack = customFontStack
+            self.customThemeOverride = customThemeOverride
+            self.customStringsOverride = customStringsOverride
+            self.displayName = displayName
+            self.enableChannels = enableChannels
+            self.enableMessageTags = enableMessageTags
+            self.enableMessageStream = enableMessageStream
+            self.enableIntegrationManagement = enableIntegrationManagement
+            self.enableTransformations = enableTransformations
+            self.enableEndpointOauthConfig = enableEndpointOauthConfig
+            self.enableEndpointMtlsConfig = enableEndpointMtlsConfig
+            self.colorPaletteLight = colorPaletteLight
+            self.colorPaletteDark = colorPaletteDark
+            self.showUseSvixPlay = showUseSvixPlay
+            self.showSvixBrandFooter = showSvixBrandFooter
+            self.wipeSuccessfulPayload = wipeSuccessfulPayload
+            self.showFeatureTooltips = showFeatureTooltips
+            self.advancedDestinations = advancedDestinations
         }
     }
 }
 
-extension Svix.ConnectorIn.Kind {
+extension Svix.EnvironmentSettingsOut.AdvancedDestinations {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "Custom": .custom
-            case "AgenticCommerceProtocol": .agenticCommerceProtocol
-            case "CloseCRM": .closeCrm
-            case "CustomerIO": .customerIo
-            case "DatadogTracing": .datadogTracing
-            case "Discord": .discord
-            case "GrafanaCloudTracing": .grafanaCloudTracing
-            case "Hubspot": .hubspot
-            case "Inngest": .inngest
-            case "Loops": .loops
-            case "NewRelicTracing": .newRelicTracing
-            case "Otel": .otel
-            case "Resend": .resend
-            case "Salesforce": .salesforce
-            case "Segment": .segment
-            case "Sendgrid": .sendgrid
-            case "Slack": .slack
-            case "Teams": .teams
-            case "TriggerDev": .triggerDev
-            case "Windmill": .windmill
-            case "Zapier": .zapier
+            case "poller": .poller
+            case "http": .http
+            case "amazonS3": .amazonS3
+            case "azureBlobStorage": .azureBlobStorage
+            case "googleCloudStorage": .googleCloudStorage
+            case "googleCloudPubSub": .googleCloudPubSub
+            case "sqs": .sqs
+            case "sns": .sns
+            case "bigQuery": .bigQuery
+            case "clickhouse": .clickhouse
+            case "eventBridge": .eventBridge
+            case "snowflake": .snowflake
+            case "rabbitMq": .rabbitMq
+            case "redshift": .redshift
+            case "otelTracing": .otelTracing
+            case "postgres": .postgres
+            case "elasticSearch": .elasticSearch
+            case "postHog": .postHog
+            case "segment": .segment
+            case "azureServiceBus": .azureServiceBus
             default: .other(rawValue)
             }
     }
@@ -81,84 +140,53 @@ extension Svix.ConnectorIn.Kind {
 
     public var description: String {
         switch self {
-        case .custom: "Custom"
-        case .agenticCommerceProtocol: "AgenticCommerceProtocol"
-        case .closeCrm: "CloseCRM"
-        case .customerIo: "CustomerIO"
-        case .datadogTracing: "DatadogTracing"
-        case .discord: "Discord"
-        case .grafanaCloudTracing: "GrafanaCloudTracing"
-        case .hubspot: "Hubspot"
-        case .inngest: "Inngest"
-        case .loops: "Loops"
-        case .newRelicTracing: "NewRelicTracing"
-        case .otel: "Otel"
-        case .resend: "Resend"
-        case .salesforce: "Salesforce"
-        case .segment: "Segment"
-        case .sendgrid: "Sendgrid"
-        case .slack: "Slack"
-        case .teams: "Teams"
-        case .triggerDev: "TriggerDev"
-        case .windmill: "Windmill"
-        case .zapier: "Zapier"
+        case .poller: "poller"
+        case .http: "http"
+        case .amazonS3: "amazonS3"
+        case .azureBlobStorage: "azureBlobStorage"
+        case .googleCloudStorage: "googleCloudStorage"
+        case .googleCloudPubSub: "googleCloudPubSub"
+        case .sqs: "sqs"
+        case .sns: "sns"
+        case .bigQuery: "bigQuery"
+        case .clickhouse: "clickhouse"
+        case .eventBridge: "eventBridge"
+        case .snowflake: "snowflake"
+        case .rabbitMq: "rabbitMq"
+        case .redshift: "redshift"
+        case .otelTracing: "otelTracing"
+        case .postgres: "postgres"
+        case .elasticSearch: "elasticSearch"
+        case .postHog: "postHog"
+        case .segment: "segment"
+        case .azureServiceBus: "azureServiceBus"
         case .other(let value): value
         }
     }
 }
 
-extension Svix.ConnectorIn.ProductType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "Dispatch": .dispatch
-            case "Stream": .stream
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .dispatch: "Dispatch"
-        case .stream: "Stream"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Svix.ConnectorIn {
-    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case custom
-        case agenticCommerceProtocol
-        case closeCrm
-        case customerIo
-        case datadogTracing
-        case discord
-        case grafanaCloudTracing
-        case hubspot
-        case inngest
-        case loops
-        case newRelicTracing
-        case otel
-        case resend
-        case salesforce
+extension Svix.EnvironmentSettingsOut {
+    public enum AdvancedDestinations: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case poller
+        case http
+        case amazonS3
+        case azureBlobStorage
+        case googleCloudStorage
+        case googleCloudPubSub
+        case sqs
+        case sns
+        case bigQuery
+        case clickhouse
+        case eventBridge
+        case snowflake
+        case rabbitMq
+        case redshift
+        case otelTracing
+        case postgres
+        case elasticSearch
+        case postHog
         case segment
-        case sendgrid
-        case slack
-        case teams
-        case triggerDev
-        case windmill
-        case zapier
-        case other(String)
-    }
-}
-
-extension Svix.ConnectorIn {
-    public enum ProductType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case dispatch
-        case stream
+        case azureServiceBus
         case other(String)
     }
 }

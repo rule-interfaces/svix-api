@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CheckbookConfig: Hashable, Sendable, JSON.Coded {
+    public struct AscendConfig: Hashable, Sendable, JSON.Coded {
         public var secret: String
 
         public init(secret: String) {

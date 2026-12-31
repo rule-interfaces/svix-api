@@ -16,12 +16,12 @@ extension SvixContracts1.Auth {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct OrgGroupAdminToken: OrgGroupAdminToken.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: SvixContracts1.Auth.OrgGroupAdminToken.Request.GetQuery) async throws(Svix.Failure) -> Svix.ListResponseGlobalApiTokenCensoredOut
+            func get(_ query: SvixContracts1.Auth.OrgGroupAdminToken.Request.GetQuery) async throws(Svix.Failure) -> Svix.ListResponseGlobalApiKeyCensoredOut
             func create(
                 _ headers: SvixContracts1.Auth.OrgGroupAdminToken.Request.CreateHeaders,
                 _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Create
             ) async throws(Svix.Failure) -> Svix.ApiTokenOut
-            func replace(keyId: String, _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Replace) async throws(Svix.Failure) -> Svix.GlobalApiTokenCensoredOut
+            func replace(keyId: String, _ request: SvixContracts1.Auth.OrgGroupAdminToken.Request.Replace) async throws(Svix.Failure) -> Svix.GlobalApiKeyCensoredOut
             func expire(
                 keyId: String,
                 _ headers: SvixContracts1.Auth.OrgGroupAdminToken.Request.ExpireHeaders,
@@ -94,7 +94,7 @@ extension SvixContracts1.Auth.OrgGroupAdminToken.Request {
 }
 
 extension SvixContracts1.Auth.OrgGroupAdminToken.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -128,7 +128,7 @@ extension SvixContracts1.Auth.OrgGroupAdminToken.Request {
 }
 
 extension SvixContracts1.Auth.OrgGroupAdminToken.Request {
-    public struct ExpireHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExpireHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

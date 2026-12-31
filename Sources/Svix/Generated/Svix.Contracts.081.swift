@@ -1,33 +1,24 @@
 public import Svix_Contracts_2
-public import Svix_Types
 
-extension Svix.Path.Stream {
-    public struct EventType: Sendable {
+extension Svix.Path {
+    public struct Stream: Sendable {
         package let contract: SvixContracts.API
     }
 }
 
-extension Svix.Path.Stream {
-    public var eventType: Svix.Path.Stream.EventType { .init(contract: contract) }
+extension Svix.Path {
+    public var stream: Svix.Path.Stream { .init(contract: contract) }
 }
 
-extension Svix.Path.Stream.EventType {
-    public func get(
-        limit: UInt64? = nil,
-        iterator: String? = nil,
-        order: SvixContracts2.Stream.EventType.Request.GetQuery.Order? = nil,
-        includeArchived: Bool? = nil,
-        archiveStatus: SvixContracts2.Stream.EventType.Request.GetQuery.ArchiveStatus? = nil
-    ) async throws(Svix.Failure) -> Svix.ListResponseStreamEventTypeOut {
-        try await self.contract.stream.eventType.get(
-            SvixContracts2.Stream.EventType.Request.GetQuery(limit: limit, iterator: iterator, order: order, includeArchived: includeArchived, archiveStatus: archiveStatus)
-        )
+extension Svix.Path.Stream {
+    public func get(limit: UInt64? = nil, iterator: String? = nil, order: SvixContracts2.Stream.Request.GetQuery.Order? = nil) async throws(Svix.Failure) -> Svix.ListResponseStreamOut {
+        try await self.contract.stream.get(SvixContracts2.Stream.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
 
-    public func create(
-        _ headers: SvixContracts2.Stream.EventType.Request.CreateHeaders,
-        _ request: SvixContracts2.Stream.EventType.Request.Create
-    ) async throws(Svix.Failure) -> Svix.StreamEventTypeOut {
-        try await self.contract.stream.eventType.create(headers, request)
+    public func create(name: String, uid: String? = nil, metadata: [String: String]? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.StreamOut {
+        try await self.contract.stream.create(
+            SvixContracts2.Stream.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Stream.Request.Create(name: name, uid: uid, metadata: metadata)
+        )
     }
 }

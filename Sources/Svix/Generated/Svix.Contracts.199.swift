@@ -1,21 +1,25 @@
-import Svix_Contracts_2
+import Svix_Contracts_1
 public import Svix_Types
 
-extension Svix.Path.EventTypeStep {
-    public struct RetrySchedule: Sendable {
+extension Svix.Path.AppStep.DestinationStep.PollingEndpoint.Token {
+    public struct Rotate: Sendable {
         package let contract: SvixContracts.API
-        package let eventTypeName: String
+        package let appId: String
+        package let destinationId: String
     }
 }
 
-extension Svix.Path.EventTypeStep {
-    public var retrySchedule: Svix.Path.EventTypeStep.RetrySchedule { .init(contract: contract, eventTypeName: eventTypeName) }
+extension Svix.Path.AppStep.DestinationStep.PollingEndpoint.Token {
+    public var rotate: Svix.Path.AppStep.DestinationStep.PollingEndpoint.Token.Rotate { .init(contract: contract, appId: appId, destinationId: destinationId) }
 }
 
-extension Svix.Path.EventTypeStep.RetrySchedule {
-    public func get() async throws(Svix.Failure) -> Svix.RetryScheduleInOut { try await self.contract.eventType.retrySchedule.get(eventTypeName: self.eventTypeName) }
-
-    public func replace(retrySchedule: [Svix.Duration]? = nil) async throws(Svix.Failure) -> Svix.RetryScheduleInOut {
-        try await self.contract.eventType.retrySchedule.replace(eventTypeName: self.eventTypeName, SvixContracts2.EventType.RetrySchedule.Request.Replace(retrySchedule: retrySchedule))
+extension Svix.Path.AppStep.DestinationStep.PollingEndpoint.Token.Rotate {
+    public func create(expiry: Int64? = nil, oldTokenExpiry: Int64? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.ApiTokenOut {
+        try await self.contract.app.destination.pollingEndpoint.token.rotate.create(
+            appId: self.appId,
+            destinationId: self.destinationId,
+            SvixContracts1.App.Destination.PollingEndpoint.Token.Rotate.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.App.Destination.PollingEndpoint.Token.Rotate.Request.Create(expiry: expiry, oldTokenExpiry: oldTokenExpiry)
+        )
     }
 }

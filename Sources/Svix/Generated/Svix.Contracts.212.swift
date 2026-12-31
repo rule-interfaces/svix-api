@@ -1,19 +1,25 @@
 import Svix_Contracts_2
 public import Svix_Types
 
-extension Svix.Path.StreamStep.Sink.Item {
-    public struct AttemptStep: Sendable {
+extension Svix.Path.StreamStep.Sink.Item.Secret {
+    public struct Rotate: Sendable {
         package let contract: SvixContracts.API
         package let streamId: String
         package let sinkId: String
-        package let attemptId: String
     }
 }
 
-extension Svix.Path.StreamStep.Sink.Item {
-    public func attempt(_ attemptId: String) -> Svix.Path.StreamStep.Sink.Item.AttemptStep { .init(contract: contract, streamId: streamId, sinkId: sinkId, attemptId: attemptId) }
+extension Svix.Path.StreamStep.Sink.Item.Secret {
+    public var rotate: Svix.Path.StreamStep.Sink.Item.Secret.Rotate { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
 }
 
-extension Svix.Path.StreamStep.Sink.Item.AttemptStep {
-    public func get() async throws(Svix.Failure) -> Svix.SinkAttemptOut { try await self.contract.stream.sink.attempt.get(streamId: self.streamId, sinkId: self.sinkId, attemptId: self.attemptId) }
+extension Svix.Path.StreamStep.Sink.Item.Secret.Rotate {
+    public func create(key: String? = nil, gracePeriodSeconds: UInt32? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.SinkSecretRotateOut {
+        try await self.contract.stream.sink.secret.rotate.create(
+            streamId: self.streamId,
+            sinkId: self.sinkId,
+            SvixContracts2.Stream.Sink.Secret.Rotate.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts2.Stream.Sink.Secret.Rotate.Request.Create(key: key, gracePeriodSeconds: gracePeriodSeconds)
+        )
+    }
 }

@@ -4,11 +4,11 @@ public import Interface
 
 extension SvixContracts2.EventType {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Export: Export.Interface, Sendable {
+    public struct Import: Import.Interface, Sendable {
         public protocol Interface {
-            var openapi: SvixContracts2.EventType.Export.Openapi { get }
+            var openapi: SvixContracts2.EventType.Import.Openapi { get }
         }
     }
 }
 
-extension SvixContracts2.EventType.Export: HTTP.Interface {}
+extension SvixContracts2.EventType.Import: HTTP.Interface {}

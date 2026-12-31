@@ -1,9 +1,10 @@
-public import JSON
+public import Coder
+public import IETF_RFC_3339
 import Svix_Contracts_2
 public import Svix_Types
 
 extension Svix.Path.StreamStep.Sink.Item {
-    public struct Transformation: Sendable {
+    public struct Events: Sendable {
         package let contract: SvixContracts.API
         package let streamId: String
         package let sinkId: String
@@ -11,13 +12,11 @@ extension Svix.Path.StreamStep.Sink.Item {
 }
 
 extension Svix.Path.StreamStep.Sink.Item {
-    public var transformation: Svix.Path.StreamStep.Sink.Item.Transformation { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
+    public var events: Svix.Path.StreamStep.Sink.Item.Events { .init(contract: contract, streamId: streamId, sinkId: sinkId) }
 }
 
-extension Svix.Path.StreamStep.Sink.Item.Transformation {
-    public func get() async throws(Svix.Failure) -> Svix.SinkTransformationOut { try await self.contract.stream.sink.transformation.get(streamId: self.streamId, sinkId: self.sinkId) }
-
-    public func update(code: String? = nil) async throws(Svix.Failure) -> JSON {
-        try await self.contract.stream.sink.transformation.update(streamId: self.streamId, sinkId: self.sinkId, SvixContracts2.Stream.Sink.Transformation.Request.Update(code: code))
+extension Svix.Path.StreamStep.Sink.Item.Events {
+    public func get(limit: UInt64? = nil, iterator: String? = nil, after: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Svix.Failure) -> Svix.EventStreamOut {
+        try await self.contract.stream.sink.events.get(streamId: self.streamId, sinkId: self.sinkId, SvixContracts2.Stream.Sink.Events.Request.GetQuery(limit: limit, iterator: iterator, after: after))
     }
 }

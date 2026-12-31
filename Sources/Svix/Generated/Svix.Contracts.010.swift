@@ -1,5 +1,4 @@
 public import Svix_Contracts_1
-public import Svix_Types
 
 extension Svix.Path.Auth.App.Item {
     public struct McpToken: Sendable {
@@ -17,10 +16,11 @@ extension Svix.Path.Auth.App.Item.McpToken {
         try await self.contract.auth.app.mcpToken.get(appId: self.appId, SvixContracts1.Auth.App.McpToken.Request.GetQuery(limit: limit, iterator: iterator, order: order))
     }
 
-    public func create(
-        _ headers: SvixContracts1.Auth.App.McpToken.Request.CreateHeaders,
-        _ request: SvixContracts1.Auth.App.McpToken.Request.Create
-    ) async throws(Svix.Failure) -> Svix.CreateMcpTokenOut {
-        try await self.contract.auth.app.mcpToken.create(appId: self.appId, headers, request)
+    public func create(expiry: UInt64? = nil, idempotencyKey: String? = nil) async throws(Svix.Failure) -> Svix.CreateMcpTokenOut {
+        try await self.contract.auth.app.mcpToken.create(
+            appId: self.appId,
+            SvixContracts1.Auth.App.McpToken.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            SvixContracts1.Auth.App.McpToken.Request.Create(expiry: expiry)
+        )
     }
 }

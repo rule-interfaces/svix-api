@@ -1,18 +1,18 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GoogleCloudPubSubConfigOut: Hashable, Sendable, JSON.Coded {
-        @Named("projectId")
-        public var projectId: String
-        @Named("topicId")
-        public var topicId: String
+    public struct SinkHttpConfigOut: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var headers: Svix.EndpointHeadersOut
 
-        public init(projectId: String, topicId: String) {
-            self.projectId = projectId
-            self.topicId = topicId
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, headers: Svix.EndpointHeadersOut) {
+            self.url = url
+            self.headers = headers
         }
     }
 }

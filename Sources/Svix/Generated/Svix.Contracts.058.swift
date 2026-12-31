@@ -1,5 +1,4 @@
 public import Svix_Contracts_2
-public import Svix_Types
 
 extension Svix.Path.EventType.List {
     public struct All: Sendable {

@@ -1,26 +1,41 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Svix {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointServerCaOut: Hashable, Sendable, JSON.Coded {
-        public var cert: String?
+    public struct ClientSecretJwtParamsIn: Hashable, Sendable, JSON.Coded {
+        @Named("secretBase64")
+        public var secretBase64: String
+        @Named("signingAlgorithm")
+        public let signingAlgorithm: Svix.ClientSecretJwtParamsIn.SigningAlgorithm
+        @Named("secretId")
+        public var secretId: String?
+        @Named("tokenExpirySecs")
+        public var tokenExpirySecs: UInt64?
 
-        public init(cert: String? = nil) {
-            self.cert = cert
+        public init(secretBase64: String, secretId: String? = nil, tokenExpirySecs: UInt64? = nil) {
+            self.secretBase64 = secretBase64
+            self.secretId = secretId
+            self.tokenExpirySecs = tokenExpirySecs
+            self.signingAlgorithm = .rs256
+        }
+
+        private init(secretBase64: String, signingAlgorithm: Svix.ClientSecretJwtParamsIn.SigningAlgorithm, secretId: String?, tokenExpirySecs: UInt64?) {
+            self.secretBase64 = secretBase64
+            self.signingAlgorithm = signingAlgorithm
+            self.secretId = secretId
+            self.tokenExpirySecs = tokenExpirySecs
         }
     }
 }
 
-extension Svix {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointMtlsOut: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var config: JSON?
+extension Svix.ClientSecretJwtParamsIn.SigningAlgorithm {
+    public var description: String { rawValue }
+}
 
-        public init(enabled: Bool, config: JSON? = nil) {
-            self.enabled = enabled
-            self.config = config
-        }
+extension Svix.ClientSecretJwtParamsIn {
+    public enum SigningAlgorithm: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case rs256 = "RS256"
     }
 }
