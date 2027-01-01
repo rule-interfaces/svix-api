@@ -40,13 +40,13 @@ extension Svix.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Svix.Failure.Explanation.coder.serialize(Svix.Failure.Explanation(detail: JSON.string(reason)), into: &text)
+            text = try Svix.Failure.Explanation.coder.serialize(Svix.Failure.Explanation(detail: JSON.string(reason)))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
