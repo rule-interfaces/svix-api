@@ -12,6 +12,7 @@
     import Svix
     import Svix_HTTP_Client
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Svix.Token {
@@ -39,7 +40,7 @@
     }
 
     extension Svix.Token.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the client sends a whole request to the token's region`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])

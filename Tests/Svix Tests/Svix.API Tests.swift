@@ -5,6 +5,7 @@ import HTTP_Router_Interface
 import IETF_RFC_9110
 import Interface
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Svix
 import Svix_Test_Support
 import Testing
@@ -41,7 +42,7 @@ extension Svix.API.Test.Unit {
         #expect(try Svix.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the message of the description's example reads`() async throws {
         let body =
             #"{"eventId":"unique-identifier","eventType":"user.signup","payload":{"type":"user.created","email":"test@example.com"},"channels":["project_123","group_2"],"id":"msg_1srOrx2ZWZBpBUvZwXKQmoEYga2","timestamp":"2026-12-25T00:00:00Z"}"#
@@ -54,7 +55,7 @@ extension Svix.API.Test.Unit {
         #expect(message.payload["email"] == "test@example.com")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the application of the description's example is written and read back`() async throws {
         let call = Svix.API.Call.app(.create(.init(.init(), .init(), .init(name: "My first application", uid: "unique-identifier"))))
         let request = try Svix.API.router.request(for: call)
@@ -71,7 +72,7 @@ extension Svix.API.Test.Unit {
     }
 
     @Test(
-        .timeLimit(.minutes(1)),
+        .hang,
         arguments: [
             (status: IETF.RFC.`9110`.Status.unauthorized, body: #"{"code":"authentication_failed","detail":"Invalid token"}"#, reason: "Invalid token"),
             (status: IETF.RFC.`9110`.Status.unprocessableContent, body: #"{"detail":[{"loc":["body","name"],"msg":"field required","type":"value_error.missing"}]}"#, reason: "field required"),
