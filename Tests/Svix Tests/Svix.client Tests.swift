@@ -47,7 +47,7 @@
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
                 let reply = #"{"eventType":"user.signup","payload":{},"id":"msg_1","timestamp":"2026-12-25T00:00:00Z"}"#
-                return HTTP.Router.Response(status: .accepted, headers: [], content: reply.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .accepted, headers: [], content: [Byte](utf8: reply))
             }
             let svix = Svix.API(over: try Svix.client(token: "testsk_abc.eu", over: network))
 
@@ -65,7 +65,7 @@
             #expect(request.headers[.init(unchecked: "Accept")].first?.text == "application/json")
             #expect(request.headers[.init(unchecked: "idempotency-key")].first?.text == "key-1")
             #expect(request.headers[.contentType].first?.text == "application/json")
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"eventType":"user.signup","payload":{"email":"test@example.com"}}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"eventType":"user.signup","payload":{"email":"test@example.com"}}"#)
         }
     }
 #endif

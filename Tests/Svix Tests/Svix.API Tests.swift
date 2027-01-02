@@ -24,7 +24,7 @@ extension Svix.API.Test.Unit {
     static let message = Svix.API.App.Msg.Request.Create(eventType: "user.signup", payload: ["email": "test@example.com"], eventId: "unique-identifier", channels: ["project_123", "group_2"])
 
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: String) -> Svix.API {
-        Svix.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:))) })
+        Svix.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body)) })
     }
 
     static func create(on svix: Svix.API) async throws(Svix.Failure) -> Svix.MessageOut {
@@ -60,7 +60,7 @@ extension Svix.API.Test.Unit {
         let call = Svix.API.Call.app(.create(.init(.init(), .init(), .init(name: "My first application", uid: "unique-identifier"))))
         let request = try Svix.API.router.request(for: call)
 
-        #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"name":"My first application","uid":"unique-identifier"}"#)
+        #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"name":"My first application","uid":"unique-identifier"}"#)
         #expect(try Svix.API.Laws.reads(call))
 
         let body =
